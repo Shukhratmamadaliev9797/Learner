@@ -8,219 +8,158 @@ export const jsPart7Groups: LessonGroup[] = [
         id: "js-classes",
         slug: "classlar",
         title: "Class va OOP",
-        description: "ES6 class sintaksisi, constructor, metodlar, extends va super",
+        description: "Bitta qolipdan obyektlar yaratish, ularga metod qo‘shish va merosdan foydalanish",
         sections: [
-          { id: "class", title: "Class yaratish" },
-          { id: "inherit", title: "Meros (extends)" },
-          { id: "private", title: "Private va static" },
+          { id: "class", title: "Class va obyekt" },
+          { id: "methods", title: "Obyekt metodlari" },
+          { id: "inherit", title: "Meros: extends va super" },
+          { id: "private", title: "Yopiq xususiyat, getter va setter" },
+          { id: "static", title: "Classning o‘ziga tegishli metod" },
         ],
-        content: `<h2 id="class">Class yaratish</h2>
-<p>ES6 class sintaksisi — prototype asosidagi merosning qulay yozuvi.</p>
-<pre><code>class Hayvon {
-  constructor(ism, yosh) {
-    this.ism = ism;
-    this.yosh = yosh;
-  }
-  // Metod
-  tavif() {
-    return \`\${this.ism}, \${this.yosh} yoshli\`;
-  }
-  // Getter
-  get kattaligi() {
-    return this.yosh > 5 ? "katta" : "kichik";
-  }
-}
+        content: `<p>Kutubxona dasturida har bir kitobning nomi va muallifi bo‘ladi. Har bir kitob haqida ma’lumot chiqarish ham kerak bo‘lishi mumkin. OOP — obyektga yo‘naltirilgan dasturlash — kitobning ma’lumoti va shu ma’lumot bilan ishlaydigan funksiyalarni bir joyga jamlash usuli.</p>
 
-const it = new Hayvon("Rex", 3);</code></pre>
-
-<h2 id="inherit">Meros (extends va super)</h2>
-<pre><code>class It extends Hayvon {
-  constructor(ism, yosh, zoti) {
-    super(ism, yosh); // ota constructor
-    this.zoti = zoti;
-  }
-  huv() {
-    return "Hav hav!";
-  }
-}</code></pre>
-
-<h2 id="private">Private va static</h2>
+<h2 id="class">1. Class va obyekt</h2>
+<p><code>class</code> — obyekt yaratish uchun qolip. <code>Kitob</code> qolip bo‘lsa, «O‘tkan kunlar» va «Mehrobdan chayon» shu qolipdan yaratilgan ikkita alohida obyekt.</p>
 <ul>
-  <li><code>#</code> prefiksi — private field (tashqaridan kirish mumkin emas)</li>
-  <li><code>static</code> — namunaga emas, classning o'ziga tegishli metod/field</li>
-  <li>Getter/Setter — <code>get name()</code> / <code>set name(v)</code></li>
-</ul>`,
+  <li><code>new Kitob(...)</code> yangi obyekt yaratadi.</li>
+  <li><code>constructor</code> obyekt yaratilganda avtomatik ishlaydi va unga boshlang‘ich qiymatlar beradi.</li>
+  <li>Konstruktorda <code>this</code> hozir yaratilayotgan obyektni bildiradi. <code>this.nomi = nomi</code> berilgan nomni shu obyektga saqlaydi.</li>
+</ul>
+<pre><code>class Kitob {
+  constructor(nomi, muallif) {
+    this.nomi = nomi;
+    this.muallif = muallif;
+  }
+}
+
+const birinchi = new Kitob("O‘tkan kunlar", "Abdulla Qodiriy");
+const ikkinchi = new Kitob("Mehrobdan chayon", "Abdulla Qodiriy");
+
+console.log(birinchi.nomi); // O‘tkan kunlar
+console.log(ikkinchi.nomi); // Mehrobdan chayon</code></pre>
+
+<h2 id="methods">2. Obyekt metodlari</h2>
+<p>Metod — obyekt orqali chaqiriladigan funksiya. Bu misolda <code>tanishtir()</code> kitobning nomi va muallifini bitta matnga birlashtiradi. <code>kitob.tanishtir()</code> deb chaqirganimizda, metod ichidagi <code>this</code> shu <code>kitob</code> obyektini bildiradi.</p>
+<pre><code>class Kitob {
+  constructor(nomi, muallif) {
+    this.nomi = nomi;
+    this.muallif = muallif;
+  }
+
+  tanishtir() {
+    return this.nomi + " — " + this.muallif;
+  }
+}
+
+const kitob = new Kitob("O‘tkan kunlar", "Abdulla Qodiriy");
+console.log(kitob.tanishtir()); // O‘tkan kunlar — Abdulla Qodiriy</code></pre>
+
+<h2 id="inherit">3. Meros: extends va super</h2>
+<p>Elektron kitobda ham nom bor. Qo‘shimcha ravishda uning fayl formati ham bo‘ladi. <code>ElektronKitob extends Kitob</code> yozsak, elektron kitob <code>Kitob</code> metodlaridan foydalana oladi.</p>
+<p><code>super(nomi)</code> ota classning konstruktorini chaqiradi va kitob nomini saqlaydi. Shundan keyin <code>this.format</code> orqali elektron kitobga format qo‘shamiz. Meros olgan classning konstruktorida <code>this</code> ni ishlatishdan oldin <code>super()</code> chaqiriladi.</p>
+<pre><code>class Kitob {
+  constructor(nomi) {
+    this.nomi = nomi;
+  }
+
+  tanishtir() {
+    return "Kitob: " + this.nomi;
+  }
+}
+
+class ElektronKitob extends Kitob {
+  constructor(nomi, format) {
+    super(nomi);
+    this.format = format;
+  }
+}
+
+const kitob = new ElektronKitob("O‘tkan kunlar", "PDF");
+console.log(kitob.tanishtir()); // Kitob: O‘tkan kunlar
+console.log(kitob.format);     // PDF</code></pre>
+
+<h2 id="private">4. Yopiq xususiyat, getter va setter</h2>
+<p><code>#nomi</code> — yopiq xususiyat. Uni faqat class ichida o‘qish va o‘zgartirish mumkin. Tashqarida esa <code>kitob.nomi</code> orqali ishlaymiz.</p>
+<ul>
+  <li><code>get nomi()</code> qiymat o‘qilganda ishlaydi.</li>
+  <li><code>set nomi(qiymat)</code> qiymat berilganda ishlaydi. Bu misolda setter bo‘sh nomni saqlashga yo‘l qo‘ymaydi.</li>
+</ul>
+<pre><code>class Kitob {
+  #nomi;
+
+  constructor(nomi) {
+    this.#nomi = nomi;
+  }
+
+  get nomi() {
+    return this.#nomi;
+  }
+
+  set nomi(qiymat) {
+    const yangiNom = qiymat.trim();
+    if (yangiNom !== "") this.#nomi = yangiNom;
+  }
+}
+
+const kitob = new Kitob("O‘tkan kunlar");
+kitob.nomi = ""; // Bo‘sh qiymat saqlanmaydi
+console.log(kitob.nomi); // O‘tkan kunlar
+
+kitob.nomi = "Mehrobdan chayon";
+console.log(kitob.nomi); // Mehrobdan chayon</code></pre>
+
+<h2 id="static">5. Classning o‘ziga tegishli metod</h2>
+<p><code>static</code> metodni class nomi orqali chaqiramiz. Quyidagi misolda <code>Kitob.nomsiz()</code> nomi hali kiritilmagan kitob obyektini yaratadi. Metodni chaqirish uchun oldindan kitob obyekti kerak bo‘lmaydi.</p>`,
         codeExample: {
-          title: "Class va OOP misoli",
+          title: "Static metod bilan kitob yaratish",
           language: "javascript",
-          code: `class BankHisobi {
-  #balans; // private field
-
-  constructor(egasi, boshlang_ich = 0) {
-    this.egasi = egasi;
-    this.#balans = boshlang_ich;
-    this.tarix = [];
+          code: `class Kitob {
+  constructor(nomi) {
+    this.nomi = nomi;
   }
 
-  topshir(summa) {
-    if (summa <= 0) throw new Error("Summa musbat bo'lsin");
-    this.#balans += summa;
-    this.tarix.push({ amal: "topshirish", summa, vaqt: new Date() });
-    return this;
-  }
-
-  yechib_ol(summa) {
-    if (summa > this.#balans) throw new Error("Mablag' yetarli emas");
-    this.#balans -= summa;
-    this.tarix.push({ amal: "yechib_olish", summa, vaqt: new Date() });
-    return this;
-  }
-
-  get balans() { return this.#balans; }
-
-  toString() {
-    return \`\${this.egasi}: \${this.#balans.toLocaleString()} so'm\`;
-  }
-
-  static yaratish(egasi, summa) {
-    return new BankHisobi(egasi, summa);
+  static nomsiz() {
+    return new Kitob("Nomi kiritilmagan");
   }
 }
 
-// Meros
-class JamgTarma extends BankHisobi {
-  #foiz;
-
-  constructor(egasi, boshlang_ich, foiz = 0.1) {
-    super(egasi, boshlang_ich);
-    this.#foiz = foiz;
-  }
-
-  foiz_qoshish() {
-    const foiz = this.balans * this.#foiz;
-    this.topshir(foiz);
-    return foiz;
-  }
-}
-
-// Ishlatish
-const hisob = BankHisobi.yaratish("Ali", 1000);
-hisob.topshir(500).topshir(200).yechib_ol(300); // method chaining
-console.log(hisob.balans); // 1400
-// console.log(hisob.#balans); // SyntaxError — private!
-
-const jamg = new JamgTarma("Vali", 10000, 0.15);
-console.log(jamg.foiz_qoshishing()); // 1500
-console.log(jamg instanceof BankHisobi); // true`,
+const kitob = Kitob.nomsiz();
+console.log(kitob.nomi); // Nomi kiritilmagan`,
         },
-        liveEditorDefault: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <style>
-    body { font-family: sans-serif; padding: 24px; background: #0f172a; color: #e2e8f0; }
-    .bank-app { max-width: 340px; }
-    .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
-    .owner { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
-    .balance { font-size: 36px; font-weight: 900; color: #34d399; margin: 4px 0; }
-    .controls { display: flex; gap: 8px; }
-    input { flex: 1; padding: 8px; background: #0f172a; border: 1px solid #334155;
-            border-radius: 6px; color: #e2e8f0; font-size: 13px; }
-    .btn { padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
-           font-weight: 700; font-size: 12px; }
-    .add-btn { background: #34d399; color: #0f172a; }
-    .sub-btn { background: #ef4444; color: white; }
-    .history { margin-top: 12px; }
-    .h-item { font-size: 12px; padding: 6px 0; border-bottom: 1px solid #0f172a;
-              display: flex; justify-content: space-between; }
-    .plus { color: #34d399; } .minus { color: #ef4444; }
-    .err { color: #ef4444; font-size: 12px; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <div class="bank-app">
-    <div class="card">
-      <div class="owner">Bank Hisobi (Class)</div>
-      <div class="balance" id="bal">1,000 so'm</div>
-      <div class="controls">
-        <input type="number" id="summa" value="200" min="1">
-        <button class="btn add-btn" onclick="amal('top')">+ Topshir</button>
-        <button class="btn sub-btn" onclick="amal('yech')">− Yechib</button>
-      </div>
-      <div class="err" id="err"></div>
-    </div>
-    <div class="card history" id="hist"></div>
-  </div>
-
-  <script>
-    class BankHisobi {
-      #balans;
-      constructor(egasi, boshlang_ich) {
-        this.egasi = egasi;
-        this.#balans = boshlang_ich;
-        this.tarix = [];
-      }
-      topshir(s) {
-        if (s <= 0) throw new Error("Summa musbat bo'lsin");
-        this.#balans += s;
-        this.tarix.unshift({ amal: "top", summa: s });
-        return this;
-      }
-      yechib_ol(s) {
-        if (s > this.#balans) throw new Error("Mablag' yetarli emas");
-        if (s <= 0) throw new Error("Summa musbat bo'lsin");
-        this.#balans -= s;
-        this.tarix.unshift({ amal: "yech", summa: s });
-        return this;
-      }
-      get balans() { return this.#balans; }
-    }
-
-    const h = new BankHisobi("Ali", 1000);
-
-    function render() {
-      document.getElementById("bal").textContent = h.balans.toLocaleString() + " so'm";
-      document.getElementById("hist").innerHTML = h.tarix.slice(0, 5).map(t =>
-        \`<div class="h-item">
-          <span class="\${t.amal==='top'?'plus':'minus'}">\${t.amal==='top'?'+':'-'}\${t.summa.toLocaleString()}</span>
-          <span style="color:#475569">\${t.amal==='top'?'Topshirish':'Yechib olish'}</span>
-        </div>\`
-      ).join('') || '<div style="color:#475569;font-size:12px">Tarix yo\'q</div>';
-    }
-
-    function amal(tip) {
-      const s = Number(document.getElementById("summa").value);
-      const err = document.getElementById("err");
-      try {
-        if (tip === "top") h.topshir(s);
-        else h.yechib_ol(s);
-        err.textContent = "";
-        render();
-      } catch (e) {
-        err.textContent = e.message;
-      }
-    }
-
-    render();
-  </script>
-</body>
-</html>`,
+        liveEditorDefault: "",
         notes: [
-          "# bilan private field — haqiqiy private, tashqaridan SyntaxError",
-          "static metodlar instance da emas, class ning o'zida: BankHisobi.yaratish()",
-          "class aslida JavaScript da prototype asosida ishlaydi — syntactic sugar",
+          "Class — qolip. new bilan yaratilgan har bir obyekt o‘z qiymatlarini saqlaydi.",
+          "kitob.tanishtir() obyekt metodini, Kitob.nomsiz() esa static metodni chaqiradi.",
+          "Getter va setter bilan oddiy xususiyat kabi ishlaysiz: kitob.nomi yoki kitob.nomi = yangiNom.",
         ],
         commonMistakes: [
-          "constructor da super() ni extends class da chaqirmaslik — ReferenceError",
-          "this ni arrow function va oddiy funksiya da farqini tushunmaslik",
+          "Kitob(...) deb chaqirish. Obyekt yaratish uchun new Kitob(...) yozing.",
+          "Konstruktorda nomi = nomi deb yozish. Qiymatni obyektga saqlash uchun this.nomi = nomi kerak.",
+          "Meros olgan class konstruktorida super(...) dan oldin this ni ishlatish.",
         ],
-        practiceTask: "Shape hierarchy: Shape (area, perimeter), Circle extends Shape, Rectangle extends Shape",
+        practiceTask: "Kitob classini yarating. Konstruktor nomi va muallifini qabul qilsin. tanishtir() metodi shu ikkita qiymatni bitta matn qilib qaytarsin. Ikki xil kitob yarating va har birining tanishtir() natijasini konsolga chiqaring.",
         quiz: [
           {
-            question: "Class da private field qanday e'lon qilinadi?",
-            options: ["_field", "private field", "#field", "__field"],
-            correct: 2,
-            explanation: "# prefiksi — ES2022 dan haqiqiy private field: #balans. Tashqaridan kirish SyntaxError.",
+            question: "new Kitob('O‘tkan kunlar', 'Abdulla Qodiriy') nima qiladi?",
+            options: [
+              "Yangi Kitob obyektini yaratadi va konstruktorni ishga tushiradi",
+              "Kitob classini o‘chiradi",
+              "Oldin yaratilgan kitob nomini o‘zgartiradi",
+              "Faqat matnni konsolga chiqaradi",
+            ],
+            correct: 0,
+            explanation: "new yangi obyekt yaratadi. Konstruktor berilgan nom va muallifni shu obyektga yozadi.",
+          },
+          {
+            question: "ElektronKitob konstruktoridagi super(nomi) nima qiladi?",
+            options: [
+              "Kitob formatini o‘zgartiradi",
+              "Ota classning konstruktorini nomi bilan chaqiradi",
+              "Yangi class e’lon qiladi",
+              "ElektronKitob obyektini o‘chiradi",
+            ],
+            correct: 1,
+            explanation: "super(nomi) Kitob konstruktorini chaqiradi. Nom shu konstruktorda obyektga saqlanadi.",
           },
         ],
       },
@@ -1243,6 +1182,211 @@ function ko_rinuvchilarni_render(items) {
             ],
             correct: 1,
             explanation: "requestAnimationFrame — brauzer ekran yangilanishi (60fps) bilan sinxron ishlaydi. setTimeout aniq vaqtda emas, bu animatsiyada titroq beradi.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Funksiyalar: ilg‘or mavzu",
+    lessons: [
+      {
+        id: "js-closure",
+        slug: "closure",
+        title: "Closure",
+        description: "Funksiya tashqi scope ni eslab qolishi — closure tushunchasi",
+        sections: [
+          { id: "what", title: "Closure nima?" },
+          { id: "examples", title: "Amaliy misollar" },
+          { id: "patterns", title: "Closure patternlar" },
+        ],
+        content: `<h2 id="what">Closure nima?</h2>
+<p><strong>Closure</strong> — funksiya o'zi e'lon qilingan scope dagi o'zgaruvchilarni eslab qolishidir, hatto u scope tugab ketgan bo'lsa ham.</p>
+<pre><code>function hisoblagich() {
+  let son = 0;
+  return function() {
+    son++;
+    return son;
+  };
+}
+
+const hisob = hisoblagich();
+console.log(hisob()); // 1
+console.log(hisob()); // 2
+console.log(hisob()); // 3</code></pre>
+<p><code>son</code> o'zgaruvchisi tashqaridan ko'rinmaydi — encapsulation!</p>
+
+<h2 id="examples">Amaliy misollar</h2>
+<ul>
+  <li>Hisoblagich funksiyalar</li>
+  <li>Private o'zgaruvchilar</li>
+  <li>Memoization (natijalarni eslab qolish)</li>
+  <li>Event handler lar</li>
+  <li>Partial application va currying</li>
+</ul>
+
+<h2 id="patterns">Closure patternlar</h2>
+<p><strong>Factory function</strong> — har chaqirilganda yangi closure yaratadi:</p>
+<pre><code>function multiplicator(n) {
+  return x => x * n;
+}
+const ikkilat = multiplicator(2);
+const uchlat  = multiplicator(3);
+ikkilat(5); // 10
+uchlat(5);  // 15</code></pre>`,
+        codeExample: {
+          title: "Closure amaliy misol",
+          language: "javascript",
+          code: `// 1. Hisoblagich (counter)
+function yaratHisoblagich(boshlang_ich = 0) {
+  let qiymat = boshlang_ich;
+  return {
+    oshir:    () => ++qiymat,
+    kamayt:   () => --qiymat,
+    nolga:    () => { qiymat = 0; },
+    olish:    () => qiymat,
+  };
+}
+
+const counter = yaratHisoblagich(10);
+console.log(counter.oshir());   // 11
+console.log(counter.oshir());   // 12
+console.log(counter.kamayt());  // 11
+console.log(counter.olish());   // 11
+
+// 2. Private o'zgaruvchi (bank hisobi)
+function bankHisobi(boshlang_ich) {
+  let balans = boshlang_ich; // private
+  return {
+    topshir: (summa) => {
+      balans += summa;
+      return \`Topshirildi. Balans: \${balans}\`;
+    },
+    yechib_ol: (summa) => {
+      if (summa > balans) return "Mablag' yetarli emas";
+      balans -= summa;
+      return \`Yechib olindi. Balans: \${balans}\`;
+    },
+    balans_kor: () => balans,
+  };
+}
+
+const hisob = bankHisobi(1000);
+console.log(hisob.topshir(500));    // "Topshirildi. Balans: 1500"
+console.log(hisob.yechib_ol(200));  // "Yechib olindi. Balans: 1300"
+console.log(hisob.balans_kor());    // 1300
+
+// 3. Memoization
+function memoize(fn) {
+  const kesh = {};
+  return function(n) {
+    if (n in kesh) return kesh[n]; // keshdан olish
+    kesh[n] = fn(n);
+    return kesh[n];
+  };
+}
+
+const sekin_kvadrat = memoize(n => {
+  // og'ir hisob-kitob simulyatsiyasi
+  return n * n;
+});`,
+        },
+        liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #0f172a; color: #e2e8f0; }
+    .bank { background: #1e293b; border-radius: 12px; padding: 20px; max-width: 300px; }
+    .balans { font-size: 32px; font-weight: 900; color: #34d399; margin: 8px 0; }
+    .label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+    .btns { display: flex; gap: 8px; margin: 16px 0; }
+    button { flex: 1; padding: 10px; border: none; border-radius: 8px;
+             cursor: pointer; font-weight: 700; font-size: 13px; }
+    .topshir { background: #34d399; color: #0f172a; }
+    .yechib { background: #ef4444; color: white; }
+    input { width: 100%; padding: 8px; background: #0f172a; border: 1px solid #334155;
+            border-radius: 6px; color: #e2e8f0; box-sizing: border-box; margin-bottom: 8px; }
+    .log { font-size: 12px; color: #64748b; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="bank">
+    <div class="label">Bank hisobi (closure)</div>
+    <div class="balans" id="bal">1,000 so'm</div>
+    <input type="number" id="summa" value="100" placeholder="Summa">
+    <div class="btns">
+      <button class="topshir" onclick="topshir()">+ Topshir</button>
+      <button class="yechib" onclick="yechib()">- Yechib ol</button>
+    </div>
+    <div class="log" id="log">Amallar tarixi:</div>
+  </div>
+
+  <script>
+    function bankHisobi(boshlang_ich) {
+      let balans = boshlang_ich;
+      return {
+        topshir(s) {
+          balans += s;
+          return balans;
+        },
+        yechib_ol(s) {
+          if (s > balans) return null;
+          balans -= s;
+          return balans;
+        },
+        kor() { return balans; }
+      };
+    }
+
+    const hisob = bankHisobi(1000);
+
+    function updateUI(msg) {
+      document.getElementById("bal").textContent =
+        hisob.kor().toLocaleString() + " so'm";
+      const log = document.getElementById("log");
+      log.innerHTML = msg + "<br>" + log.innerHTML;
+    }
+
+    function topshir() {
+      const s = Number(document.getElementById("summa").value);
+      if (s <= 0) return;
+      hisob.topshir(s);
+      updateUI(\`+ \${s.toLocaleString()} so'm topshirildi\`);
+    }
+
+    function yechib() {
+      const s = Number(document.getElementById("summa").value);
+      if (hisob.yechib_ol(s) === null) {
+        updateUI(\`✗ Mablag' yetarli emas\`);
+      } else {
+        updateUI(\`- \${s.toLocaleString()} so'm yechib olindi\`);
+      }
+    }
+  </script>
+</body>
+</html>`,
+        notes: [
+          "Closure — JavaScript ning eng kuchli va eng ko'p ishlatiladigan patternlaridan biri",
+          "Har bir funksiya o'zi e'lon qilingan scope ga reference saqlab qoladi",
+          "Closure private state yaratish uchun — class dan oldin asosiy usul edi",
+        ],
+        commonMistakes: [
+          "Loop ichida closure: var bilan barcha closure lar bir xil i ni ko'radi — let ishlatng",
+          "Closure o'z scope ini saqlab qolganidan memory leak bo'lishi mumkin",
+        ],
+        practiceTask: "Savdo sepeti: add(), remove(), getTotal() metodlari bo'lgan closure yozing",
+        quiz: [
+          {
+            question: "Closure nima?",
+            options: [
+              "Funksiyani yopish usuli",
+              "Funksiya o'zi yaratilgan scope dagi o'zgaruvchilarni eslab qolishi",
+              "Xatolikni ushlash mexanizmi",
+              "Funksiyani qayta ishlatish",
+            ],
+            correct: 1,
+            explanation: "Closure — funksiya o'zi e'lon qilingan lexical scope dagi o'zgaruvchilarga kirish huquqini saqlab qolishi.",
           },
         ],
       },
