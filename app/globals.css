@@ -1262,6 +1262,25 @@ body {
   border: none;
 }
 
+.coding-q-panels--css .coding-q-textarea {
+  flex: 1 0 auto;
+  min-height: 260px;
+}
+.coding-q-panels--css .coding-q-iframe {
+  flex: 1;
+  height: auto;
+  min-height: 240px;
+}
+
+@media (max-width: 640px) {
+  .coding-q-panels--css {
+    flex-direction: column;
+  }
+  .coding-q-panels--css .coding-q-editor-pane {
+    border-right: none;
+  }
+}
+
 .coding-q-footer {
   display: flex;
   align-items: center;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cssTestQuestions } from "@/data/css-test";
 
 export const metadata = {
   title: "Testlar — Learner.uz",
@@ -21,7 +22,7 @@ const TESTS = [
     icon: "🎨",
     color: "#2965f1",
     bg: "rgba(41,101,241,0.08)",
-    count: 100,
+    count: cssTestQuestions.length,
     description: "Selektorlar, Box Model, Flexbox, Grid, animatsiya va boshqalar",
   },
   {

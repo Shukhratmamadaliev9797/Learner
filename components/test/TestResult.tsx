@@ -1,9 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, XCircle, Trophy, RotateCcw, BookOpen } from "lucide-react";
+import {
+  CheckCircle2,
+  XCircle,
+  Trophy,
+  RotateCcw,
+  BookOpen,
+} from "lucide-react";
 import Link from "next/link";
 import type { TestQuestion } from "@/data/html-test";
+import { TagHtml } from "@/components/TagText";
 
 interface TestResultProps {
   questions: TestQuestion[];
@@ -23,9 +30,18 @@ function isCorrectAnswer(q: TestQuestion, a: number | null): boolean {
   return a === q.correct;
 }
 
-export default function TestResult({ questions, answers, courseColor, title }: TestResultProps) {
-  const correct = answers.filter((a, i) => isCorrectAnswer(questions[i], a)).length;
-  const wrong = answers.filter((a, i) => a !== null && !isCorrectAnswer(questions[i], a)).length;
+export default function TestResult({
+  questions,
+  answers,
+  courseColor,
+  title,
+}: TestResultProps) {
+  const correct = answers.filter((a, i) =>
+    isCorrectAnswer(questions[i], a),
+  ).length;
+  const wrong = answers.filter(
+    (a, i) => a !== null && !isCorrectAnswer(questions[i], a),
+  ).length;
   const skipped = answers.filter((a) => a === null).length;
   const pct = Math.round((correct / questions.length) * 100);
 
@@ -37,11 +53,26 @@ export default function TestResult({ questions, answers, courseColor, title }: T
     if (isCorrectAnswer(q, answers[i])) catStats[q.category].correct++;
   });
 
-  const grade = pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 60 ? "C" : pct >= 45 ? "D" : "F";
+  const grade =
+    pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 60 ? "C" : pct >= 45 ? "D" : "F";
   const gradeLabel =
-    pct >= 90 ? "A'lo" : pct >= 75 ? "Yaxshi" : pct >= 60 ? "Qoniqarli" : pct >= 45 ? "Past" : "Juda past";
+    pct >= 90
+      ? "A'lo"
+      : pct >= 75
+        ? "Yaxshi"
+        : pct >= 60
+          ? "Qoniqarli"
+          : pct >= 45
+            ? "Past"
+            : "Juda past";
   const gradeColor =
-    pct >= 90 ? "#059669" : pct >= 75 ? "#2250e8" : pct >= 60 ? "#b45309" : "#dc2626";
+    pct >= 90
+      ? "#059669"
+      : pct >= 75
+        ? "#2250e8"
+        : pct >= 60
+          ? "#b45309"
+          : "#dc2626";
 
   const circumference = 2 * Math.PI * 54;
   const strokeDash = (pct / 100) * circumference;
@@ -56,7 +87,11 @@ export default function TestResult({ questions, answers, courseColor, title }: T
       >
         {/* Hero */}
         <div className="result-hero">
-          <Trophy size={20} className="result-trophy" style={{ color: gradeColor }} />
+          <Trophy
+            size={20}
+            className="result-trophy"
+            style={{ color: gradeColor }}
+          />
           <h1 className="result-title">{title} — Test natijasi</h1>
         </div>
 
@@ -64,7 +99,14 @@ export default function TestResult({ questions, answers, courseColor, title }: T
         <div className="result-score-row">
           <div className="result-ring-wrap">
             <svg width="128" height="128" viewBox="0 0 128 128">
-              <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-3)" strokeWidth="8" />
+              <circle
+                cx="64"
+                cy="64"
+                r="54"
+                fill="none"
+                stroke="var(--surface-3)"
+                strokeWidth="8"
+              />
               <motion.circle
                 cx="64"
                 cy="64"
@@ -76,13 +118,21 @@ export default function TestResult({ questions, answers, courseColor, title }: T
                 strokeDasharray={`${circumference}`}
                 initial={{ strokeDashoffset: circumference }}
                 animate={{ strokeDashoffset: circumference - strokeDash }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                transition={{
+                  duration: 1.2,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: 0.2,
+                }}
                 transform="rotate(-90 64 64)"
               />
             </svg>
             <div className="result-ring-inner">
-              <span className="result-pct" style={{ color: gradeColor }}>{pct}%</span>
-              <span className="result-grade" style={{ color: gradeColor }}>{grade}</span>
+              <span className="result-pct" style={{ color: gradeColor }}>
+                {pct}%
+              </span>
+              <span className="result-grade" style={{ color: gradeColor }}>
+                {grade}
+              </span>
             </div>
           </div>
 
@@ -114,14 +164,19 @@ export default function TestResult({ questions, answers, courseColor, title }: T
           <div className="result-cat-list">
             {Object.entries(catStats).map(([cat, stat], i) => {
               const catPct = Math.round((stat.correct / stat.total) * 100);
-              const catColor = catPct >= 80 ? "#059669" : catPct >= 50 ? "#b45309" : "#dc2626";
+              const catColor =
+                catPct >= 80 ? "#059669" : catPct >= 50 ? "#b45309" : "#dc2626";
               return (
                 <motion.div
                   key={cat}
                   className="result-cat-row"
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + i * 0.04, duration: 0.25, ease: "easeOut" }}
+                  transition={{
+                    delay: 0.3 + i * 0.04,
+                    duration: 0.25,
+                    ease: "easeOut",
+                  }}
                 >
                   <span className="result-cat-name">{cat}</span>
                   <div className="result-cat-bar-wrap">
@@ -130,10 +185,17 @@ export default function TestResult({ questions, answers, courseColor, title }: T
                       style={{ background: catColor }}
                       initial={{ width: 0 }}
                       animate={{ width: `${catPct}%` }}
-                      transition={{ delay: 0.4 + i * 0.04, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{
+                        delay: 0.4 + i * 0.04,
+                        duration: 0.6,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     />
                   </div>
-                  <span className="result-cat-score" style={{ color: catColor }}>
+                  <span
+                    className="result-cat-score"
+                    style={{ color: catColor }}
+                  >
                     {stat.correct}/{stat.total}
                   </span>
                 </motion.div>
@@ -154,22 +216,38 @@ export default function TestResult({ questions, answers, courseColor, title }: T
                   <div key={q.id} className="result-review-item">
                     <div className="result-review-q">
                       <span className="result-review-num">{i + 1}.</span>
-                      <span dangerouslySetInnerHTML={{ __html: q.question }} />
+                      <TagHtml html={q.question} bare={title === "HTML"} />
                     </div>
                     {q.code && (
-                      <pre className="result-review-code"><code>{q.code}</code></pre>
+                      <pre className="result-review-code">
+                        <code>{q.code}</code>
+                      </pre>
                     )}
                     <div className="result-review-answers">
                       <div className="result-review-ans result-review-ans--wrong">
                         <XCircle size={13} />
-                        Sizning javob: <strong dangerouslySetInnerHTML={{ __html: q.options[userAns] }} />
+                        Sizning javob:{" "}
+                        <strong>
+                          <TagHtml
+                            html={q.options[userAns] ?? ""}
+                            bare={title === "HTML"}
+                          />
+                        </strong>
                       </div>
                       <div className="result-review-ans result-review-ans--correct">
                         <CheckCircle2 size={13} />
-                        To'g'ri javob: <strong dangerouslySetInnerHTML={{ __html: q.options[q.correct] }} />
+                        To'g'ri javob:{" "}
+                        <strong>
+                          <TagHtml
+                            html={q.options[q.correct] ?? ""}
+                            bare={title === "HTML"}
+                          />
+                        </strong>
                       </div>
                     </div>
-                    <p className="result-review-exp" dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                    <p className="result-review-exp">
+                      <TagHtml html={q.explanation} bare={title === "HTML"} />
+                    </p>
                   </div>
                 );
               })}
@@ -186,7 +264,11 @@ export default function TestResult({ questions, answers, courseColor, title }: T
             <RotateCcw size={15} />
             Qayta urinish
           </button>
-          <Link href="/kurs/html" className="result-btn result-btn--primary" style={{ background: courseColor }}>
+          <Link
+            href="/kurs/html"
+            className="result-btn result-btn--primary"
+            style={{ background: courseColor }}
+          >
             <BookOpen size={15} />
             Kursga qaytish
           </Link>

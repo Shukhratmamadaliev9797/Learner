@@ -1,0 +1,88 @@
+/* Editable lesson examples */
+.root {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.paneLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.code {
+  border-right: 1px solid var(--border);
+  background: #0f172a;
+}
+.code .paneLabel {
+  background: #172238;
+  border-color: #26344b;
+  color: #b0bed3;
+}
+.paneLabel {
+  min-height: 35px;
+  font-size: 11px;
+}
+.code textarea {
+  display: block;
+  width: 100%;
+  height: var(--example-height);
+  min-height: 160px;
+  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  resize: vertical;
+  color: #e2e8f0;
+  background: #0f172a;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  line-height: 22px;
+  tab-size: 2;
+}
+.code textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.result iframe {
+  display: block;
+  width: 100%;
+  min-height: var(--example-height);
+  flex: 1;
+  border: 0;
+  background: #fdfdff;
+}
+@media (max-width: 640px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .code {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .result iframe {
+    min-height: 160px;
+  }
+  .paneLabel {
+    gap: 8px;
+  }
+}

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, RotateCcw, Columns2, Rows2 } from "lucide-react";
 import type { TestQuestion } from "@/data/html-test";
+import styles from "./CodingQuestion.module.css";
 
 interface Props {
   question: TestQuestion;
@@ -15,24 +16,35 @@ interface Props {
   submittedResult: { pass: boolean; message: string } | null;
 }
 
-function runCheck(code: string, checkCode: string): { pass: boolean; message: string } {
+function cssDocument(html: string, css = "") {
+  const safeCss = css.replace(/<(?=\/style)/gi, "\\3c ");
+  return `<!doctype html><html lang="uz"><head><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <style>${safeCss}</style></head><body>${html}</body></html>`;
+}
+
+function runCheck(code: string, checkCode: string, previewHtml?: string): { pass: boolean; message: string } {
+  const iframe = document.createElement("iframe");
   try {
-    const iframe = document.createElement("iframe");
-    iframe.style.display = "none";
+    iframe.style.cssText = previewHtml === undefined
+      ? "display: none"
+      : "position: fixed; visibility: hidden; width: 600px; height: 300px; pointer-events: none";
     document.body.appendChild(iframe);
     const doc = iframe.contentDocument!;
     doc.open();
-    doc.write(code);
+    doc.write(previewHtml === undefined ? code : cssDocument(previewHtml));
     doc.close();
+    if (previewHtml !== undefined) doc.querySelector("style")!.textContent = code;
     const checkFn = new Function(
       "document",
       `"use strict"; try { ${checkCode} } catch(e) { return { pass: false, message: e.message }; }`
     );
     const result = checkFn(doc);
-    document.body.removeChild(iframe);
     return result || { pass: false, message: "Natija aniqlanmadi" };
   } catch (e) {
     return { pass: false, message: String(e) };
+  } finally {
+    iframe.remove();
   }
 }
 
@@ -72,7 +84,7 @@ export default function CodingQuestion({ question, onAnswer, answered, courseCol
 
   const handleSubmit = () => {
     if (!question.checkCode || submittedResult !== null) return;
-    const res = runCheck(code, question.checkCode);
+    const res = runCheck(code, question.checkCode, question.previewHtml);
     onAnswer(res.pass, res);
   };
 
@@ -83,6 +95,9 @@ export default function CodingQuestion({ question, onAnswer, answered, courseCol
   const isCorrect = submittedResult?.pass === true;
   const isWrong = submittedResult !== null && !submittedResult.pass;
   const isSubmitted = submittedResult !== null;
+  const { previewHtml } = question;
+  const isCss = previewHtml !== undefined;
+  const language = isCss ? "CSS" : "HTML";
 
   return (
     <div ref={wrapperRef}>
@@ -94,7 +109,7 @@ export default function CodingQuestion({ question, onAnswer, answered, courseCol
             <span className="coding-q-dot coding-q-dot--red" />
             <span className="coding-q-dot coding-q-dot--yellow" />
             <span className="coding-q-dot coding-q-dot--green" />
-            <span className="coding-q-toolbar-label">HTML muharrir</span>
+            <span className="coding-q-toolbar-label">{language} muharrir</span>
           </div>
           <div className="coding-q-toolbar-right">
             <button
@@ -114,11 +129,20 @@ export default function CodingQuestion({ question, onAnswer, answered, courseCol
         </div>
 
         {/* Editor + Preview */}
-        <div className={`coding-q-panels ${layout === "stack" ? "coding-q-panels--stack" : "coding-q-panels--split"}`}>
+        <div className={`coding-q-panels ${layout === "stack" ? "coding-q-panels--stack" : "coding-q-panels--split"}${isCss ? " coding-q-panels--css" : ""}`}>
           <div className="coding-q-editor-pane">
-            <div className="coding-q-pane-header"><span>index.html</span></div>
+            {isCss && (
+              <>
+                <div className="coding-q-pane-header">index.html · Tayyor kod</div>
+                <pre className={styles.htmlSource} tabIndex={0} aria-label="Tayyor HTML kodi">
+                  <code>{previewHtml}</code>
+                </pre>
+              </>
+            )}
+            <div className="coding-q-pane-header"><span>{isCss ? "style.css" : "index.html"}</span></div>
             <textarea
               ref={textareaRef}
+              aria-label={`${language} kodi`}
               value={code}
               onChange={e => { if (!isSubmitted) onCodeChange(e.target.value); }}
               onKeyDown={handleKeyDown}
@@ -132,7 +156,12 @@ export default function CodingQuestion({ question, onAnswer, answered, courseCol
           </div>
           <div className="coding-q-preview-pane">
             <div className="coding-q-pane-header coding-q-pane-header--light"><span>Natija</span></div>
-            <iframe srcDoc={preview} sandbox="allow-scripts" className="coding-q-iframe" title="HTML natijasi" />
+            <iframe
+              srcDoc={isCss ? cssDocument(previewHtml, preview) : preview}
+              sandbox={isCss ? "" : "allow-scripts"}
+              className="coding-q-iframe"
+              title={`${language} natijasi`}
+            />
           </div>
         </div>
 

@@ -9,6 +9,7 @@ export interface TestQuestion {
   explanation: string;
   // kodlash type fields
   starterCode?: string;
+  previewHtml?: string; // Fixed HTML for exercises that edit CSS.
   solution?: string;
   hint?: string;
   checkCode?: string; // JS code run in iframe to validate; returns {pass:bool, message:string}

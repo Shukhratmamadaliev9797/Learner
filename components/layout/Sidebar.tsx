@@ -28,7 +28,7 @@ export default function Sidebar({ course, completedLessons }: Props) {
         lessons: g.lessons.filter(
           (l) =>
             l.title.toLowerCase().includes(q) ||
-            l.description.toLowerCase().includes(q)
+            l.description.toLowerCase().includes(q),
         ),
       }))
       .filter((g) => g.lessons.length > 0);
@@ -36,19 +36,28 @@ export default function Sidebar({ course, completedLessons }: Props) {
 
   const orderedGroups = useMemo(() => {
     const groups = [...filtered];
-    const advancedIndex = groups.findIndex((g) => g.title === "Ilg'or mavzular");
-    const extendedIndex = groups.findIndex((g) => g.title === "Kengaytirilgan mavzular");
+    const advancedIndex = groups.findIndex(
+      (g) => g.title === "Ilg'or mavzular",
+    );
+    const extendedIndex = groups.findIndex(
+      (g) => g.title === "Kengaytirilgan mavzular",
+    );
 
     if (advancedIndex === -1 || extendedIndex === -1) return groups;
 
     const [advancedGroup] = groups.splice(advancedIndex, 1);
-    const insertAt = groups.findIndex((g) => g.title === "Kengaytirilgan mavzular");
+    const insertAt = groups.findIndex(
+      (g) => g.title === "Kengaytirilgan mavzular",
+    );
     groups.splice(insertAt + 1, 0, advancedGroup);
 
     return groups;
   }, [filtered]);
 
-  const totalLessons = course.groups.reduce((acc, g) => acc + g.lessons.length, 0);
+  const totalLessons = course.groups.reduce(
+    (acc, g) => acc + g.lessons.length,
+    0,
+  );
   const doneLessons = completedLessons.length;
   const progress = totalLessons > 0 ? (doneLessons / totalLessons) * 100 : 0;
 
@@ -61,8 +70,8 @@ export default function Sidebar({ course, completedLessons }: Props) {
           <div>
             <p className="sb-head-title">{course.title}</p>
             <p className="sb-head-sub">
-              <span style={{ color: "var(--sb-accent)" }}>{doneLessons}</span>
-              /{totalLessons} bajarildi
+              <span style={{ color: "var(--sb-accent)" }}>{doneLessons}</span>/
+              {totalLessons} bajarildi
             </p>
           </div>
         </div>
@@ -112,15 +121,13 @@ export default function Sidebar({ course, completedLessons }: Props) {
 
       {/* ── Lesson list ────────────────────── */}
       <nav className="sb-nav" aria-label="Darslar">
-        {orderedGroups.length === 0 && (
-          <p className="sb-empty">Topilmadi</p>
-        )}
+        {orderedGroups.length === 0 && <p className="sb-empty">Topilmadi</p>}
 
         {orderedGroups.map((group) => {
           const isOpen = !collapsed[group.title];
           const groupTotal = group.lessons.length;
           const groupDone = group.lessons.filter((l) =>
-            completedLessons.includes(l.slug)
+            completedLessons.includes(l.slug),
           ).length;
 
           return (
@@ -172,14 +179,18 @@ export default function Sidebar({ course, completedLessons }: Props) {
                               className={cn(
                                 "sb-lesson",
                                 isActive && "sb-lesson--active",
-                                isDone && !isActive && "sb-lesson--done"
+                                isDone && !isActive && "sb-lesson--done",
                               )}
                             >
                               {isActive && (
                                 <motion.span
                                   layoutId="sb-active"
                                   className="sb-lesson-bg"
-                                  transition={{ type: "spring", stiffness: 480, damping: 42 }}
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 480,
+                                    damping: 42,
+                                  }}
                                 />
                               )}
 
@@ -195,7 +206,7 @@ export default function Sidebar({ course, completedLessons }: Props) {
                                   <span
                                     className={cn(
                                       "sb-lesson-num",
-                                      isActive && "sb-lesson-num--active"
+                                      isActive && "sb-lesson-num--active",
                                     )}
                                   >
                                     {idx + 1}
@@ -203,7 +214,9 @@ export default function Sidebar({ course, completedLessons }: Props) {
                                 )}
                               </span>
 
-                              <span className="sb-lesson-text">{lesson.title}</span>
+                              <span className="sb-lesson-text">
+                                {lesson.title}
+                              </span>
 
                               {isActive && (
                                 <span className="sb-active-bar" aria-hidden />

@@ -1,0 +1,17 @@
+.htmlSource {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  padding: 14px 20px;
+  background: #0d1117;
+  color: #e6edf3;
+  font: 13px / 1.7 'Fira Code', 'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #30363d;
+}
+
+.htmlSource > code {
+  color: inherit;
+  font: inherit;
+}

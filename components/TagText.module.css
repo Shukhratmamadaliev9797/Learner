@@ -1,0 +1,16 @@
+.content code:not(pre code) {
+  display: inline;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

@@ -1,46 +1,54 @@
 import type { Course } from "@/lib/types";
-import { htmlTagsGroup } from "./html-tags";
 
+// Each topic has one canonical lesson; legacy URLs are listed in html-lesson-redirects.ts.
 export const htmlCourse: Course = {
   id: "html",
   slug: "html",
   title: "HTML",
-  description: "HTML asoslarini o'rganing",
+  description:
+    "HTML ni hujjat tuzilishidan to'liq portfolio sahifasigacha izchil o'rganing",
   color: "#e34c26",
   icon: "🌐",
   available: true,
   groups: [
     {
-      title: "Kirish",
+      title: "HTML asoslari",
       lessons: [
         {
           id: "html-intro",
           slug: "kirish",
-          title: "HTML nima?",
-          description: "HTML haqida umumiy tushuncha va tarixi",
+          title: "HTML nima va u qanday ishlaydi?",
+          description: "HTML vazifasi, brauzer va veb texnologiyalari",
           sections: [
-            { id: "nima", title: "HTML nima?" },
-            { id: "tarix", title: "Qisqacha tarix" },
-            { id: "qanday-ishlaydi", title: "HTML qanday ishlaydi?" },
+            {
+              id: "html",
+              title: "HTML vazifasi",
+            },
+            {
+              id: "brauzer",
+              title: "Brauzer sahifani qanday ko‘rsatadi?",
+            },
+            {
+              id: "tarix",
+              title: "Qisqacha tarix va birinchi fayl",
+            },
           ],
-          content: `
-<h1>HTML nima?</h1>
-<p>HTML — <strong>HyperText Markup Language</strong> ning qisqartmasi. U veb-sahifalarni yaratish uchun ishlatiladigan standart belgilash tilidir.</p>
+          content: `<h2 id="html">HTML vazifasi</h2>
+<p>HTML — <strong>HyperText Markup Language</strong>, veb-sahifa mazmuni va tuzilishini ifodalovchi belgilash tili. Teglar matn, rasm, havola va boshqa elementlarning vazifasini bildiradi.</p>
 
-<h2 id="nima">HTML nima?</h2>
-<p>HTML veb-brauzerga sahifa mazmunini qanday ko'rsatishni aytib beradi. U dasturlash tili emas — u <strong>belgilash tili</strong> bo'lib, teglar orqali matnni, rasmlarni, havolalarni va boshqa elementlarni tasvirlaydi.</p>
-<ul>
-  <li>HTML sahifaning <strong>skeletini</strong> hosil qiladi</li>
-  <li>CSS unga <strong>ko'rinish</strong> beradi</li>
-  <li>JavaScript sahifaga <strong>harakat</strong> qo'shadi</li>
-</ul>
+<p>HTML tuzilishni, CSS ko'rinishni, JavaScript esa interaktiv xatti-harakatni boshqaradi.</p>
 
-<h2 id="tarix">Qisqacha tarix</h2>
-<p>HTML 1991-yilda Tim Berners-Lee tomonidan ixtiro qilingan. Hozirda <strong>HTML5</strong> eng so'nggi va keng qo'llaniladigan versiya hisoblanadi.</p>
+<h2 id="brauzer">Brauzer sahifani qanday ko‘rsatadi?</h2>
+<p>Brauzer HTML matnini o'qib, elementlardan DOM daraxtini tuzadi va sahifani chizadi. Masalan, <code>&lt;h1&gt;</code> sarlavha, <code>&lt;p&gt;</code> paragrafni bildiradi. Element odatda ochuvchi teg, kontent va yopuvchi tegdan iborat; <code>img</code> kabi bo'sh elementlarda yopuvchi teg yo'q.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;h1&gt;Sarlavha&lt;/h1&gt;
+&lt;p&gt;Paragraf matni.&lt;/p&gt;</code></pre>
 
-<h2 id="qanday-ishlaydi">HTML qanday ishlaydi?</h2>
-<p>Brauzer HTML faylini o'qiydi va har bir tegni tushunib, ekranda tegishli elementni chizadi. Masalan, <code>&lt;h1&gt;</code> tegi katta sarlavha ko'rsatadi, <code>&lt;p&gt;</code> tegi esa paragraf.</p>
-          `,
+<h2 id="tarix">Qisqacha tarix va birinchi fayl</h2>
+<p>HTML Tim Berners-Lee tomonidan yaratilgan. Bugungi HTML doimiy yangilanadigan Living Standard sifatida rivojlanadi; HTML5 nomi ko'plab zamonaviy imkoniyatlar uchun ishlatiladi.</p>
+
+<p>Matn muharririda <code>index.html</code> fayl yarating va uni brauzerda oching. Kodni saqlab, sahifani yangilash orqali natijani ko'rish mumkin.</p>
+
+`,
           codeExample: {
             title: "Birinchi HTML sahifa",
             language: "html",
@@ -80,63 +88,100 @@ export const htmlCourse: Course = {
             "Yuqoridagi kodga o'z ismingizni yozuvchi <code>&lt;h2&gt;</code> sarlavha va qisqacha o'zingiz haqida bir gap qo'shing.",
           quiz: [
             {
-              question: "HTML ning to'liq nomi nima?",
+              question: "HTML ning asosiy vazifasi nima?",
               options: [
-                "HyperText Markup Language",
-                "High-Tech Modern Language",
-                "HyperText Modern Links",
-                "Home Tool Markup Language",
+                "Sahifa mazmuni va tuzilishini belgilash",
+                "Ma'lumotlar bazasini boshqarish",
+                "Faqat rang berish",
+                "Serverni ishga tushirish",
               ],
               correct: 0,
               explanation:
-                "HTML — HyperText Markup Language, ya'ni gipermatnli belgilash tili.",
+                "HTML elementlar orqali kontent mazmuni va tuzilishini belgilaydi.",
             },
             {
-              question: "HTML qanday turdagi til?",
+              question: "Brauzer HTML ni o'qiganda nima tuzadi?",
               options: [
-                "Dasturlash tili",
-                "Belgilash tili",
-                "Ma'lumotlar bazasi tili",
-                "Skript tili",
+                "SQL jadvali",
+                "DOM daraxti",
+                "Arxiv fayli",
+                "Faqat rasm",
               ],
               correct: 1,
-              explanation:
-                "HTML dasturlash tili emas, balki belgilash tili (markup language) hisoblanadi.",
+              explanation: "Brauzer HTML elementlaridan DOM daraxtini tuzadi.",
             },
           ],
         },
         {
           id: "html-structure",
           slug: "tuzilish",
-          title: "HTML tuzilishi",
-          description: "HTML hujjatining asosiy tuzilishi",
+          title: "HTML hujjatining to‘liq tuzilishi",
+          description: "DOCTYPE, html, head, body va hujjat daraxti",
           sections: [
-            { id: "doctype", title: "DOCTYPE" },
-            { id: "html-tag", title: "html tegi" },
-            { id: "head", title: "head bo'limi" },
-            { id: "body", title: "body bo'limi" },
+            {
+              id: "doctype",
+              title: "DOCTYPE va standart rejim",
+            },
+            {
+              id: "html",
+              title: "Ildiz element: html",
+            },
+            {
+              id: "head",
+              title: "Head: sahifa haqidagi ma’lumotlar",
+            },
+            {
+              id: "body",
+              title: "Body: ko‘rinadigan kontent",
+            },
+            {
+              id: "ichma-ich",
+              title: "Elementlarni ichma-ich yozish va izohlar",
+            },
           ],
-          content: `
-<h1>HTML hujjat tuzilishi</h1>
-<p>Har bir HTML sahifasi bir xil asosiy tuzilishga ega. Bu tuzilishni yaxshi bilish kelajakda murakkab sahifalar yaratishda katta yordam beradi.</p>
+          content: `<h2 id="doctype">DOCTYPE va standart rejim</h2>
+<p>Hujjat boshida <code>&lt;!DOCTYPE html&gt;</code> deklaratsiyasi yoziladi. Bu element emas: brauzerga standart rendering rejimidan foydalanishni bildiradi. U bo'lmasa, brauzer quirks mode rejimiga tushishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;!DOCTYPE html&gt;</code></pre>
 
-<h2 id="doctype">DOCTYPE deklaratsiyasi</h2>
-<p><code>&lt;!DOCTYPE html&gt;</code> — bu brauzerga hujjat HTML5 formatida ekanligini bildiradi. U har doim faylning birinchi qatorida bo'lishi kerak.</p>
 
-<h2 id="html-tag">&lt;html&gt; tegi</h2>
-<p><code>&lt;html&gt;</code> tegi HTML hujjatining ildiz elementi hisoblanadi. Barcha boshqa teglar shu teg ichida joylashadi. <code>lang</code> atributi sahifa tilini bildiradi.</p>
 
-<h2 id="head">&lt;head&gt; bo'limi</h2>
-<p><code>&lt;head&gt;</code> bo'limida sahifa haqidagi meta-ma'lumotlar (title, charset, description) joylashadi. Bu ma'lumotlar ekranda ko'rinmaydi, lekin brauzer va qidiruv tizimlari uchun muhim.</p>
-<ul>
-  <li><code>&lt;meta charset="UTF-8"&gt;</code> — Uzbek harflarini to'g'ri ko'rsatadi</li>
-  <li><code>&lt;title&gt;</code> — brauzer tabida ko'rinadigan sarlavha</li>
-  <li><code>&lt;meta name="viewport"&gt;</code> — mobil qurilmalarda to'g'ri ko'rsatadi</li>
-</ul>
+<h2 id="html">Ildiz element: html</h2>
+<p><code>&lt;html&gt;</code> hujjatning ildizi bo'lib, <code>head</code> va <code>body</code> ni o'z ichiga oladi. <code>lang="uz"</code> asosiy tilni, <code>dir="ltr"</code> yoki <code>dir="rtl"</code> matn yo'nalishini bildiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;html lang="uz" dir="ltr"&gt;
+  &lt;head&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
 
-<h2 id="body">&lt;body&gt; bo'limi</h2>
-<p><code>&lt;body&gt;</code> bo'limida sahifada ko'rinadigan barcha kontent joylashadi: matn, rasmlar, havolalar, tugmalar va boshqalar.</p>
-          `,
+
+
+<h2 id="head">Head: sahifa haqidagi ma’lumotlar</h2>
+<p><code>&lt;head&gt;</code> sahifa sarlavhasi, kodlash, viewport, metama'lumotlar hamda tashqi resurslarga ulanishlarni saqlaydi. Sahifa nomi <code>&lt;title&gt;</code> ichida yoziladi. Metama'lumotlarni sozlash va resurslarni ulash keyingi tegishli darslarda to'liq ko'riladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mening sahifam&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+
+
+<h2 id="body">Body: ko‘rinadigan kontent</h2>
+<p><code>&lt;body&gt;</code> ichida foydalanuvchi ko'radigan sarlavha, paragraf, rasm, havola, forma va boshqa kontent joylashadi. Hujjatning asosiy tuzilishi: DOCTYPE → html → head va body.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;body&gt;
+  &lt;h1&gt;Salom!&lt;/h1&gt;
+  &lt;p&gt;Bu matn sahifada ko'rinadi.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+
+
+
+<h2 id="ichma-ich">Elementlarni ichma-ich yozish va izohlar</h2>
+<p>Ichki element tashqi elementdan oldin yopiladi: <code>&lt;p&gt;Salom, &lt;strong&gt;do'stim&lt;/strong&gt;!&lt;/p&gt;</code>. Elementlar ichiga faqat ruxsat etilgan turdagi kontentni joylashtiring.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p&gt;Salom, &lt;strong&gt;do'stim&lt;/strong&gt;!&lt;/p&gt;</code></pre>
+
+<p><code>&lt;!-- Izoh --&gt;</code> kodni tushuntiradi va sahifada matn sifatida ko'rinmaydi. Izoh ichiga maxfiy ma'lumot yozmang: u sahifa manbasida o'qiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;!-- Bu izoh sahifada ko'rinmaydi. --&gt;
+&lt;p&gt;Bu matn esa ko'rinadi.&lt;/p&gt;</code></pre>
+
+`,
           codeExample: {
             title: "To'liq HTML tuzilishi",
             language: "html",
@@ -174,198 +219,485 @@ export const htmlCourse: Course = {
 </body>
 </html>`,
           notes: [
-            "<code>lang='uz'</code> atributini qo'shish SEO va accessibility uchun muhim.",
-            "<code>charset='UTF-8'</code> O'zbek harflarini to'g'ri ko'rsatadi.",
-            "<code>&lt;head&gt;</code> va <code>&lt;body&gt;</code> yopish teglarini unutmang.",
+            "DOCTYPE — deklaratsiya, HTML elementi emas.",
+            "Hujjatni tartibli yozing: html ichida head va body bo'lsin.",
+            "lang atributi yordamchi texnologiyalar uchun sahifa tilini bildiradi.",
           ],
           commonMistakes: [
-            "<code>&lt;!DOCTYPE html&gt;</code> ni qo'yishni unutish",
-            "Kontent ni <code>&lt;head&gt;</code> ichiga joylashtirish (bu bo'limda faqat meta-ma'lumotlar bo'lishi kerak)",
+            "DOCTYPE ni yozmaslik.",
+            "Ko'rinadigan kontentni head ichiga joylashtirish.",
+            "Ichma-ich elementlarni noto'g'ri tartibda yopish.",
           ],
           practiceTask:
-            "To'liq HTML tuzilishini yozing: title ni o'z ismingiz bilan to'ldiring, body ichiga o'zingiz haqida qisqa ma'lumot kiriting.",
+            "DOCTYPE, lang, head, title va body dan iborat index.html yarating. Body ichiga sarlavha, paragraf va HTML izoh qo'shing.",
           quiz: [
             {
-              question: "DOCTYPE deklaratsiyasi qayerga yoziladi?",
+              question:
+                "Standart rendering rejimi uchun hujjat boshida nima yoziladi?",
               options: [
-                "head ichiga",
-                "body ichiga",
-                "Faylning birinchi qatoriga",
-                "html tegi ichiga",
+                "&lt;!DOCTYPE html&gt;",
+                "&lt;doctype HTML5&gt;",
+                "&lt;head&gt;",
+                "&lt;meta&gt;",
               ],
-              correct: 2,
+              correct: 0,
               explanation:
-                "DOCTYPE hujjatning eng birinchi qatorida, hatto html tegidan ham oldin yoziladi.",
+                "&lt;!DOCTYPE html&gt; standart rejimni tanlashga xizmat qiladigan deklaratsiya.",
             },
             {
-              question: "Qaysi bo'limda sahifaning ko'rinadigan kontenti bo'ladi?",
-              options: ["head", "meta", "body", "title"],
+              question: "Ko'rinadigan sahifa kontenti qayerda yoziladi?",
+              options: ["head", "title", "body", "meta"],
               correct: 2,
               explanation:
-                "Ekranda ko'rinadigan barcha kontent body bo'limiga joylashtiriladi.",
+                "Sahifaning asosiy ko'rinadigan kontenti body ichida yoziladi.",
+            },
+            {
+              question: "html elementidagi lang atributi nimani bildiradi?",
+              options: [
+                "Sahifa rangini",
+                "Asosiy tilni",
+                "Fayl hajmini",
+                "Shrift nomini",
+              ],
+              correct: 1,
+              explanation:
+                "lang yordamchi texnologiyalar va boshqa vositalarga asosiy tilni bildiradi.",
+            },
+          ],
+        },
+        {
+          id: "tag-data-attributes",
+          slug: "atributlar",
+          title: "HTML atributlari: id, class va data-*",
+          description:
+            "Global atributlar, elementlarni aniqlash va maxsus ma'lumotlar",
+          sections: [
+            {
+              id: "sintaksis",
+              title: "Atribut yozish qoidalari",
+            },
+            {
+              id: "global",
+              title: "Global atributlar",
+            },
+            {
+              id: "data",
+              title: "data-* orqali maxsus ma’lumot",
+            },
+          ],
+          content: `<h2 id="sintaksis">Atribut yozish qoidalari</h2>
+<p>Atribut ochuvchi tegda yozilib, elementga qo'shimcha ma'lumot beradi: <code>&lt;p id="izoh" class="matn"&gt;</code>. Qiymatlarni qo'shtirnoqqa oling. <code>hidden</code>, <code>disabled</code> kabi boolean atributlarda mavjudlikning o'zi yoqilgan holatni bildiradi; <code>disabled="false"</code> ham elementni o'chiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p id="izoh" class="matn"&gt;Izoh matni&lt;/p&gt;
+&lt;input type="text" disabled&gt;</code></pre>
+
+
+<h2 id="global">Global atributlar</h2>
+<ul><li><code>id</code> — hujjat ichidagi noyob identifikator; havola va label bilan bog'lashda ishlatiladi.</li><li><code>class</code> — bir yoki bir nechta guruh nomi; bir necha elementga berilishi mumkin.</li><li><code>title</code> — qo'shimcha maslahat; ko'rinadigan yorliq o'rnini bosmaydi.</li><li><code>lang</code>, <code>dir</code> — til va matn yo'nalishi.</li><li><code>hidden</code> — joriy holatda ko'rsatilmasligi kerak bo'lgan kontent.</li></ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;div id="profil" class="karta" lang="uz" dir="ltr"&gt;
+  &lt;p title="Qo'shimcha ma'lumot"&gt;Ali Valiyev&lt;/p&gt;
+  &lt;p hidden&gt;Hozircha yashirin matn&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h2 id="data">data-* orqali maxsus ma’lumot</h2>
+<p><code>data-id="42"</code>, <code>data-user-name="Ali"</code> kabi atributlar element bilan bog'liq ma'lumotni saqlaydi. Ular o'zidan-o'zi ko'rinishni o'zgartirmaydi. CSS atribut selektori va JavaScript orqali ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;article data-id="42" data-user-name="Ali"&gt;
+  Foydalanuvchi kartasi
+&lt;/article&gt;</code></pre>
+<p><code>element.dataset.userName</code> — <code>data-user-name</code> qiymati. Qiymatlar string bo'ladi; hisoblash uchun kerak bo'lsa <code>Number()</code> orqali songa aylantiriladi. Maxfiy ma'lumotni HTML atributlarida saqlamang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>const karta = document.querySelector('[data-id="42"]');
+const ism = karta.dataset.userName; // "Ali"
+const id = Number(karta.dataset.id); // 42</code></pre>
+`,
+          codeExample: {
+            title: "HTML atributlari: id, class va data-*",
+            language: "html",
+            code: `<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><title>Atributlar</title></head>
+<body>
+<h1>HTML atributlari</h1>
+<article id="kurs-html" class="kurs" data-id="1" data-name="HTML kursi" data-price="0">
+  <h2>HTML kursi</h2>
+  <p class="tavsif" title="Boshlang'ich kurs">HTML asoslarini o'rganing.</p>
+  <button type="button" id="malumot">Kurs ma'lumotini ko'rsatish</button>
+</article>
+<p id="natija" aria-live="polite"></p>
+<button type="button" disabled>Hozircha mavjud emas</button>
+<p hidden>Bu matn hidden atributi olib tashlanganda ko'rinadi.</p>
+<script>
+  document.getElementById('malumot').addEventListener('click', function () {
+    const kurs = document.getElementById('kurs-html');
+    document.getElementById('natija').textContent =
+      kurs.dataset.name + ' — ' + Number(kurs.dataset.price) + " so'm";
+  });
+</script>
+</body>
+</html>`,
+          },
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><title>Atributlar</title></head>
+<body>
+<h1>HTML atributlari</h1>
+<article id="kurs-html" class="kurs" data-id="1" data-name="HTML kursi" data-price="0">
+  <h2>HTML kursi</h2>
+  <p class="tavsif" title="Boshlang'ich kurs">HTML asoslarini o'rganing.</p>
+  <button type="button" id="malumot">Kurs ma'lumotini ko'rsatish</button>
+</article>
+<p id="natija" aria-live="polite"></p>
+<button type="button" disabled>Hozircha mavjud emas</button>
+<p hidden>Bu matn hidden atributi olib tashlanganda ko'rinadi.</p>
+<script>
+  document.getElementById('malumot').addEventListener('click', function () {
+    const kurs = document.getElementById('kurs-html');
+    document.getElementById('natija').textContent =
+      kurs.dataset.name + ' — ' + Number(kurs.dataset.price) + " so'm";
+  });
+</script>
+</body>
+</html>`,
+          notes: [
+            "id hujjat bo'ylab noyob, class esa qayta ishlatiladigan bo'ladi.",
+            "data-user-name JavaScript da dataset.userName orqali o'qiladi.",
+            "data-* qiymatlari string bo'ladi va sahifa manbasida ko'rinadi.",
+          ],
+          commonMistakes: [
+            "Bir nechta elementga bir xil id berish.",
+            "Boolean atributga false yozib uni o'chirilgan deb hisoblash.",
+            "Maxfiy ma'lumotni data-* ichiga yozish.",
+          ],
+          practiceTask:
+            "Uchta mahsulot kartasi yarating. Har biriga noyob id, umumiy class va data-id, data-name, data-price atributlarini bering.",
+          quiz: [
+            {
+              question:
+                "Qaysi atribut qiymati hujjat ichida noyob bo'lishi kerak?",
+              options: ["class", "title", "id", "lang"],
+              correct: 2,
+              explanation:
+                "id elementni hujjat bo'ylab noyob aniqlaydi; class takrorlanishi mumkin.",
+            },
+            {
+              question:
+                "data-user-name qiymatini dataset orqali qanday o'qiladi?",
+              options: [
+                "element.dataset.userName",
+                "element.dataset.dataUserName",
+                "element.user-name",
+                "element.data.userName",
+              ],
+              correct: 0,
+              explanation:
+                "dataset da data-user-name nomi userName ga aylanadi.",
+            },
+            {
+              question: 'disabled="false" yozilgan input qanday bo\'ladi?',
+              options: [
+                "Faol",
+                "O'chirilgan",
+                "Faqat yashirin",
+                "Faqat o'qiladigan",
+              ],
+              correct: 1,
+              explanation:
+                "Boolean disabled atributining mavjudligi uni yoqadi; o'chirish uchun atributni olib tashlash kerak.",
+            },
+          ],
+        },
+        {
+          id: "html-entities",
+          slug: "entitylar",
+          title: "HTML entitylar va UTF-8",
+          description: "Maxsus belgilarni yozish va matnni to‘g‘ri ko‘rsatish",
+          sections: [
+            {
+              id: "utf8",
+              title: "Unicode va UTF-8 nima?",
+            },
+            {
+              id: "entity",
+              title: "Entity nima uchun kerak?",
+            },
+            {
+              id: "kerakli-belgilar",
+              title: "Eng kerakli entitylar",
+            },
+            {
+              id: "oddiy-matn",
+              title: "Qachon entity kerak emas?",
+            },
+          ],
+          content: `<h2 id="utf8">Unicode va UTF-8 nima?</h2>
+<p>Kompyuter matnni saqlash uchun har bir belgini raqam bilan belgilaydi. <strong>Unicode</strong> — harflar, belgilar va emoji uchun shu raqamlarni belgilaydigan umumiy tizim.</p>
+<p><strong>UTF-8</strong> esa shu belgilarni faylda saqlash usuli. Hozircha bitta amaliy qoidani bilish yetarli: HTML faylni UTF-8 formatida saqlang va <code>&lt;head&gt;</code> ichiga <code>&lt;meta charset="UTF-8"&gt;</code> yozing. Shunda o‘zbekcha matn va emoji to‘g‘ri ko‘rsatiladi.</p>
+
+<h2 id="entity">Entity nima uchun kerak?</h2>
+<p>Brauzer <code>&lt;div&gt;</code> yozuvini ko‘rsa, uni HTML tegi deb tushunadi. Lekin ba’zan biz shu yozuvning o‘zini sahifada matn qilib ko‘rsatmoqchi bo‘lamiz.</p>
+<p>Buning uchun <code>&lt;</code> o‘rniga <code>&amp;lt;</code>, <code>&gt;</code> o‘rniga <code>&amp;gt;</code> yozamiz. Belgining bunday maxsus yozilishi <strong>entity</strong> deyiladi. U <code>&amp;</code> bilan boshlanadi va <code>;</code> bilan tugaydi.</p>
+
+<h2 id="kerakli-belgilar">Eng kerakli entitylar</h2>
+<ul>
+  <li><code>&amp;lt;</code> → <strong>&lt;</strong> — kichik belgisi.</li>
+  <li><code>&amp;gt;</code> → <strong>&gt;</strong> — katta belgisi.</li>
+  <li><code>&amp;amp;</code> → <strong>&amp;</strong> — “va” belgisi.</li>
+  <li><code>&amp;copy;</code> → <strong>©</strong> — mualliflik belgisi.</li>
+  <li><code>&amp;nbsp;</code> → uzilmaydigan bo‘shliq. Masalan, <strong>50&nbsp;000</strong> sonining ikki qismi alohida qatorlarga bo‘linib ketmaydi.</li>
+</ul>
+<p>Quyidagi namunada koddagi maxsus yozuv bilan natijadagi belgini solishtiring:</p>
+<pre><code>&lt;p&gt;&amp;lt;div&amp;gt; — HTML tegi.&lt;/p&gt;
+&lt;p&gt;Ali &amp;amp; Vali&lt;/p&gt;
+&lt;p&gt;&amp;copy; Kitob do‘koni — 50&amp;nbsp;000 so‘m&lt;/p&gt;</code></pre>
+
+<h2 id="oddiy-matn">Qachon entity kerak emas?</h2>
+<p>O‘zbekcha harflar, oddiy matn va emojini UTF-8 faylda bevosita yozishingiz mumkin: <strong>Salom, O‘zbekiston! 😀</strong> Har bir harfni maxsus yozuvga aylantirish kerak emas.</p>
+<p><strong>Esda qolsin:</strong> UTF-8 matnning to‘g‘ri ko‘rsatilishiga xizmat qiladi. Entity esa kerakli belgini HTML ichida yozishning maxsus usulidir. Barcha entitylarni yodlash shart emas.</p>`,
+          codeExample: {
+            title: "Maxsus belgilar",
+            language: "html",
+            code: `<p>&lt;div&gt; — HTML tegi.</p>
+<p>Ali &amp; Vali</p>
+<p>&copy; Kitob do‘koni — 50&nbsp;000 so‘m</p>`,
+          },
+          liveEditorDefault: `<p>&lt;div&gt; — HTML tegi.</p>
+<p>Ali &amp; Vali</p>
+<p>&copy; Kitob do‘koni — 50&nbsp;000 so‘m</p>`,
+          notes: [
+            "Faylni UTF-8 formatida saqlang va head ichida meta charset ni yozing.",
+            "Entity oxiridagi <code>;</code> belgisini unutmang.",
+            "Barcha entitylarni yodlash shart emas; keraklisini topib ishlating.",
+          ],
+          commonMistakes: [
+            "<code>&lt;div&gt;</code> yozuvini matn sifatida ko‘rsatish uchun <code>&amp;lt;div&amp;gt;</code> o‘rniga oddiy teg yozish.",
+            "Oddiy matndagi har bir harf uchun entity yozishga urinish.",
+          ],
+          practiceTask:
+            "Namunani o‘zgartiring: <code>&lt;p&gt;</code> yozuvini sahifada oddiy matn sifatida ko‘rsating va © belgisidan keyin o‘z ismingizni yozing.",
+          quiz: [
+            {
+              question:
+                "Sahifada &lt; belgisini matn sifatida ko‘rsatish uchun nima yoziladi?",
+              options: ["&amp;lt;", "&amp;gt;", "&amp;copy;", "&amp;nbsp;"],
+              correct: 0,
+              explanation:
+                "&amp;lt; yozuvi natijada &lt; belgisini ko‘rsatadi.",
+            },
+            {
+              question: "&amp;nbsp; nima uchun ishlatiladi?",
+              options: [
+                "Yangi paragraf yaratish uchun",
+                "So‘z yoki son qismlarini bir qatorda saqlaydigan bo‘shliq uchun",
+                "Matnni qalin qilish uchun",
+                "Rasm chiqarish uchun",
+              ],
+              correct: 1,
+              explanation:
+                "Masalan, 50&amp;nbsp;000 yozilsa, sonning ikki qismi alohida qatorlarga ajralmaydi.",
+            },
+            {
+              question: "UTF-8 faylda o‘zbekcha matn va emoji qanday yoziladi?",
+              options: [
+                "Har bir harf uchun entity yozish shart",
+                "Oddiy matn sifatida bevosita yozish mumkin",
+                "Faqat rasm sifatida qo‘shiladi",
+                "HTML da yozib bo‘lmaydi",
+              ],
+              correct: 1,
+              explanation:
+                "UTF-8 o‘zbekcha harflar va emojini qo‘llaydi. Ularni bevosita yozishingiz mumkin.",
             },
           ],
         },
       ],
     },
     {
-      title: "Matn elementlari",
+      title: "Matn va ma’lumotlar",
       lessons: [
         {
           id: "html-headings",
           slug: "sarlavhalar",
-          title: "Sarlavhalar (Headings)",
-          description: "h1 dan h6 gacha sarlavha teglari",
+          title: "HTML sarlavhalari: h1–h6",
+          description: "Asosiy sarlavha va bo‘limlarni sodda tartibda yozish",
           sections: [
-            { id: "heading-darajalari", title: "Sarlavha darajalari" },
-            { id: "seo", title: "SEO ahamiyati" },
+            {
+              id: "darajalar",
+              title: "Sarlavha darajalari nima?",
+            },
+            {
+              id: "tartib",
+              title: "Qaysi sarlavhani tanlash kerak?",
+            },
           ],
-          content: `
-<h1>Sarlavhalar (Headings)</h1>
-<p>HTML da sarlavhalar uchun 6 ta daraja mavjud: <code>&lt;h1&gt;</code> dan <code>&lt;h6&gt;</code> gacha. <code>&lt;h1&gt;</code> eng katta va muhim, <code>&lt;h6&gt;</code> esa eng kichik sarlavha.</p>
-
-<h2 id="heading-darajalari">Sarlavha darajalari</h2>
-<p>Sarlavhalar sahifaning tuzilishini va ierarxiyasini belgilaydi. Kitobdagi bob va bo'limlarga o'xshaydi:</p>
+          content: `<h2 id="darajalar">Sarlavha darajalari nima?</h2>
+<p>Sarlavha sahifadagi matn nima haqida ekanini bildiradi. HTML da buning uchun <code>&lt;h1&gt;</code> dan <code>&lt;h6&gt;</code> gacha oltita teg bor.</p>
+<p>Ularni kitobdagi nom, bob va kichik bo‘limlarga o‘xshatish mumkin:</p>
 <ul>
-  <li><code>&lt;h1&gt;</code> — Asosiy sarlavha (sahifada odatda bitta bo'ladi)</li>
-  <li><code>&lt;h2&gt;</code> — Katta bo'lim sarlavhasi</li>
-  <li><code>&lt;h3&gt;</code> — Kichik bo'lim sarlavhasi</li>
-  <li><code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code>, <code>&lt;h6&gt;</code> — Chuqur ierarxiya uchun</li>
+  <li><code>h1</code> — sahifaning asosiy nomi.</li>
+  <li><code>h2</code> — shu sahifadagi katta bo‘lim nomi.</li>
+  <li><code>h3</code> — h2 bo‘limi ichidagi kichik bo‘lim nomi.</li>
+  <li><code>h4</code>, <code>h5</code>, <code>h6</code> — yanada kichik bo‘limlar uchun. Oddiy sahifada ular har doim ham kerak bo‘lmaydi.</li>
 </ul>
+<p>Masalan, blog nomi — h1, “Sayohatlar” bo‘limi — h2, shu bo‘limdagi “Toshkentga sayohat” sarlavhasi — h3:</p>
+<pre><code>&lt;h1&gt;Mening blogim&lt;/h1&gt;
+&lt;h2&gt;Sayohatlar&lt;/h2&gt;
+&lt;h3&gt;Toshkentga sayohat&lt;/h3&gt;</code></pre>
 
-<h2 id="seo">SEO ahamiyati</h2>
-<p>Qidiruv tizimlari (Google, Yandex) sahifani tushunish uchun sarlavhalarga katta e'tibor beradi. <code>&lt;h1&gt;</code> eng muhim kalit so'zlarni o'z ichiga olishi kerak.</p>
-          `,
+<h2 id="tartib">Qaysi sarlavhani tanlash kerak?</h2>
+<p><strong>Matnning sahifadagi vazifasiga qarang.</strong> Asosiy nom uchun odatda bitta h1 yozing. Yangi katta bo‘lim ochilsa h2, uning ichida kichik bo‘lim ochilsa h3 ishlating. Bir darajadagi bo‘limlarga bir xil teg beriladi: masalan, “Sayohatlar” ham, “Taomlar” ham h2 bo‘lishi mumkin.</p>
+<p>Sarlavhani faqat katta yoki kichik ko‘rinishi uchun tanlamang. Matn o‘lchami CSS bilan o‘zgartiriladi. Sarlavhalarning tartibli bo‘lishi esa o‘quvchiga va sahifani ovozli o‘qiydigan dasturlarga kerakli bo‘limni topishda yordam beradi.</p>`,
           codeExample: {
-            title: "Barcha sarlavha darajalari",
+            title: "Sarlavhalar tartibi",
             language: "html",
-            code: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <title>Sarlavhalar</title>
-</head>
-<body>
-  <h1>H1 - Asosiy sarlavha</h1>
-  <h2>H2 - Katta bo'lim</h2>
-  <h3>H3 - Kichik bo'lim</h3>
-  <h4>H4 - Pastki bo'lim</h4>
-  <h5>H5 - Kichikroq</h5>
-  <h6>H6 - Eng kichik</h6>
-</body>
-</html>`,
+            code: "<h1>Mening blogim</h1>\n<h2>Sayohatlar</h2>\n<h3>Toshkentga sayohat</h3>",
           },
           liveEditorDefault: `<h1>Mening blogim</h1>
-<h2>Texnologiya</h2>
-<h3>Web dasturlash</h3>
-<p>HTML o'rganish juda qiziqarli!</p>
-<h3>Mobil ilovalar</h3>
-<p>Mobil dasturlash ham muhim.</p>`,
+<h2>Sayohatlar</h2>
+<h3>Toshkentga sayohat</h3>`,
           notes: [
-            "Bir sahifada faqat bitta <code>&lt;h1&gt;</code> bo'lishi tavsiya etiladi.",
-            "Sarlavha darajalarini o'tkazib yubormang (h1 dan h3 ga o'tish noto'g'ri).",
+            "Har bir sahifada barcha oltita darajani ishlatish shart emas.",
+            "Yangi katta bo‘lim boshlansa, yana h2 ishlatish mumkin.",
           ],
           commonMistakes: [
-            "Matnni katta qilish uchun h1 ishlatish (CSS ishlatish kerak)",
-            "Sarlavha darajalarini ierarxiyasiz tasodifiy ishlatish",
+            "Faqat kichikroq ko‘rinsin deb h2 o‘rniga h5 tanlash.",
+            "Oddiy paragrafni sarlavha tegi ichiga yozish.",
           ],
           practiceTask:
-            "O'z blog sahifangizni tasavvur qiling: h1 bilan blog nomi, h2 bilan bo'limlar, h3 bilan maqola sarlavhalarini yozing.",
+            "Namunadagi blog nomini o‘zgartiring. Keyin “Taomlar” nomli yangi h2 bo‘limini va uning ostiga h3 bilan bir taom nomini qo‘shing.",
           quiz: [
             {
-              question: "Sahifada nechta h1 bo'lishi tavsiya etiladi?",
-              options: ["Istalgancha", "Faqat bitta", "Ikkita", "Uchta"],
+              question:
+                "Sahifaning asosiy nomi uchun odatda qaysi teg ishlatiladi?",
+              options: ["h1", "h3", "p", "br"],
+              correct: 0,
+              explanation: "h1 sahifaning asosiy sarlavhasi uchun ishlatiladi.",
+            },
+            {
+              question:
+                "h2 bo‘limining ichida kichik bo‘lim ochmoqchisiz. Qaysi teg mos?",
+              options: ["h1", "h3", "h6", "p"],
               correct: 1,
               explanation:
-                "SEO va accessibility uchun sahifada faqat bitta h1 bo'lishi tavsiya etiladi.",
+                "h3 — h2 dan keyingi daraja, ya’ni uning ichidagi kichik bo‘lim sarlavhasi.",
             },
           ],
         },
         {
           id: "html-paragraphs",
           slug: "paragraflar",
-          title: "Paragraflar va matn",
-          description: "p, br, hr teglari va matn formatlash",
+          title: "Paragraflar va yangi qatorlar",
+          description: "p, br va hr teglarining farqi",
           sections: [
-            { id: "p-tegi", title: "Paragraf tegi" },
-            { id: "br-hr", title: "br va hr teglari" },
+            {
+              id: "p",
+              title: "p, br va hr nima qiladi?",
+            },
+            {
+              id: "namuna",
+              title: "Bitta oddiy namuna",
+            },
           ],
-          content: `
-<h1>Paragraflar va matn</h1>
-<p>Matn kontentini tuzish uchun HTML da bir nechta asosiy teglar mavjud. Ularni to'g'ri ishlatish sahifani o'qilishi va tuzilishini yaxshilaydi.</p>
+          content: `<h2 id="p">p, br va hr nima qiladi?</h2>
+<ul>
+  <li><code>&lt;p&gt;</code> — alohida paragraf yaratadi. Har bir yangi fikrni yangi paragrafda yozing.</li>
+  <li><code>&lt;br&gt;</code> — shu paragraf ichida yangi qatorga o‘tkazadi. Masalan, manzil yoki she’r yozishda kerak bo‘ladi.</li>
+  <li><code>&lt;hr&gt;</code> — mavzu almashganini bildiradi. Brauzer odatda uning o‘rnida chiziq ko‘rsatadi.</li>
+</ul>
 
-<h2 id="p-tegi">Paragraf tegi &lt;p&gt;</h2>
-<p><code>&lt;p&gt;</code> tegi matn paragraflarini belgilaydi. Brauzer har bir paragraf atrofida avtomatik bo'sh joy qo'shadi. Paragraflar orasidagi bo'sh joylar va qatorlar brauzer tomonidan e'tiborga olinmaydi — buni CSS bilan boshqarish kerak.</p>
-
-<h2 id="br-hr">br va hr teglari</h2>
-<p><code>&lt;br&gt;</code> — qator uzish (line break). Yopish tegi yo'q, o'z-o'zini yopadi.</p>
-<p><code>&lt;hr&gt;</code> — gorizontal chiziq (horizontal rule). Mavzular orasini ajratish uchun ishlatiladi.</p>
-          `,
+<h2 id="namuna">Bitta oddiy namuna</h2>
+<p>Quyida <code>p</code> matnlarni paragraflarga ajratadi, <code>br</code> shahar nomini yangi qatorga tushiradi, <code>hr</code> esa keyingi mavzuni ajratadi:</p>
+<pre><code>&lt;p&gt;Men HTML o‘rganyapman.&lt;/p&gt;
+&lt;p&gt;Manzilim:&lt;br&gt;Toshkent shahri&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Endi sevimli mashg‘ulotlarim haqida.&lt;/p&gt;</code></pre>
+<p><strong>Esda tuting:</strong> kod yozayotganda Enter bosishning o‘zi sahifada yangi qator yaratmaydi. Buning uchun yangi paragraf yoki kerakli joyda <code>br</code> ishlating.</p>`,
           codeExample: {
-            title: "Paragraf va matn teglari",
+            title: "Paragraf, yangi qator va ajratish",
             language: "html",
-            code: `<p>Bu birinchi paragraf. HTML da matn yozish juda oson.</p>
-<p>Bu ikkinchi paragraf.<br />Bu yangi qator, lekin yangi paragraf emas.</p>
-<hr />
-<p>Bu ajratgichdan keyingi paragraf.</p>`,
+            code: "<p>Men HTML o‘rganyapman.</p>\n<p>Manzilim:<br>Toshkent shahri</p>\n<hr>\n<p>Endi sevimli mashg‘ulotlarim haqida.</p>",
           },
-          liveEditorDefault: `<h1>Mening hikoyam</h1>
-<p>Bu birinchi paragraf. Men HTML o'rganmoqdaman.</p>
-<p>Bu ikkinchi paragraf.<br />Qator uzish uchun br ishlatiladi.</p>
-<hr />
-<p>Chiziqdan keyingi yangi bo'lim.</p>`,
+          liveEditorDefault: `<p>Men HTML o‘rganyapman.</p>
+<p>Manzilim:<br>Toshkent shahri</p>
+<hr>
+<p>Endi sevimli mashg‘ulotlarim haqida.</p>`,
           notes: [
-            "<code>&lt;br&gt;</code> ni ko'p ishlatmang — oraliqni CSS bilan boshqarish yaxshiroq.",
-            "HTML da bo'sh joylar va yangi qatorlar brauzerda avtomatik bir probel sifatida ko'rinadi.",
+            "<code>p</code> tegi <code>&lt;/p&gt;</code> bilan yopiladi. <code>br</code> va <code>hr</code> uchun yopuvchi teg yozilmaydi.",
           ],
           commonMistakes: [
-            "Paragraflar orasiga &lt;br&gt;&lt;br&gt; qo'yish — buning o'rniga &lt;p&gt; ishlating",
+            "Matnlar orasini ochish uchun ketma-ket ko‘p <code>br</code> yozish. Masofani CSS bilan boshqaring.",
           ],
           practiceTask:
-            "O'zingiz haqida 3 ta paragraf yozing. Har ikki paragraf orasiga hr qo'shing.",
+            "Namunadagi matnlarni o‘zingizga moslang: birinchi paragrafda o‘zingiz haqingizda yozing, manzildagi shahar nomini almashtiring.",
           quiz: [
             {
-              question: "Qaysi teg yangi qatorga o'tish uchun ishlatiladi?",
-              options: ["<code>&lt;p&gt;</code>", "<code>&lt;hr&gt;</code>", "<code>&lt;br&gt;</code>", "<code>&lt;nl&gt;</code>"],
-              correct: 2,
+              question:
+                "Bir paragraf ichida yangi qatorga o‘tish uchun qaysi teg kerak?",
+              options: ["br", "hr", "h1", "img"],
+              correct: 0,
               explanation:
-                "<code>&lt;br&gt;</code> — break qisqartmasi bo'lib, qator uzish uchun ishlatiladi.",
+                "br yangi paragraf ochmaydi, faqat yangi qatorga o‘tkazadi.",
+            },
+            {
+              question: "Alohida paragraf qaysi teg bilan yoziladi?",
+              options: ["hr", "p", "br", "title"],
+              correct: 1,
+              explanation: "p matnni alohida paragraf qilib ko‘rsatadi.",
             },
           ],
         },
         {
           id: "html-formatting",
           slug: "formatlash",
-          title: "Matn formatlash",
-          description: "bold, italic, underline va boshqa formatlash teglari",
+          title: "Matn semantikasi va formatlash",
+          description:
+            "strong, em, b, i, mark, code va boshqa matn elementlari",
           sections: [
-            { id: "qalin-kursiv", title: "Qalin va kursiv" },
-            { id: "boshqa-formatlar", title: "Boshqa formatlash" },
+            {
+              id: "urgular",
+              title: "Muhimlik va urg‘u: strong va em",
+            },
+            {
+              id: "b-i",
+              title: "b, i va u ning vazifasi",
+            },
+            {
+              id: "belgilash",
+              title: "Belgilash va tahrirlar",
+            },
+            {
+              id: "kod-iqtibos",
+              title: "Kod, qisqartma va iqtibos",
+            },
           ],
-          content: `
-<h1>Matn formatlash teglari</h1>
-<p>HTML da matnni vizual va semantik jihatdan formatlash mumkin. Ba'zi teglar faqat ko'rinishni o'zgartirsa, ba'zilari semantik ma'no ham beradi.</p>
+          content: `<h2 id="urgular">Muhimlik va urg‘u: strong va em</h2>
+<p><code>&lt;strong&gt;</code> muhimlik, jiddiylik yoki dolzarblikni bildiradi; <code>&lt;em&gt;</code> esa gapdagi urg'uni ifodalaydi. Ular odatda qalin va kursiv ko'rsatiladi, lekin tanlovni ma'nosiga qarab qiling.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p&gt;&lt;strong&gt;Diqqat:&lt;/strong&gt; fayl o'chiriladi.&lt;/p&gt;
+&lt;p&gt;Men &lt;em&gt;aynan shu&lt;/em&gt; kitobni tanladim.&lt;/p&gt;</code></pre>
 
-<h2 id="qalin-kursiv">Qalin va kursiv</h2>
-<ul>
-  <li><code>&lt;strong&gt;</code> — muhim matn (qalin, semantik ma'nosi bor)</li>
-  <li><code>&lt;b&gt;</code> — faqat qalin ko'rinish (semantik ma'nosi yo'q)</li>
-  <li><code>&lt;em&gt;</code> — ta'kidlangan matn (kursiv, semantik ma'nosi bor)</li>
-  <li><code>&lt;i&gt;</code> — faqat kursiv ko'rinish</li>
-</ul>
 
-<h2 id="boshqa-formatlar">Boshqa formatlash teglari</h2>
-<ul>
-  <li><code>&lt;u&gt;</code> — tagiga chizilgan matn</li>
-  <li><code>&lt;mark&gt;</code> — sariq rang bilan ta'kidlangan</li>
-  <li><code>&lt;del&gt;</code> — o'chirilgan matn</li>
-  <li><code>&lt;ins&gt;</code> — qo'shilgan matn</li>
-  <li><code>&lt;sup&gt;</code> — yuqori indeks (x²)</li>
-  <li><code>&lt;sub&gt;</code> — pastki indeks (H₂O)</li>
-  <li><code>&lt;small&gt;</code> — kichik matn</li>
-  <li><code>&lt;code&gt;</code> — kod matni</li>
-</ul>
-          `,
+<h2 id="b-i">b, i va u ning vazifasi</h2>
+<p><code>&lt;b&gt;</code> qo'shimcha muhimlik bermasdan e'tibor qaratiladigan matn, <code>&lt;i&gt;</code> boshqa ohangdagi matn yoki terminlar, <code>&lt;u&gt;</code> matn bo'lagidagi izoh yoki belgilash uchun ishlatiladi. Faqat qalinlik, kursiv yoki tagchiziq kerak bo'lsa CSS ishlating.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p&gt;Kalit so'z: &lt;b&gt;HTML&lt;/b&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Homo sapiens&lt;/i&gt; — ilmiy nom.&lt;/p&gt;
+&lt;p&gt;Xato yozuv: &lt;u&gt;kompyuterlarimz&lt;/u&gt;.&lt;/p&gt;</code></pre>
+
+
+<h2 id="belgilash">Belgilash va tahrirlar</h2>
+<ul><li><code>&lt;mark&gt;</code> — joriy kontekstga tegishli ajratilgan matn.</li><li><code>&lt;del&gt;</code> va <code>&lt;ins&gt;</code> — o'chirilgan va qo'shilgan matn.</li><li><code>&lt;small&gt;</code> — izoh yoki mualliflik kabi yon ma'lumot.</li><li><code>&lt;sup&gt;</code> va <code>&lt;sub&gt;</code> — yuqori va pastki indeks: x², H₂O.</li></ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p&gt;Natija: &lt;mark&gt;HTML&lt;/mark&gt; kursi.&lt;/p&gt;
+&lt;p&gt;Narx: &lt;del&gt;100 000&lt;/del&gt; &lt;ins&gt;80 000&lt;/ins&gt; so'm.&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Soliqlar narxga kiritilgan.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;x&lt;sup&gt;2&lt;/sup&gt; va H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+
+
+<h2 id="kod-iqtibos">Kod, qisqartma va iqtibos</h2>
+<p><code>&lt;code&gt;</code> kod bo'lagini, <code>&lt;pre&gt;</code> esa bo'shliqlari va qatorlari saqlanadigan matnni bildiradi. Ularni birga qo'llash mumkin. HTML kodini matn sifatida chiqarishda maxsus belgilarni entity bilan yozing.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;Salom!&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+<p><code>&lt;q&gt;</code> qisqa iqtibos, <code>&lt;blockquote&gt;</code> alohida iqtibos bloki, <code>&lt;cite&gt;</code> asar nomi, <code>&lt;abbr&gt;</code> qisqartma uchun ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;p&gt;U &lt;q&gt;Bilim — kuch&lt;/q&gt; dedi.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;O'qish — izlanishning boshlanishi.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;Asar: &lt;cite&gt;O'tkan kunlar&lt;/cite&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;&lt;/p&gt;</code></pre>
+`,
           codeExample: {
             title: "Formatlash teglari",
             language: "html",
@@ -383,229 +715,89 @@ export const htmlCourse: Course = {
 <p>H<sub>2</sub>O — suvning formulasi</p>
 <p>x<sup>2</sup> + y<sup>2</sup></p>`,
           notes: [
-            "Accessibility uchun <code>&lt;strong&gt;</code> va <code>&lt;em&gt;</code> ni afzal ko'ring — ular semantik ma'no beradi.",
-            "Screen-reader qurilmalar <code>&lt;strong&gt;</code> ni alohida ovoz bilan o'qiydi.",
+            "Tegni ma'nosiga qarab tanlang, tashqi ko'rinishni CSS orqali boshqaring.",
+            "Kod ichidagi < va & belgilarini matn sifatida ko'rsatishda escape qiling.",
           ],
           commonMistakes: [
-            "Barcha qalin matn uchun <code>&lt;b&gt;</code> ishlatish — muhim matn uchun <code>&lt;strong&gt;</code> tavsiya etiladi",
+            "strong va em ni faqat bezak uchun ishlatish.",
+            "Har qanday tagchiziqli matnni havolaga o'xshatib yuborish.",
           ],
           practiceTask:
             "Kimyoviy formula yozing: CO₂ (karbonat angidrid). H₂SO₄ (sulfat kislota). E=mc² formulasini yozing.",
           quiz: [
             {
-              question:
-                "Semantik jihatdan muhim matnni qalin ko'rsatish uchun qaysi teg to'g'ri?",
-              options: ["<code>&lt;b&gt;</code>", "<code>&lt;bold&gt;</code>", "<code>&lt;strong&gt;</code>", "<code>&lt;heavy&gt;</code>"],
-              correct: 2,
+              question: "Semantik muhimlikni bildiruvchi element qaysi?",
+              options: ["strong", "span", "br", "style"],
+              correct: 0,
               explanation:
-                "<code>&lt;strong&gt;</code> tegi semantik ma'nosi bor qalin teg hisoblanadi.",
+                "strong muhimlik, jiddiylik yoki dolzarblik bildiradi.",
             },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Havolalar va rasmlar",
-      lessons: [
-        {
-          id: "html-links",
-          slug: "havolalar",
-          title: "Havolalar (Links)",
-          description: "a tegi, href, target va boshqa atributlar",
-          sections: [
-            { id: "a-tegi", title: "a tegi" },
-            { id: "target", title: "target atributi" },
-            { id: "email-tel", title: "Email va telefon" },
-          ],
-          content: `
-<h1>Havolalar (Links)</h1>
-<p>Havolalar internetning asosi hisoblanadi. <code>&lt;a&gt;</code> (anchor) tegi yordamida bir sahifadan boshqasiga o'tish mumkin.</p>
-
-<h2 id="a-tegi">a tegi va href atributi</h2>
-<p><code>href</code> — "hypertext reference" qisqartmasi. Havola manzilini belgilaydi:</p>
-<ul>
-  <li><strong>Absolyut havola:</strong> <code>https://example.com</code></li>
-  <li><strong>Nisbiy havola:</strong> <code>about.html</code> yoki <code>/blog/maqola</code></li>
-  <li><strong>Anchor havola:</strong> <code>#section-id</code> — sahifa ichida</li>
-</ul>
-
-<h2 id="target">target atributi</h2>
-<ul>
-  <li><code>target="_blank"</code> — yangi tabda ochadi</li>
-  <li><code>target="_self"</code> — joriy tabda ochadi (standart)</li>
-</ul>
-
-<h2 id="email-tel">Email va telefon havolalari</h2>
-<p><code>mailto:</code> va <code>tel:</code> protokollari orqali email va telefon havolalari yaratish mumkin.</p>
-          `,
-          codeExample: {
-            title: "Havola turlari",
-            language: "html",
-            code: `<!-- Oddiy havola -->
-<a href="https://google.com">Google ga o'ting</a>
-
-<!-- Yangi tabda ochish -->
-<a href="https://google.com" target="_blank" rel="noopener noreferrer">
-  Google (yangi tab)
-</a>
-
-<!-- Sahifa ichida anchor -->
-<a href="#kirish">Kirish bo'limiga o'ting</a>
-
-<!-- Email havolasi -->
-<a href="mailto:info@example.com">Email yuborish</a>
-
-<!-- Telefon havolasi -->
-<a href="tel:+998901234567">+998 90 123 45 67</a>
-
-<!-- Fayl yuklab olish -->
-<a href="/resume.pdf" download>CV yuklab olish</a>`,
-          },
-          liveEditorDefault: `<h2>Foydali havolalar</h2>
-<p><a href="https://google.com" target="_blank">Google</a></p>
-<p><a href="https://wikipedia.org" target="_blank">Wikipedia</a></p>
-<p><a href="mailto:test@test.com">Email yuborish</a></p>
-<p><a href="#yuqori">Yuqoriga qaytish</a></p>`,
-          notes: [
-            "<code>rel='noopener noreferrer'</code> ni <code>target='_blank'</code> bilan birga ishlatish xavfsizlik uchun muhim.",
-            "Anchor havolalarda id atribut mos kelishi kerak.",
-          ],
-          commonMistakes: [
-            "<code>target='_blank'</code> bilan <code>rel='noopener'</code> ni unutish",
-            "href atributini yozishni unutib havola yaratish",
-          ],
-          practiceTask:
-            "3 ta havola yarating: 1) Google ga tashqi havola, 2) email havolasi, 3) sahifa ichidagi anchor havola.",
-          quiz: [
             {
-              question: "Havolani yangi tabda ochish uchun qaysi atribut kerak?",
-              options: [
-                'href="new"',
-                'target="_blank"',
-                'open="tab"',
-                'link="external"',
-              ],
+              question:
+                "Qatorlar va bo'shliqlarni saqlagan kod bloki uchun qaysi juftlik mos?",
+              options: ["p va br", "pre va code", "b va i", "ul va li"],
               correct: 1,
               explanation:
-                'target="_blank" atributi havolani yangi brauzer tabida ochadi.',
+                "pre formatni saqlaydi, code esa matnning kod ekanini bildiradi.",
             },
           ],
         },
-        {
-          id: "html-images",
-          slug: "rasmlar",
-          title: "Rasmlar (Images)",
-          description: "img tegi, src, alt va rasmlarni boshqarish",
-          sections: [
-            { id: "img-tegi", title: "img tegi" },
-            { id: "alt", title: "alt atributi" },
-            { id: "o-lcham", title: "O'lchamlar" },
-          ],
-          content: `
-<h1>Rasmlar (Images)</h1>
-<p><code>&lt;img&gt;</code> tegi sahifaga rasm qo'shish uchun ishlatiladi. Bu teg o'z-o'zini yopadi — yopish tegi yo'q.</p>
-
-<h2 id="img-tegi">img tegi va src atributi</h2>
-<p><code>src</code> rasm manbaini ko'rsatadi:</p>
-<ul>
-  <li><strong>Nisbiy yo'l:</strong> <code>images/foto.jpg</code></li>
-  <li><strong>Absolyut URL:</strong> <code>https://example.com/rasm.png</code></li>
-</ul>
-
-<h2 id="alt">alt atributi — muhim!</h2>
-<p><code>alt</code> — "alternative text". Rasm yuklanmagan yoki ko'zi ojiz foydalanuvchilar uchun matn tavsifi. Bu atribut majburiy!</p>
-
-<h2 id="o-lcham">O'lcham atributlari</h2>
-<p><code>width</code> va <code>height</code> atributlari rasmning o'lchamini piksel yoki foizda belgilaydi. Ularni HTML da belgilash sahifaning tez yuklanishiga yordam beradi.</p>
-          `,
-          codeExample: {
-            title: "Rasm ishlatish",
-            language: "html",
-            code: `<!-- Oddiy rasm -->
-<img src="foto.jpg" alt="Mening fotom" />
-
-<!-- O'lcham bilan -->
-<img
-  src="https://picsum.photos/400/200"
-  alt="Tasodifiy rasm"
-  width="400"
-  height="200"
-/>
-
-<!-- Responsive rasm -->
-<img
-  src="logo.png"
-  alt="Kompaniya logosi"
-  width="400"
-/>
-
-<!-- Havola ichida rasm -->
-<a href="https://example.com">
-  <img src="banner.jpg" alt="Saytga kirish" />
-</a>`,
-          },
-          liveEditorDefault: `<h2>Rasmlar misoli</h2>
-<img
-  src="https://picsum.photos/300/200"
-  alt="Tasodifiy chiroyli rasm"
-  width="300"
-  height="200"
-/>
-<p>Bu rasm Picsum Photos dan yuklandi.</p>`,
-          notes: [
-            "<code>alt</code> atributsiz rasm — accessibility qoidasini buzadi.",
-            "Rasm o'lchamlarini HTML da belgilash sahifaning CLS (layout shift) ko'rsatkichini yaxshilaydi.",
-          ],
-          commonMistakes: [
-            "alt atributini yozishni unutish",
-            "Katta hajmli rasmlarni optimizatsiya qilmay ishlatish",
-          ],
-          practiceTask:
-            "picsum.photos dan 3 ta rasm qo'shing, har biriga mos alt matn yozing va o'lchamlarini belgilang.",
-          quiz: [
-            {
-              question: "img tegida qaysi atribut majburiy hisoblanadi?",
-              options: ["width", "height", "alt", "title"],
-              correct: 2,
-              explanation:
-                "alt atributi accessibility uchun majburiy — rasm yuklanmagan yoki screen-reader uchun zarur.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Ro'yxatlar",
-      lessons: [
         {
           id: "html-lists",
           slug: "royxatlar",
-          title: "Ro'yxatlar (Lists)",
-          description: "ul, ol, li, dl teglari",
+          title: "Ro‘yxatlar: ul, ol, li, dl, dt va dd",
+          description:
+            "Tartibsiz, tartiblangan, ta'rif va ichma-ich ro'yxatlar",
           sections: [
-            { id: "ul", title: "Tartibsiz ro'yxat" },
-            { id: "ol", title: "Tartiblangan ro'yxat" },
-            { id: "nested", title: "Ichma-ich ro'yxatlar" },
+            {
+              id: "ul",
+              title: "Tartibsiz ro‘yxat",
+            },
+            {
+              id: "ol",
+              title: "Tartiblangan ro‘yxat",
+            },
+            {
+              id: "nested",
+              title: "Ichma-ich ro‘yxatlar",
+            },
+            {
+              id: "dl",
+              title: "Atama va ta’rif ro‘yxati",
+            },
           ],
-          content: `
-<h1>Ro'yxatlar (Lists)</h1>
-<p>HTML da uch turdagi ro'yxat mavjud: tartibsiz, tartiblangan va tavsif ro'yxati.</p>
+          content: `<h2 id="ul">Tartibsiz ro‘yxat</h2>
+<p><code>&lt;ul&gt;</code> tartibi muhim bo'lmagan elementlar uchun: xarid ro'yxati, menyu, xususiyatlar. Har bir band <code>&lt;li&gt;</code> ichida yoziladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;ul&gt;
+  &lt;li&gt;Olma&lt;/li&gt;
+  &lt;li&gt;Anor&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
 
-<h2 id="ul">Tartibsiz ro'yxat (ul)</h2>
-<p><code>&lt;ul&gt;</code> — unordered list. Har bir element <code>&lt;li&gt;</code> tegi bilan belgilanadi. Elementlar nuqta bilan ko'rsatiladi.</p>
 
-<h2 id="ol">Tartiblangan ro'yxat (ol)</h2>
-<p><code>&lt;ol&gt;</code> — ordered list. Elementlar raqam bilan ko'rsatiladi. <code>type</code> atributi bilan raqamlash turini o'zgartirish mumkin:</p>
-<ul>
-  <li><code>type="1"</code> — 1, 2, 3 (standart)</li>
-  <li><code>type="A"</code> — A, B, C</li>
-  <li><code>type="a"</code> — a, b, c</li>
-  <li><code>type="I"</code> — I, II, III</li>
-</ul>
+<h2 id="ol">Tartiblangan ro‘yxat</h2>
+<p><code>&lt;ol&gt;</code> ketma-ketlik muhim bo'lganda ishlatiladi: yo'riqnoma, bosqichlar, reyting. Brauzer bandlarni avtomatik ravishda 1, 2, 3 deb raqamlaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;ol&gt;
+  &lt;li&gt;Faylni oching&lt;/li&gt;
+  &lt;li&gt;Matnni yozing&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
 
-<h2 id="nested">Ichma-ich ro'yxatlar</h2>
-<p>Ro'yxatlar ichida boshqa ro'yxatlar joylashtirib, ierarxik tuzilish hosil qilish mumkin.</p>
-          `,
+
+<h2 id="nested">Ichma-ich ro‘yxatlar</h2>
+<p>Kichik ro'yxatni tegishli <code>li</code> ichiga joylashtiring. Boshqa ul yoki ol ni tashqi ro'yxatga li siz bevosita qo'shmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+
+<h2 id="dl">Atama va ta’rif ro‘yxati</h2>
+<p><code>&lt;dl&gt;</code> atamalar yoki nom-qiymat juftliklarini guruhlaydi. <code>&lt;dt&gt;</code> atamani, <code>&lt;dd&gt;</code> uning ta'rifini bildiradi. Bitta atamaga bir necha ta'rif yoki bir ta'rifga bir necha atama berish mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Sahifa tuzilishini belgilovchi til.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+`,
           codeExample: {
             title: "Ro'yxat turlari",
             language: "html",
@@ -651,338 +843,375 @@ export const htmlCourse: Course = {
   <li>HTML — tuzilish</li>
   <li>CSS — ko'rinish</li>
   <li>JS — harakat</li>
-</ul>`,
+</ul>
+<dl>
+  <dt>HTML</dt>
+  <dd>Sahifa tuzilishini belgilovchi til.</dd>
+  <dt>CSS</dt>
+  <dd>Sahifa ko‘rinishini boshqaruvchi til.</dd>
+</dl>`,
           notes: [
-            "Ro'yxat elementlari faqat <code>&lt;li&gt;</code> bo'lishi kerak — boshqa teglarni ul/ol ichiga to'g'ridan-to'g'ri qo'ymang.",
-            "Navigatsiya menyu uchun <code>&lt;nav&gt;&lt;ul&gt;</code> kombinatsiyasi semantik jihatdan to'g'ri.",
+            "Ro'yxat bandlarini li ichida, ichki ro'yxatni tegishli band ichida yozing.",
+            "dl da atamalar dt, ta'riflar dd bilan beriladi.",
           ],
           commonMistakes: [
-            "&lt;li&gt; ni ul/ol tashqarisida ishlatish",
-            "Faqat bitta elementli tartibsiz ro'yxat — buning o'rniga &lt;p&gt; ishlating",
+            "Ichki ul yoki ol ni li siz tashqi ro'yxatga qo'shish.",
+            "Ketma-ketlik ma'noli bo'lganda ul ishlatish.",
           ],
           practiceTask:
-            "Ovqat retsepti yozing: ol bilan bosqich-bosqich ko'rsatma, ul bilan kerakli mahsulotlar ro'yxati.",
+            "Xarid ro'yxati, tayyorlash bosqichlari, ichma-ich kurs rejasi va HTML atamalari lug'atini bitta sahifada yarating.",
           quiz: [
             {
-              question: "Tartiblangan ro'yxat uchun qaysi teg ishlatiladi?",
-              options: ["<code>&lt;ul&gt;</code>", "<code>&lt;dl&gt;</code>", "<code>&lt;ol&gt;</code>", "<code>&lt;list&gt;</code>"],
-              correct: 2,
+              question:
+                "Ketma-ket bajariladigan amallar uchun qaysi ro'yxat mos?",
+              options: ["ul", "ol", "dl", "p"],
+              correct: 1,
               explanation:
-                "<code>&lt;ol&gt;</code> — ordered list, raqamlangan ro'yxat uchun ishlatiladi.",
+                "ol tartibi mazmunli bo'lgan bandlar uchun ishlatiladi.",
+            },
+            {
+              question:
+                "Atama va ta'rif juftligi qaysi elementlar bilan yoziladi?",
+              options: [
+                "ul va li",
+                "dl ichida dt va dd",
+                "table va tr",
+                "div va span",
+              ],
+              correct: 1,
+              explanation:
+                "dl atama/ta'rif guruhlari, dt atama, dd ta'rif uchun.",
+            },
+            {
+              question: "Ichki ro'yxat qayerga joylashtiriladi?",
+              options: [
+                "Tashqi ul dan oldin",
+                "Tegishli li ichiga",
+                "Faqat head ichiga",
+                "Li siz ul ichiga",
+              ],
+              correct: 1,
+              explanation:
+                "Ichki ro'yxat tegishli bandning li elementi ichida bo'ladi.",
             },
           ],
         },
-      ],
-    },
-    {
-      title: "Jadvallar",
-      lessons: [
         {
           id: "html-tables",
           slug: "jadvallar",
-          title: "Jadvallar (Tables)",
-          description: "table, tr, th, td va jadval tuzilishi",
+          title: "Jadvallar va ma’lumotlarni guruhlash",
+          description:
+            "table, caption, thead, tbody, tfoot, scope, colspan va rowspan",
           sections: [
-            { id: "jadval-tuzilish", title: "Jadval tuzilishi" },
-            { id: "birlashtirish", title: "Katakchalarni birlashtirish" },
+            {
+              id: "asosiy",
+              title: "Qatorlar va kataklar",
+            },
+            {
+              id: "guruhlar",
+              title: "Sarlavha va qator guruhlari",
+            },
+            {
+              id: "scope",
+              title: "scope: sarlavha qaysi kataklarga tegishli?",
+            },
+            {
+              id: "birlashtirish",
+              title: "Kataklarni birlashtirish",
+            },
           ],
-          content: `
-<h1>Jadvallar (Tables)</h1>
-<p>HTML jadvallar ma'lumotlarni qatorlar va ustunlarda ko'rsatish uchun ishlatiladi. Jadvallar navigatsiya yoki sahifa maketini yaratish uchun emas — faqat jadval ma'lumotlari uchun!</p>
+          content: `<h2 id="asosiy">Qatorlar va kataklar</h2>
+<p>Jadvallar bog'langan ma'lumotlarni qator va ustunlarda ko'rsatadi. <code>table</code> konteyner, <code>tr</code> qator, <code>th</code> sarlavha katagi, <code>td</code> ma'lumot katagidir. Sahifa maketini jadval bilan yaratmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Kurs&lt;/th&gt;&lt;th&gt;Soat&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
 
-<h2 id="jadval-tuzilish">Jadval tuzilishi</h2>
-<ul>
-  <li><code>&lt;table&gt;</code> — jadval konteyneri</li>
-  <li><code>&lt;thead&gt;</code> — jadval sarlavhasi qismi</li>
-  <li><code>&lt;tbody&gt;</code> — jadval asosiy qismi</li>
-  <li><code>&lt;tfoot&gt;</code> — jadval pastki qismi</li>
-  <li><code>&lt;tr&gt;</code> — jadval qatori (table row)</li>
-  <li><code>&lt;th&gt;</code> — sarlavha katagi (table header) — qalin va markazlangan</li>
-  <li><code>&lt;td&gt;</code> — ma'lumot katagi (table data)</li>
-</ul>
 
-<h2 id="birlashtirish">Katakchalarni birlashtirish</h2>
+<h2 id="guruhlar">Sarlavha va qator guruhlari</h2>
+<p><code>&lt;caption&gt;</code> jadvalning nomi yoki qisqa tavsifini beradi. <code>thead</code> sarlavha qatorlarini, <code>tbody</code> asosiy ma'lumotlarni, <code>tfoot</code> yakuniy yoki jami qatorlarini guruhlaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;table border="1"&gt;
+  &lt;caption&gt;Kurs davomiyligi&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Kurs&lt;/th&gt;&lt;th&gt;Soat&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;th&gt;Jami&lt;/th&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+
+<h2 id="scope">scope: sarlavha qaysi kataklarga tegishli?</h2>
+<p><code>&lt;th&gt;</code> sarlavha katagini bildiradi. <code>scope</code> esa shu sarlavha <strong>ustunga tegishlimi yoki qatorgami</strong> — shuni aniq ko‘rsatadi.</p>
 <ul>
-  <li><code>colspan="2"</code> — 2 ta ustunni birlashtirish</li>
-  <li><code>rowspan="2"</code> — 2 ta qatorni birlashtirish</li>
+  <li><code>scope="col"</code> — <strong>ustun sarlavhasi</strong>. <code>col</code> inglizcha “column”, ya’ni ustun so‘zidan olingan. Sarlavha shu ustundagi ma’lumotlarni tushuntiradi. Masalan, tepadagi “Soat” sarlavhasi uning pastidagi 20 va 30 sonlari nimani bildirishini aytadi.</li>
+  <li><code>scope="row"</code> — <strong>qator sarlavhasi</strong>. <code>row</code> — qator degani. Sarlavha shu qatordagi ma’lumotlarni tushuntiradi. Masalan, chapdagi “HTML” sarlavhasi uning yonidagi 20 soni qaysi kursga tegishli ekanini bildiradi.</li>
 </ul>
-          `,
+<p>Quyidagi jadvalda “Kurs” va “Soat” — ustun sarlavhalari, “HTML” va “CSS” esa qator sarlavhalari:</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;Kurs&lt;/th&gt;
+    &lt;th scope="col"&gt;Soat&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;HTML&lt;/th&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;CSS&lt;/th&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p><strong>20 ni o‘qishda:</strong> ustun sarlavhasi “Soat”, qator sarlavhasi “HTML”. Demak, <strong>HTML kursi — 20 soat</strong>. Xuddi shu tartibda CSS kursi 30 soat ekanini tushunamiz.</p>
+<p><code>scope</code> jadvalning ko‘rinishini o‘zgartirmaydi va kataklarni birlashtirmaydi. U jadvaldagi bog‘lanishni bildiradi. Ayniqsa, sahifani ovozli o‘qiydigan dasturlarga son qaysi qator va ustunga tegishli ekanini aniqlashda yordam beradi.</p>
+
+
+<h2 id="birlashtirish">Kataklarni birlashtirish</h2>
+<p><code>colspan="2"</code> katakni ikki ustun, <code>rowspan="2"</code> ikki qator bo'ylab yoyadi. Qolgan kataklarni yozishda band bo'lgan joylarni hisobga oling. Chegara, bo'shliq va ranglarni CSS bilan bering.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th colspan="2"&gt;Kurs jadvali&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan="2"&gt;HTML&lt;/td&gt;&lt;td&gt;Dushanba&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Chorshanba&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+`,
           codeExample: {
-            title: "HTML jadval",
+            title: "Jadvallar va ma’lumotlarni guruhlash",
             language: "html",
-            code: `<table border="1">
-  <thead>
-    <tr>
-      <th>Ism</th>
-      <th>Yoshi</th>
-      <th>Shahri</th>
-    </tr>
-  </thead>
+            code: `<style>
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 10px; }
+</style>
+<table border="1">
+  <caption>Kurslarga ajratilgan soatlar</caption>
+  <thead><tr><th scope="col">Kurs</th><th scope="col">Nazariya</th><th scope="col">Amaliyot</th></tr></thead>
   <tbody>
-    <tr>
-      <td>Jasur</td>
-      <td>22</td>
-      <td>Toshkent</td>
-    </tr>
-    <tr>
-      <td>Malika</td>
-      <td>25</td>
-      <td>Samarqand</td>
-    </tr>
-    <tr>
-      <td colspan="2">Jami: 2 ta</td>
-      <td>2 ta shahar</td>
-    </tr>
+    <tr><th scope="row">HTML</th><td>8</td><td>12</td></tr>
+    <tr><th scope="row">CSS</th><td>10</td><td>20</td></tr>
   </tbody>
+  <tfoot><tr><th scope="row">Jami</th><td colspan="2">50 soat</td></tr></tfoot>
 </table>`,
           },
-          liveEditorDefault: `<table border="1">
-  <thead>
-    <tr>
-      <th>Til</th>
-      <th>Turi</th>
-      <th>Qiyinlik</th>
-    </tr>
-  </thead>
+          liveEditorDefault: `<style>
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 10px; }
+</style>
+<table border="1">
+  <caption>Kurslarga ajratilgan soatlar</caption>
+  <thead><tr><th scope="col">Kurs</th><th scope="col">Nazariya</th><th scope="col">Amaliyot</th></tr></thead>
   <tbody>
-    <tr>
-      <td>HTML</td>
-      <td>Belgilash</td>
-      <td>Oson</td>
-    </tr>
-    <tr>
-      <td>JavaScript</td>
-      <td>Dasturlash</td>
-      <td>O'rta</td>
-    </tr>
+    <tr><th scope="row">HTML</th><td>8</td><td>12</td></tr>
+    <tr><th scope="row">CSS</th><td>10</td><td>20</td></tr>
   </tbody>
+  <tfoot><tr><th scope="row">Jami</th><td colspan="2">50 soat</td></tr></tfoot>
 </table>`,
           notes: [
-            "Jadvallarni sahifa maketini yaratish uchun ishlatmang — CSS Grid va Flexbox ishlatish tavsiya etiladi.",
-            "Katta jadvallar uchun <code>&lt;caption&gt;</code> tegi bilan jadval sarlavhasi qo'shing.",
+            "Jadvalni sahifa maketi uchun ishlatmang.",
+            "caption va scope jadval tuzilishini tushunishga yordam beradi.",
+            "Chegara va bo'shliqlarni CSS bilan sozlang.",
           ],
           commonMistakes: [
-            "Jadval ichidagi teglar tartibini buzish (tr ichida to'g'ridan-to'g'ri table qo'yish)",
+            "Kataklarni tr dan tashqariga joylashtirish.",
+            "colspan yoki rowspan qo'shganda qolgan kataklar sonini noto'g'ri hisoblash.",
           ],
           practiceTask:
             "5 ta dasturlash tilini o'z ichiga olgan jadval yarating: Til nomi, Ishlatilishi, Qiyinlik darajasi ustunlari bilan.",
           quiz: [
             {
-              question: "Jadval sarlavha katagini ifodalovchi teg qaysi?",
-              options: ["<code>&lt;td&gt;</code>", "<code>&lt;tr&gt;</code>", "<code>&lt;th&gt;</code>", "<code>&lt;thead&gt;</code>"],
+              question: "Jadval sarlavha katagi qaysi element?",
+              options: ["td", "tr", "th", "caption"],
               correct: 2,
+              explanation: "th qator yoki ustun sarlavhasini bildiradi.",
+            },
+            {
+              question:
+                "Bitta katakni ikki ustunga yoyish uchun nima yoziladi?",
+              options: ["rowspan=2", "colspan=2", "scope=col", "columns=2"],
+              correct: 1,
               explanation:
-                "<code>&lt;th&gt;</code> — table header, jadval sarlavha katagi uchun ishlatiladi va matn qalin va markazlangan ko'rinadi.",
+                "colspan ustunlar, rowspan qatorlar bo'ylab birlashtiradi.",
+            },
+            {
+              question: 'scope="row" nimani bildiradi?',
+              options: [
+                "Jadval nomini",
+                "Qator sarlavhasi ekanini",
+                "Ikki qatorni birlashtirishni",
+                "Chegara rangini",
+              ],
+              correct: 1,
+              explanation:
+                "scope sarlavhaning qaysi kataklar bilan bog'liqligini bildiradi.",
             },
           ],
         },
       ],
     },
     {
-      title: "Formalar",
+      title: "Sahifa tuzilishi va semantika",
       lessons: [
         {
-          id: "html-forms",
-          slug: "formalar",
-          title: "Formalar (Forms)",
-          description: "form, input, label va forma elementlari",
+          id: "html-block-inline",
+          slug: "blok-inline",
+          title: "Blok va inline elementlar",
+          description: "Blok va inline farqi hamda ularga tegishli teglar",
           sections: [
-            { id: "form-tuzilish", title: "Forma tuzilishi" },
-            { id: "input-turlari", title: "Input turlari" },
-            { id: "label", title: "Label ishlatish" },
+            {
+              id: "block",
+              title: "Blok elementlar",
+            },
+            {
+              id: "inline",
+              title: "Inline elementlar",
+            },
+            {
+              id: "eslab-qoling",
+              title: "Esda qolsin",
+            },
           ],
-          content: `
-<h1>Formalar (Forms)</h1>
-<p>HTML formalar foydalanuvchidan ma'lumot olish uchun ishlatiladi: ro'yxatdan o'tish, kirish, izoh qoldirish va boshqalar.</p>
+          content: `<p>Bu darsda brauzer elementlarni <strong>CSS bilan ko‘rinishi o‘zgartirilmagan holatda</strong> qanday joylashtirishini o‘rganamiz. Avval blokni, keyin inline elementni alohida ko‘ramiz.</p>
 
-<h2 id="form-tuzilish">Forma tuzilishi</h2>
-<p><code>&lt;form&gt;</code> teging asosiy atributlari:</p>
+<h2 id="block">1. Blok elementlar</h2>
+<p><strong>Blok element yangi qatordan boshlanadi.</strong> Oddiy blok odatda ota elementidagi mavjud kenglikni egallaydi. Undan keyingi oddiy blok ham yangi qatorga tushadi. Masalan, ikkita div ketma-ket yozilsa, biri ikkinchisining ostida chiqadi.</p>
+<pre><code>&lt;div&gt;Birinchi blok&lt;/div&gt;
+&lt;div&gt;Ikkinchi blok&lt;/div&gt;</code></pre>
+<h3>Blok bo‘lib joylashadigan teglar</h3>
 <ul>
-  <li><code>action</code> — formadan keyin ma'lumot yuboriladigan URL</li>
-  <li><code>method</code> — <code>GET</code> (URL da ko'rinadi) yoki <code>POST</code> (yashirin)</li>
+  <li><strong>Sahifa va bo‘limlar:</strong> <code>&lt;div&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;hgroup&gt;</code>, <code>&lt;search&gt;</code>.</li>
+  <li><strong>Matn va sarlavhalar:</strong> <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code>, <code>&lt;h6&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;address&gt;</code>.</li>
+  <li><strong>Ro‘yxatlar:</strong> <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;menu&gt;</code>, <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>.</li>
+  <li><strong>Formani guruhlash:</strong> <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>.</li>
+  <li><strong>Boshqa bloklar:</strong> <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;details&gt;</code>.</li>
+  <li><strong>Hujjatning asosiy elementlari:</strong> <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>.</li>
 </ul>
+<p>Har bir tegni yodlash shart emas. Eng ko‘p ishlatiladiganlari: div, p, sarlavhalar va sahifa bo‘limlari. Vazifaga mos tegni tanlang: div umumiy guruh, p paragraf, section esa mavzuviy bo‘lim uchun.</p>
 
-<h2 id="input-turlari">Input turlari</h2>
+<h2 id="inline">2. Inline elementlar</h2>
+<p><strong>Inline element o‘zidan oldin yangi qator ochmaydi.</strong> Matn bilan bir qatorda davom etadi va faqat kerakli joyni egallaydi. Qatorda joy yetmasa, kontent keyingi qatorga o‘tishi mumkin.</p>
+<p>Quyidagi kod uch qatorda yozilgan bo‘lsa ham, natijadagi matn bir qatorda davom etadi:</p>
+<pre><code>&lt;span&gt;Men &lt;/span&gt;
+&lt;strong&gt;HTML&lt;/strong&gt;
+&lt;span&gt; o‘rganyapman.&lt;/span&gt;</code></pre>
+<h3>Oddiy inline teglar</h3>
 <ul>
-  <li><code>type="text"</code> — oddiy matn</li>
-  <li><code>type="email"</code> — email manzil (tekshiruv bilan)</li>
-  <li><code>type="password"</code> — parol (yashirin)</li>
-  <li><code>type="number"</code> — raqam</li>
-  <li><code>type="tel"</code> — telefon raqami</li>
-  <li><code>type="checkbox"</code> — belgilash (bir nechta tanlov)</li>
-  <li><code>type="radio"</code> — bitta tanlov</li>
-  <li><code>type="file"</code> — fayl yuklash</li>
-  <li><code>type="date"</code> — sana tanlash</li>
-  <li><code>type="submit"</code> — yuborish tugmasi</li>
+  <li><strong>Matn bo‘lagi, havola va yorliq:</strong> <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;label&gt;</code>.</li>
+  <li><strong>Ta’kidlash va formatlash:</strong> <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>.</li>
+  <li><strong>Matnga qo‘shimcha ma’no:</strong> <code>&lt;abbr&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;dfn&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;data&gt;</code>, <code>&lt;bdi&gt;</code>, <code>&lt;bdo&gt;</code>.</li>
+  <li><strong>Kod va klaviatura yozuvlari:</strong> <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;var&gt;</code>.</li>
+  <li><strong>Tahrir, natija va konteynerlar:</strong> <code>&lt;ins&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;map&gt;</code>, <code>&lt;picture&gt;</code>.</li>
 </ul>
+<p>Span matn ichidagi kichik bo‘lakni ajratadi. Oddiy inline span ga width va height berish uni blok kabi o‘lchamli qilib qo‘ymaydi. Bunday ko‘rinish CSS dagi display bilan boshqariladi.</p>
 
-<h2 id="label">Label ishlatish</h2>
-<p><code>&lt;label&gt;</code> input bilan bog'liq yozuv. <code>for</code> atributi input ning <code>id</code> si bilan mos kelishi kerak. Label ga bosish input ni faollashtiradi.</p>
-          `,
+<h2 id="eslab-qoling">3. Esda qolsin</h2>
+<ul>
+  <li><strong>Blok:</strong> yangi qatordan boshlanadi. <strong>Inline:</strong> matn qatorida davom etadi.</li>
+  <li>CSS dagi <code>display</code> bilan ko‘rinishni o‘zgartirish mumkin. Masalan, div ni inline, span ni block qilib ko‘rsatish mumkin.</li>
+  <li>Ko‘rinish va ichiga qanday teg yozish mumkinligi boshqa-boshqa qoidalar. Masalan, p ichiga div yozilmaydi; div ichida esa p bo‘lishi mumkin.</li>
+</ul>`,
           codeExample: {
-            title: "Ro'yxatdan o'tish formasi",
+            title: "Blok va inline farqi",
             language: "html",
-            code: `<form action="/submit" method="POST">
-  <div>
-    <label for="ism">Ismingiz:</label>
-    <input type="text" id="ism" name="ism" placeholder="Jasur" required />
-  </div>
-
-  <div>
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email"
-           placeholder="jasur@example.com" required />
-  </div>
-
-  <div>
-    <label for="parol">Parol:</label>
-    <input type="password" id="parol" name="parol"
-           minlength="8" required />
-  </div>
-
-  <div>
-    <label>
-      <input type="checkbox" name="shartlar" required />
-      Shartlar bilan roziman
-    </label>
-  </div>
-
-  <button type="submit">Ro'yxatdan o'tish</button>
-</form>`,
+            code: "<div>Birinchi blok</div>\n<div>Ikkinchi blok</div>\n\n<span>Men </span>\n<strong>HTML</strong>\n<span> o‘rganyapman.</span>",
           },
-          liveEditorDefault: `<form>
-  <div>
-    <label for="name">Ism:</label><br/>
-    <input type="text" id="name" placeholder="Ismingiz" />
-  </div>
-  <br/>
-  <div>
-    <label for="email">Email:</label><br/>
-    <input type="email" id="email" placeholder="email@example.com" />
-  </div>
-  <br/>
-  <button type="submit">Yuborish</button>
-</form>`,
+          liveEditorDefault: `<div>Birinchi blok</div>
+<div>Ikkinchi blok</div>
+
+<span>Men </span>
+<strong>HTML</strong>
+<span> o‘rganyapman.</span>`,
           notes: [
-            "<code>required</code> atributi forma yuborilishidan oldin maydonni to'ldirish majburiyligini ta'minlaydi.",
-            "<code>placeholder</code> — bu label emas! Har doim label ni alohida qo'shing.",
+            "Avval div va span farqini tushuning; barcha teglarni birdan yodlash shart emas.",
+            "Ro‘yxatlar brauzerning odatiy ko‘rinishiga asoslangan. CSS bilan bu ko‘rinish o‘zgartirilishi mumkin.",
           ],
           commonMistakes: [
-            "label yo'q, faqat placeholder bilan qoldirish — accessibility qoidasini buzadi",
-            "Parolni GET method bilan yuborish — URL da ko'rinib qoladi",
+            "Input, button va jadval kataklarini oddiy span bilan bir xil inline deb hisoblash.",
+            "Elementni CSS bilan inline qilgach, uni istalgan teg ichiga yozish mumkin deb o‘ylash.",
           ],
           practiceTask:
-            "Kirish (login) formasini yarating: email, parol maydoni va 'Kirish' tugmasi. required atributlarini qo'shing.",
+            "Blok namunasidagi ikkita div matnini o‘zgartiring. Keyin inline namunasida o‘z ismingizni span bilan, o‘rganayotgan texnologiyangizni strong bilan yozing. Natijadagi qatorlar farqini kuzating.",
           quiz: [
             {
-              question: "Foydalanuvchi parolini yashirin ko'rsatish uchun qaysi type ishlatiladi?",
-              options: ["text", "hidden", "password", "secret"],
+              question: "Oddiy blok element odatda qanday joylashadi?",
+              options: [
+                "Yangi qatordan boshlanadi",
+                "Doim matn orasida qoladi",
+                "Faqat 10 piksel joy oladi",
+                "Doim yashirin bo‘ladi",
+              ],
+              correct: 0,
+              explanation:
+                "Oddiy blok yangi qatordan boshlanadi va odatda mavjud kenglikni egallaydi.",
+            },
+            {
+              question:
+                "Matn ichidagi kichik bo‘lakni yangi qator ochmasdan ajratish uchun qaysi teg mos?",
+              options: [
+                "&lt;div&gt;",
+                "&lt;span&gt;",
+                "&lt;section&gt;",
+                "&lt;p&gt;",
+              ],
+              correct: 1,
+              explanation:
+                "Span odatda inline bo‘lib, matn bilan bir qatorda davom etadi.",
+            },
+            {
+              question:
+                "Elementning blok yoki inline ko‘rinishini CSS da nima bilan o‘zgartirish mumkin?",
+              options: ["lang", "id", "display", "href"],
               correct: 2,
               explanation:
-                'type="password" input dagi matnni yashirin (nuqta yoki yulduzcha) ko\'rsatadi.',
+                "Display elementning sahifada qanday joylashishini boshqaradi. HTML ichma-ich joylashtirish qoidalari esa alohida saqlanadi.",
             },
           ],
         },
-        {
-          id: "html-buttons",
-          slug: "tugmalar",
-          title: "Tugmalar (Buttons)",
-          description: "button tegi va uning turlari",
-          sections: [{ id: "button-turlari", title: "Tugma turlari" }],
-          content: `
-<h1>Tugmalar (Buttons)</h1>
-<p>HTML da tugmalar yaratishning ikki yo'li bor: <code>&lt;button&gt;</code> tegi va <code>&lt;input type="submit"&gt;</code>. <code>&lt;button&gt;</code> kuchliroq va moslashuvchan.</p>
-
-<h2 id="button-turlari">Tugma turlari</h2>
-<ul>
-  <li><code>type="submit"</code> — formani yuboradi (standart)</li>
-  <li><code>type="reset"</code> — formani tozalaydi</li>
-  <li><code>type="button"</code> — JavaScript bilan ishlatish uchun</li>
-</ul>
-          `,
-          codeExample: {
-            title: "Tugma turlari",
-            language: "html",
-            code: `<!-- Forma ichida -->
-<form>
-  <input type="text" placeholder="Matn kiriting" />
-  <button type="submit">Yuborish</button>
-  <button type="reset">Tozalash</button>
-</form>
-
-<!-- Mustaqil tugma -->
-<button type="button" onclick="alert('Bosildi!')">
-  Bosing
-</button>
-
-<!-- Disabled tugma -->
-<button type="button" disabled>
-  Bloklangan
-</button>`,
-          },
-          liveEditorDefault: `<button type="button">Oddiy tugma</button>
-<button type="submit">Yuborish</button>
-<button type="reset">Tozalash</button>
-<button type="button" disabled>Bloklangan</button>`,
-          notes: [
-            "Forma ichidagi <code>&lt;button&gt;</code> ning standart type i <code>submit</code> — bu kutilmagan forma yuborishga sabab bo'lishi mumkin.",
-            "Tugmalar uchun har doim <code>type</code> atributini yozing.",
-          ],
-          commonMistakes: [
-            "Forma ichida type ko'rsatmasdan button ishlatish",
-          ],
-          practiceTask:
-            "3 xil style dagi tugmalar yarating: to'liq to'ldirilgan, chegara bilan va icon bilan.",
-          quiz: [
-            {
-              question: "Forma maydonlarini tozalovchi tugma type qaysi?",
-              options: ["clear", "delete", "reset", "cancel"],
-              correct: 2,
-              explanation:
-                'type="reset" tugma bosilganda formasidagi barcha maydonlar boshlang\'ich holatga qaytadi.',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Semantik HTML",
-      lessons: [
         {
           id: "html-semantic",
           slug: "semantik",
-          title: "Semantik HTML",
-          description: "header, nav, main, article, section, footer va boshqalar",
+          title: "Semantik HTML va sahifa bo‘limlari",
+          description:
+            "header, nav, main, section, article, aside, footer va media izohlari",
           sections: [
-            { id: "nima-uchun", title: "Nima uchun semantik?" },
-            { id: "teglar", title: "Asosiy semantik teglar" },
+            {
+              id: "maqsad",
+              title: "Semantik tuzilish nimaga kerak?",
+            },
+            {
+              id: "asosiy",
+              title: "Sahifaning asosiy bo‘limlari",
+            },
+            {
+              id: "maqola",
+              title: "section, article va aside farqi",
+            },
+            {
+              id: "qoshimcha",
+              title: "figure, figcaption, time va address",
+            },
           ],
-          content: `
-<h1>Semantik HTML</h1>
-<p>Semantik HTML — bu teglarning ma'nosini aniq belgilovchi HTML yozish uslubi. <code>&lt;div&gt;</code> o'rniga ma'noli teglar ishlatiladi.</p>
+          content: `<h2 id="maqsad">Semantik tuzilish nimaga kerak?</h2>
+<p>Semantik elementlar kontent vazifasini anglatadi. Bu kodni tushunish, yordamchi texnologiyalar bilan foydalanish va sahifa tuzilishini aniqlashni osonlashtiradi. Elementni ko'rinishiga emas, mazmuniga qarab tanlang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;nav aria-label="Asosiy menyu"&gt;
+  &lt;a href="/"&gt;Bosh sahifa&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
 
-<h2 id="nima-uchun">Nima uchun semantik HTML?</h2>
-<ul>
-  <li><strong>Accessibility:</strong> Screen-readerlar sahifani to'g'ri o'qiydi</li>
-  <li><strong>SEO:</strong> Qidiruv tizimlari sahifani yaxshiroq tushunadi</li>
-  <li><strong>Maintainability:</strong> Kodni o'qish va tushunish osonroq</li>
-</ul>
 
-<h2 id="teglar">Asosiy semantik teglar</h2>
-<ul>
-  <li><code>&lt;header&gt;</code> — sahifa yoki bo'lim boshi</li>
-  <li><code>&lt;nav&gt;</code> — navigatsiya linklari</li>
-  <li><code>&lt;main&gt;</code> — asosiy kontent (sahifada bitta bo'ladi)</li>
-  <li><code>&lt;article&gt;</code> — mustaqil kontent (maqola, post)</li>
-  <li><code>&lt;section&gt;</code> — tematik bo'lim</li>
-  <li><code>&lt;aside&gt;</code> — qo'shimcha kontent (sidebar)</li>
-  <li><code>&lt;footer&gt;</code> — sahifa yoki bo'lim pastki qismi</li>
-  <li><code>&lt;figure&gt;</code> — rasm yoki media konteyner</li>
-  <li><code>&lt;figcaption&gt;</code> — rasmga izoh</li>
-  <li><code>&lt;time&gt;</code> — vaqt yoki sana</li>
-  <li><code>&lt;address&gt;</code> — aloqa ma'lumotlari</li>
-</ul>
-          `,
+<h2 id="asosiy">Sahifaning asosiy bo‘limlari</h2>
+<ul><li><code>header</code> — sahifa yoki bo'limning kirish qismi.</li><li><code>nav</code> — asosiy navigatsiya havolalari.</li><li><code>main</code> — sahifaning asosiy noyob kontenti; bir vaqtda ko'rinadigan bitta asosiy main bo'lsin.</li><li><code>footer</code> — sahifa yoki bo'limga oid yakuniy ma'lumotlar.</li></ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;header&gt;&lt;h1&gt;Mening blogim&lt;/h1&gt;&lt;/header&gt;
+&lt;nav&gt;&lt;a href="/"&gt;Bosh sahifa&lt;/a&gt;&lt;/nav&gt;
+&lt;main&gt;&lt;p&gt;Asosiy kontent.&lt;/p&gt;&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;Muallif: Ali Valiyev&lt;/p&gt;&lt;/footer&gt;</code></pre>
+
+
+<h2 id="maqola">section, article va aside farqi</h2>
+<p><code>section</code> odatda sarlavhali mavzuviy bo'lim. <code>article</code> alohida tarqatish yoki qayta ishlatish mumkin bo'lgan mustaqil kontent: maqola, post yoki izoh. <code>aside</code> asosiy oqimga bilvosita aloqador qo'shimcha ma'lumotdir.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;section&gt;
+  &lt;h2&gt;Yangiliklar&lt;/h2&gt;
+  &lt;article&gt;&lt;h3&gt;Yangi kurs&lt;/h3&gt;&lt;p&gt;HTML kursi ochildi.&lt;/p&gt;&lt;/article&gt;
+&lt;/section&gt;
+&lt;aside&gt;&lt;p&gt;Yaqinlashayotgan tadbirlar.&lt;/p&gt;&lt;/aside&gt;</code></pre>
+
+
+<h2 id="qoshimcha">figure, figcaption, time va address</h2>
+<p><code>figure</code> rasm, diagramma yoki boshqa mustaqil materialni, <code>figcaption</code> uning izohini guruhlaydi. <code>time datetime="2026-11-27"</code> vaqtni mashina o'qiydigan shaklda beradi. <code>address</code> sahifa yoki article muallifiga oid aloqa ma'lumotlari uchun ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;figure&gt;
+  &lt;img src="tog.jpg" alt="Chimgan tog'lari"&gt;
+  &lt;figcaption&gt;Chimgandagi bahor.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;time datetime="2026-11-27"&gt;27-noyabr&lt;/time&gt;
+&lt;address&gt;&lt;a href="mailto:ali@example.com"&gt;Muallifga yozish&lt;/a&gt;&lt;/address&gt;</code></pre>
+`,
           codeExample: {
             title: "Semantik sahifa tuzilishi",
             language: "html",
@@ -1058,288 +1287,1559 @@ export const htmlCourse: Course = {
   <p>&copy; 2024 Mening Saytim</p>
 </footer>`,
           notes: [
-            "Sahifada faqat <strong>bitta</strong> <code>&lt;main&gt;</code> bo'lishi kerak.",
-            "<code>&lt;div&gt;</code> va <code>&lt;span&gt;</code> ni semantik ma'no yo'q joyda ishlating.",
+            "Semantik teglar vizual maketni o'zidan-o'zi yaratmaydi.",
+            "Har bir div ni section bilan almashtirish shart emas; section mavzuviy bo'limdir.",
+            "main navigatsiya va takroriy umumiy qismlardan ajratiladi.",
           ],
           commonMistakes: [
-            "Hamma narsani div bilan o'rash (div-itis)",
-            "nav ichiga ul/li o'rniga to'g'ridan-to'g'ri a teglarini qo'yish",
+            "section ni faqat CSS uchun konteyner sifatida tanlash.",
+            "article bilan section ni vazifasiga qaramasdan almashtirish.",
           ],
           practiceTask:
             "Blog bosh sahifasini to'liq semantik teglar bilan yarating: header, nav, main (3 ta article), aside, footer.",
           quiz: [
             {
-              question: "Sahifaning asosiy kontenti qaysi teg ichida bo'lishi kerak?",
-              options: ["<code>&lt;div&gt;</code>", "<code>&lt;content&gt;</code>", "<code>&lt;main&gt;</code>", "<code>&lt;body&gt;</code>"],
-              correct: 2,
+              question: "Mustaqil maqola uchun qaysi element mos?",
+              options: ["article", "span", "nav", "hr"],
+              correct: 0,
               explanation:
-                "<code>&lt;main&gt;</code> tegi sahifaning asosiy, noyob kontentini ifodalaydi va sahifada faqat bitta bo'ladi.",
+                "article alohida ishlatilishi mumkin bo'lgan mustaqil kontent uchun.",
+            },
+            {
+              question:
+                "Sahifaning asosiy noyob kontenti qaysi elementga tegishli?",
+              options: ["footer", "main", "aside", "head"],
+              correct: 1,
+              explanation: "main sahifaning asosiy noyob kontentini bildiradi.",
+            },
+            {
+              question: "figure ichidagi izoh qaysi element bilan yoziladi?",
+              options: ["legend", "caption", "figcaption", "label"],
+              correct: 2,
+              explanation: "figcaption figure ichidagi materialga izoh beradi.",
             },
           ],
         },
       ],
     },
     {
-      title: "Media va ilovalar",
+      title: "Havolalar, rasmlar va media",
       lessons: [
+        {
+          id: "html-links",
+          slug: "havolalar",
+          title: "Havolalar va sahifalar orasida navigatsiya",
+          description:
+            "a, URL, anchor, target, rel, download, email va telefon",
+          sections: [
+            {
+              id: "href",
+              title: "href va manzil turlari",
+            },
+            {
+              id: "target",
+              title: "Ochish joyi va xavfsizlik",
+            },
+            {
+              id: "maxsus",
+              title: "Email, telefon va fayl yuklash",
+            },
+            {
+              id: "matn",
+              title: "Tushunarli havola matni",
+            },
+          ],
+          content: `<h2 id="href">href va manzil turlari</h2>
+<p><code>&lt;a href="..."&gt;</code> havola yaratadi. To'liq URL boshqa saytga, nisbiy yo'l joriy sayt fayliga olib boradi. <code>#aloqa</code> esa id si aloqa bo'lgan elementga o'tadi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="https://example.com"&gt;Boshqa sayt&lt;/a&gt;
+&lt;a href="about.html"&gt;Biz haqimizda&lt;/a&gt;
+&lt;a href="#aloqa"&gt;Aloqaga o'tish&lt;/a&gt;
+&lt;h2 id="aloqa"&gt;Aloqa&lt;/h2&gt;</code></pre>
+
+
+<h2 id="target">Ochish joyi va xavfsizlik</h2>
+<p><code>target="_self"</code> joriy oynada, <code>target="_blank"</code> yangi oynada yoki tabda ochadi. Tashqi havolalarda <code>rel="noopener"</code> yangi sahifaning ochuvchi oynaga kirishini cheklaydi; <code>noreferrer</code> qo'shimcha ravishda referrer ma'lumotini yubormaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
+  Saytni yangi tabda ochish
+&lt;/a&gt;</code></pre>
+
+
+<h2 id="maxsus">Email, telefon va fayl yuklash</h2>
+<p><code>mailto:info@example.com</code> email ilovasini, <code>tel:+998901234567</code> telefon ilovasini ochishi mumkin. <code>download</code> brauzerdan resursni yuklab olishni so'raydi; uning ishlashi manba va brauzer cheklovlariga bog'liq.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="mailto:info@example.com"&gt;Email yozish&lt;/a&gt;
+&lt;a href="tel:+998901234567"&gt;Qo'ng'iroq qilish&lt;/a&gt;
+&lt;a href="qollanma.pdf" download&gt;Qo'llanmani yuklash&lt;/a&gt;</code></pre>
+
+
+<h2 id="matn">Tushunarli havola matni</h2>
+<p>Havola matni qayerga olib borishini bildirsin: “HTML qo'llanmasini yuklab olish”. Harakat bajarish uchun button, manzilga o'tish uchun a ishlating. title atributi tushunarli havola matni o'rnini bosmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="html-qollanma.pdf" download&gt;HTML qo'llanmasini yuklab olish&lt;/a&gt;
+&lt;button type="button"&gt;Menyuni ochish&lt;/button&gt;</code></pre>
+`,
+          codeExample: {
+            title: "Havola turlari",
+            language: "html",
+            code: `<!-- Oddiy havola -->
+<a href="https://google.com">Google ga o'ting</a>
+
+<!-- Yangi tabda ochish -->
+<a href="https://google.com" target="_blank" rel="noopener noreferrer">
+  Google (yangi tab)
+</a>
+
+<!-- Sahifa ichida anchor -->
+<a href="#kirish">Kirish bo'limiga o'ting</a>
+
+<!-- Email havolasi -->
+<a href="mailto:info@example.com">Email yuborish</a>
+
+<!-- Telefon havolasi -->
+<a href="tel:+998901234567">+998 90 123 45 67</a>
+
+<!-- Fayl yuklab olish -->
+<a href="/resume.pdf" download>CV yuklab olish</a>`,
+          },
+          liveEditorDefault: `<h2>Foydali havolalar</h2>
+<p><a href="https://google.com" target="_blank">Google</a></p>
+<p><a href="https://wikipedia.org" target="_blank">Wikipedia</a></p>
+<p><a href="mailto:test@test.com">Email yuborish</a></p>
+<p><a href="#yuqori">Yuqoriga qaytish</a></p>`,
+          notes: [
+            "Anchor havola fragmenti kerakli element id siga mos bo'lsin.",
+            "Yangi oynaga ochiladigan havolalarda noopener ni xavfsizlik maqsadida aniq yozish mumkin.",
+            "Havola matni manzilning vazifasini bildirsin.",
+          ],
+          commonMistakes: [
+            "Havola ichiga boshqa havola joylashtirish.",
+            "Amal bajarish uchun button o'rniga href=# ishlatish.",
+          ],
+          practiceTask:
+            "3 ta havola yarating: 1) Google ga tashqi havola, 2) email havolasi, 3) sahifa ichidagi anchor havola.",
+          quiz: [
+            {
+              question: 'Sahifadagi id="aloqa" elementiga havola qaysi?',
+              options: [
+                'href="#aloqa"',
+                'src="aloqa"',
+                'target="aloqa"',
+                'id="#aloqa"',
+              ],
+              correct: 0,
+              explanation:
+                "# belgisi bilan berilgan fragment mos id ga o'tadi.",
+            },
+            {
+              question: "noopener ning vazifasi nima?",
+              options: [
+                "Faylni yuklash",
+                "Yangi oynaning ochuvchi oynaga kirishini cheklash",
+                "Email yuborish",
+                "URL ni qisqartirish",
+              ],
+              correct: 1,
+              explanation:
+                "noopener yangi sahifaning window.opener orqali ochuvchi oynaga kirishini cheklaydi.",
+            },
+          ],
+        },
+        {
+          id: "html-images",
+          slug: "rasmlar",
+          title: "Rasmlar va moslashuvchan tasvirlar",
+          description:
+            "img, alt, o'lchamlar, lazy loading, picture, srcset va sizes",
+          sections: [
+            {
+              id: "img",
+              title: "Rasm manbai va muqobil matn",
+            },
+            {
+              id: "olcham",
+              title: "O‘lcham va sahifaning siljishi",
+            },
+            {
+              id: "yuklash",
+              title: "Yuklashni boshqarish",
+            },
+            {
+              id: "responsive",
+              title: "srcset, sizes va picture",
+            },
+          ],
+          content: `<h2 id="img">Rasm manbai va muqobil matn</h2>
+<p><code>&lt;img src="images/rasm.jpg" alt="..."&gt;</code> rasm chiqaradi; yopuvchi tegi yo'q. src nisbiy yo'l yoki to'liq URL bo'ladi. alt rasmning kontekstdagi ma'nosini bildiradi; faqat bezak rasmlarda <code>alt=""</code> yoziladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;img src="tog.jpg" alt="Qor bilan qoplangan Chimgan cho'qqisi"&gt;
+&lt;img src="bezak.svg" alt=""&gt;</code></pre>
+
+
+<h2 id="olcham">O‘lcham va sahifaning siljishi</h2>
+<p><code>width</code> va <code>height</code> atributlarini piksel sonlari bilan yozish rasm uchun nisbatni oldindan ajratadi va yuklanishdagi siljishni kamaytiradi. Moslashuvchan ko'rinishni CSS dagi max-width va height orqali boshqaring; HTML o'lcham atributlarida foiz yozmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;img src="tog.jpg" alt="Chimgan tog'lari" width="600" height="400"
+     style="max-width: 100%; height: auto"&gt;</code></pre>
+
+
+<h2 id="yuklash">Yuklashni boshqarish</h2>
+<p><code>loading="lazy"</code> ekrandan tashqaridagi rasmlarni kechroq yuklaydi. Birinchi ekrandagi asosiy rasmni asossiz kechiktirmang. <code>decoding="async"</code> dekodlashni boshqa kontentni ko'rsatishdan ajratishni so'raydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;img src="galereya.jpg" alt="Ko'rgazma zali"
+     loading="lazy" decoding="async" width="600" height="400"&gt;</code></pre>
+
+
+<h2 id="responsive">srcset, sizes va picture</h2>
+<p><code>srcset</code> bir rasmning turli o'lchamlarini taklif qiladi, <code>sizes</code> esa ekranga qarab rasm qancha joy olishini bildiradi. Brauzer mos variantni tanlaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;img src="tog-600.jpg" alt="Tog' manzarasi"
+     srcset="tog-600.jpg 600w, tog-1200.jpg 1200w"
+     sizes="(max-width: 600px) 100vw, 600px"&gt;</code></pre>
+<p><code>&lt;picture&gt;</code> ichidagi source elementlari format yoki ekran shartiga ko'ra manba beradi. Oxirida har doim src va alt bilan img bo'lsin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;picture&gt;
+  &lt;source srcset="tog.avif" type="image/avif"&gt;
+  &lt;source srcset="tog.webp" type="image/webp"&gt;
+  &lt;img src="tog.jpg" alt="Tog' manzarasi"&gt;
+&lt;/picture&gt;</code></pre>
+`,
+          codeExample: {
+            title: "Rasm ishlatish",
+            language: "html",
+            code: `<!-- Oddiy rasm -->
+<img src="foto.jpg" alt="Mening fotom" />
+
+<!-- O'lcham bilan -->
+<img
+  src="https://picsum.photos/400/200"
+  alt="Tasodifiy rasm"
+  width="400"
+  height="200"
+/>
+
+<!-- Responsive rasm -->
+<img
+  src="logo.png"
+  alt="Kompaniya logosi"
+  width="400"
+/>
+
+<!-- Havola ichida rasm -->
+<a href="https://example.com">
+  <img src="banner.jpg" alt="Saytga kirish" />
+</a>`,
+          },
+          liveEditorDefault: `<h2>Rasmlar misoli</h2>
+<img
+  src="https://picsum.photos/300/200"
+  alt="Tasodifiy chiroyli rasm"
+  width="300"
+  height="200"
+/>
+<p>Bu rasm Picsum Photos dan yuklandi.</p>`,
+          notes: [
+            'Mazmunli rasmga tushunarli alt, bezak rasmga alt="" yozing.',
+            "width va height HTML atributlari son bilan beriladi; foizli ko'rinish CSS da belgilanadi.",
+          ],
+          commonMistakes: [
+            "Alt matnni fayl nomi bilan almashtirish.",
+            "Asosiy birinchi ekran rasmini lazy yuklash.",
+            "HTML width atributiga foizli qiymat yozish.",
+          ],
+          practiceTask:
+            "picsum.photos dan 3 ta rasm qo'shing, har biriga mos alt matn yozing va o'lchamlarini belgilang.",
+          quiz: [
+            {
+              question:
+                "Faqat bezak bo'lgan rasmning alt qiymati qanday bo'lishi kerak?",
+              options: [
+                "Fayl nomi",
+                'Bo\'sh: alt=""',
+                "Har doim 'rasm'",
+                "Yozilmaydi",
+              ],
+              correct: 1,
+              explanation:
+                "Bezak rasm uchun bo'sh alt yordamchi texnologiyaga uni o'tkazib yuborishni bildiradi.",
+            },
+            {
+              question:
+                "Rasm o'lchamlarini HTML da oldindan berish nimaga yordam beradi?",
+              options: [
+                "Parolni yashirishga",
+                "Yuklanishdagi maket siljishini kamaytirishga",
+                "URL ni almashtirishga",
+                "Formani yuborishga",
+              ],
+              correct: 1,
+              explanation:
+                "width va height rasm nisbatini oldindan ajratishga yordam beradi.",
+            },
+            {
+              question:
+                "Bir rasmning turli o'lchamli variantlarini qaysi atribut beradi?",
+              options: ["srcset", "alt", "title", "lang"],
+              correct: 0,
+              explanation:
+                "srcset turli manbalarni, sizes esa ularning ko'rsatiladigan joyini bildiradi.",
+            },
+          ],
+        },
         {
           id: "html-media",
           slug: "media",
-          title: "Audio va Video",
-          description: "audio, video teglari va media atributlari",
+          title: "Audio va video: manbalar, subtitr va boshqaruv",
+          description: "audio, video, source, track va media atributlari",
           sections: [
-            { id: "video", title: "Video element" },
-            { id: "audio", title: "Audio element" },
+            {
+              id: "elementlar",
+              title: "audio va video",
+            },
+            {
+              id: "source",
+              title: "Bir necha format va yuklash",
+            },
+            {
+              id: "atributlar",
+              title: "Ijro va ko‘rinish atributlari",
+            },
+            {
+              id: "track",
+              title: "Subtitr va matn muqobili",
+            },
           ],
-          content: `
-<h1>Audio va Video</h1>
-<p>HTML5 dan boshlab, brauzerlar to'g'ridan-to'g'ri audio va video fayllarni plugin (Flash) siz qo'llab-quvvatlaydi.</p>
+          content: `<h2 id="elementlar">audio va video</h2>
+<p><code>audio</code> ovoz, <code>video</code> video ijro etadi. <code>controls</code> brauzer boshqaruvlarini ko'rsatadi. Media manbasini src bilan yoki ichki source elementlari bilan bering. Qo'llanmasa ko'rinadigan matn va yuklash havolasini ham yozing.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;audio src="dars.mp3" controls&gt;
+  &lt;a href="dars.mp3"&gt;Audioni yuklash&lt;/a&gt;
+&lt;/audio&gt;
+&lt;video src="dars.mp4" controls&gt;
+  &lt;a href="dars.mp4"&gt;Videoni yuklash&lt;/a&gt;
+&lt;/video&gt;</code></pre>
 
-<h2 id="video">Video element</h2>
-<p>Asosiy atributlar:</p>
-<ul>
-  <li><code>src</code> — video fayl manzili</li>
-  <li><code>controls</code> — boshqaruv tugmalarini ko'rsatadi</li>
-  <li><code>autoplay</code> — avtomatik boshlanadi</li>
-  <li><code>muted</code> — ovozni o'chiradi</li>
-  <li><code>loop</code> — takrorlanadi</li>
-  <li><code>poster</code> — yuklangunga qadar ko'rinadigan rasm</li>
-  <li><code>width</code>, <code>height</code> — o'lchami</li>
-</ul>
 
-<h2 id="audio">Audio element</h2>
-<p>Video ga o'xshash atributlar, lekin ko'rinish yo'q. <code>&lt;source&gt;</code> tegi orqali bir nechta format ko'rsatish mumkin — brauzer qo'llay oladiganini tanlaydi.</p>
-          `,
+<h2 id="source">Bir necha format va yuklash</h2>
+<p><code>&lt;source src="video.mp4" type="video/mp4"&gt;</code> kabi variantlardan brauzer qo'llab-quvvatlaganini tanlaydi. <code>preload="none"</code>, <code>metadata</code> yoki <code>auto</code> oldindan yuklash bo'yicha maslahat beradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;video controls preload="metadata"&gt;
+  &lt;source src="dars.webm" type="video/webm"&gt;
+  &lt;source src="dars.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+
+
+<h2 id="atributlar">Ijro va ko‘rinish atributlari</h2>
+<p><code>loop</code> takroriy ijro, <code>muted</code> ovozsiz boshlanish, <code>autoplay</code> avtomatik ijro so'rovini bildiradi. Brauzer autoplay ni cheklashi mumkin. Video uchun <code>poster</code> boshlang'ich tasvir, <code>width</code>/<code>height</code> o'lcham va <code>playsinline</code> ichki ijro uchun ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;video src="lavha.mp4" autoplay muted loop playsinline
+       poster="muqova.jpg" width="400" height="225" controls&gt;
+&lt;/video&gt;</code></pre>
+
+
+<h2 id="track">Subtitr va matn muqobili</h2>
+<p><code>&lt;track kind="captions" src="subtitr.vtt" srclang="uz" label="O'zbekcha"&gt;</code> video uchun matn yo'lagi beradi. Eshitish imkoniyati cheklanganlar uchun subtitr va zarur holatda transkript taqdim eting.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;video src="dars.mp4" controls&gt;
+  &lt;track kind="captions" src="subtitr.vtt" srclang="uz" label="O'zbekcha"&gt;
+&lt;/video&gt;
+&lt;p&gt;Transkript: Bugun HTML tuzilishini o'rganamiz.&lt;/p&gt;</code></pre>
+`,
           codeExample: {
-            title: "Video va Audio",
+            title: "Audio va video: manbalar, subtitr va boshqaruv",
             language: "html",
-            code: `<!-- Video -->
-<video
-  src="video.mp4"
-  controls
-  width="640"
-  height="360"
-  poster="preview.jpg"
->
-  Brauzeringiz video ni qo'llamaydiydi.
+            code: `<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><title>Audio va video</title></head>
+<body>
+<h1>Audio va video</h1>
+<p>Quyidagi manbalarni o'z media fayllaringiz bilan almashtiring. Ular loyihada bo'lmasa, ijro boshlanmaydi.</p>
+<h2>Video va subtitr</h2>
+<video controls width="400" preload="metadata">
+  <source src="dars.webm" type="video/webm">
+  <source src="dars.mp4" type="video/mp4">
+  <track kind="captions" src="subtitr.vtt" srclang="uz" label="O'zbekcha" default>
+  Brauzeringiz videoni qo'llab-quvvatlamaydi. <a href="dars.mp4">Videoni yuklash</a>
 </video>
-
-<!-- Ko'p formatli video -->
-<video controls width="640">
-  <source src="video.webm" type="video/webm" />
-  <source src="video.mp4" type="video/mp4" />
-  Brauzeringiz video ni qo'llamaydiydi.
-</video>
-
-<!-- Audio -->
-<audio controls>
-  <source src="musiqa.mp3" type="audio/mpeg" />
-  <source src="musiqa.ogg" type="audio/ogg" />
-  Brauzeringiz audio ni qo'llamaydiydi.
-</audio>`,
+<h2>Audio</h2>
+<audio controls preload="none">
+  <source src="dars.mp3" type="audio/mpeg">
+  <source src="dars.ogg" type="audio/ogg">
+  <a href="dars.mp3">Audioni yuklash</a>
+</audio>
+<h2>Matn transkripti</h2>
+<p>Bu bo'limga audio yoki video mazmunining matnli muqobilini yozing.</p>
+</body>
+</html>`,
           },
-          liveEditorDefault: `<h2>YouTube videosi</h2>
-<iframe
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-  title="YouTube video"
-  frameborder="0"
-  allowfullscreen
-></iframe>`,
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><title>Audio va video</title></head>
+<body>
+<h1>Audio va video</h1>
+<p>Quyidagi manbalarni o'z media fayllaringiz bilan almashtiring. Ular loyihada bo'lmasa, ijro boshlanmaydi.</p>
+<h2>Video va subtitr</h2>
+<video controls width="400" preload="metadata">
+  <source src="dars.webm" type="video/webm">
+  <source src="dars.mp4" type="video/mp4">
+  <track kind="captions" src="subtitr.vtt" srclang="uz" label="O'zbekcha" default>
+  Brauzeringiz videoni qo'llab-quvvatlamaydi. <a href="dars.mp4">Videoni yuklash</a>
+</video>
+<h2>Audio</h2>
+<audio controls preload="none">
+  <source src="dars.mp3" type="audio/mpeg">
+  <source src="dars.ogg" type="audio/ogg">
+  <a href="dars.mp3">Audioni yuklash</a>
+</audio>
+<h2>Matn transkripti</h2>
+<p>Bu bo'limga audio yoki video mazmunining matnli muqobilini yozing.</p>
+</body>
+</html>`,
           notes: [
-            "<code>autoplay</code> ni <code>muted</code> bilan birga ishlating — aks holda ko'p brauzer bloklaydiy.",
-            "Har doim fallback matn qo'shing — eski brauzerlar uchun.",
+            "Brauzer autoplay so'rovini bloklashi mumkin.",
+            "Zarur formatlar, subtitr va matn muqobilini taqdim eting.",
+            "Controls foydalanuvchiga ijroni boshqarish imkonini beradi.",
           ],
           commonMistakes: [
-            "autoplay bilan ovozli video — foydalanuvchini bezovta qiladi va brauzerlar bloklaydi",
+            "Foydalanuvchi roziligisiz ovozli autoplay ga tayanish.",
+            "Muhim video uchun subtitr yoki transkript bermaslik.",
           ],
           practiceTask:
-            "YouTube dan biror video embed qiling (iframe orqali) va audio element qo'shing.",
+            "Video va audio elementlarini controls bilan yarating. O'z fayllaringiz uchun source variantlari, video uchun VTT subtitr, yuklash havolasi va matn transkripti qo'shing.",
           quiz: [
             {
-              question: "Video boshqaruv panelini ko'rsatish uchun qaysi atribut kerak?",
-              options: ["panel", "toolbar", "controls", "player"],
-              correct: 2,
+              question: "Audio/video boshqaruvlarini qaysi atribut ko'rsatadi?",
+              options: ["panel", "controls", "player", "open"],
+              correct: 1,
               explanation:
-                "controls atributi video/audio elementida boshqaruv panelini (play, pause, volume) ko'rsatadi.",
+                "controls brauzerning media boshqaruvlarini ko'rsatadi.",
+            },
+            {
+              question:
+                "Video uchun subtitr yo'lagi qaysi element bilan beriladi?",
+              options: ["track", "caption", "label", "meta"],
+              correct: 0,
+              explanation:
+                "track matn yo'laklarini, masalan captions yoki subtitles ni beradi.",
             },
           ],
         },
         {
           id: "html-iframe",
           slug: "iframe",
-          title: "iFrame",
-          description: "Tashqi kontentni embed qilish",
-          sections: [{ id: "iframe-ishlatish", title: "iFrame ishlatish" }],
-          content: `
-<h1>iFrame</h1>
-<p><code>&lt;iframe&gt;</code> (inline frame) boshqa veb-sahifalarni yoki tashqi kontentni joriy sahifaga embed qilish uchun ishlatiladi.</p>
+          title: "iframe: tashqi kontent va xavfsizlik",
+          description:
+            "Embed, title, sandbox, allow, lazy loading va fullscreen",
+          sections: [
+            {
+              id: "embed",
+              title: "Tashqi sahifani joylashtirish",
+            },
+            {
+              id: "atributlar",
+              title: "Nomi, o‘lchami va yuklash",
+            },
+            {
+              id: "ruxsat",
+              title: "sandbox va funksiyalarga ruxsat",
+            },
+            {
+              id: "siyosat",
+              title: "Manbani tanlash va siyosatlar",
+            },
+          ],
+          content: `<h2 id="embed">Tashqi sahifani joylashtirish</h2>
+<p><code>&lt;iframe&gt;</code> boshqa HTML hujjatini sahifa ichida ko'rsatadi. Video platformasi, xarita yoki vidjet uchun xizmatning embed manzilidan foydalaning. Tashqi sayt xavfsizlik siyosati tufayli iframe da ochilmasligi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"
+        title="HTML darsi"&gt;&lt;/iframe&gt;</code></pre>
 
-<h2 id="iframe-ishlatish">iFrame ishlatish</h2>
-<p>Eng ko'p ishlatiladigan holatlar:</p>
-<ul>
-  <li>YouTube/Vimeo videolari</li>
-  <li>Google Maps xaritasi</li>
-  <li>Tashqi veb-sahifa</li>
-  <li>CodePen/JSFiddle misollari</li>
-</ul>
-<p>Muhim atributlar:</p>
-<ul>
-  <li><code>src</code> — embed qilinadigan URL</li>
-  <li><code>width</code>, <code>height</code> — o'lcham</li>
-  <li><code>title</code> — accessibility uchun majburiy</li>
-  <li><code>frameborder</code> — chegara (0 — yo'q)</li>
-  <li><code>allowfullscreen</code> — to'liq ekran ruxsati</li>
-  <li><code>loading="lazy"</code> — sahifa yuklanganda emas, ko'ringanda yuklaydi</li>
-</ul>
-          `,
+
+<h2 id="atributlar">Nomi, o‘lchami va yuklash</h2>
+<p><code>src</code> manba, <code>title</code> freym vazifasini bildiruvchi nom, <code>width</code> va <code>height</code> o'lchamlarni beradi. <code>loading="lazy"</code> ekrandan tashqaridagi freymni kechiktiradi. Chegarani eskirgan frameborder o'rniga CSS bilan boshqaring.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;iframe src="https://example.com/embed" title="Namuna hujjati"
+        width="400" height="240" loading="lazy"
+        style="border: 0"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<h2 id="ruxsat">sandbox va funksiyalarga ruxsat</h2>
+<p><code>sandbox</code> kontent imkoniyatlarini cheklaydi; bo'sh sandbox eng qat'iy boshlang'ich cheklovlarni yoqadi. Faqat kerakli ruxsatlarni qo'shing. <code>allow</code> fullscreen yoki boshqa funksiyalarga ruxsat siyosatini belgilaydi; <code>allowfullscreen</code> to'liq ekran uchun ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;iframe src="https://video.example.com/embed" title="Video"
+        sandbox="allow-scripts" allow="fullscreen" allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+<p>Ishonchsiz kontentni izolyatsiyasiz yuklamang. Ayniqsa bir xil origin kontentida allow-scripts va allow-same-origin ruxsatlarini birga berish sandbox himoyasini zaiflashtirishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;iframe src="https://widget.example.com" title="Tashqi vidjet"
+        sandbox="allow-scripts"&gt;
+&lt;/iframe&gt;
+&lt;!-- Ishonchsiz kontentga allow-same-origin qo'shmang. --&gt;</code></pre>
+
+
+<h2 id="siyosat">Manbani tanlash va siyosatlar</h2>
+<p>Kontent xavfsizligi siyosati (CSP) qaysi manbalar yuklanishini cheklashi mumkin. Freymdagi sahifa boshqa originda bo'lsa, asosiy sahifa uning DOM iga bevosita kira olmaydi. O'zaro xabar almashishda postMessage va origin tekshiruvi kerak bo'ladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>window.addEventListener('message', (event) =&gt; {
+  if (event.origin !== 'https://widget.example.com') return;
+  console.log(event.data);
+});</code></pre>
+`,
           codeExample: {
-            title: "iFrame misollari",
+            title: "iframe: tashqi kontent va xavfsizlik",
             language: "html",
-            code: `<!-- YouTube videosi -->
+            code: `<h1>Izolyatsiyalangan tashqi kontent</h1>
+<p>Quyidagi iframe srcdoc orqali alohida HTML hujjatini ko'rsatadi. Haqiqiy xizmat embed kodi bilan ishlaganda src manzilidan foydalaniladi.</p>
 <iframe
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/VIDEO_ID"
-  title="YouTube video"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media"
-  allowfullscreen
+  title="Ichki namuna hujjati"
+  sandbox
   loading="lazy"
-></iframe>
-
-<!-- Google Maps -->
-<iframe
-  src="https://maps.google.com/maps?q=Toshkent&output=embed"
-  width="600"
-  height="450"
-  title="Toshkent xaritasi"
-  loading="lazy"
+  width="400"
+  height="220"
+  style="max-width: 100%; border: 1px solid #ccc"
+  srcdoc="<html lang='uz'><head><title>Namuna</title></head><body><h2>Salom, iframe!</h2><p>Bu kontent alohida hujjatda.</p></body></html>"
 ></iframe>`,
           },
-          liveEditorDefault: `<h2>Google Maps</h2>
+          liveEditorDefault: `<h1>Izolyatsiyalangan tashqi kontent</h1>
+<p>Quyidagi iframe srcdoc orqali alohida HTML hujjatini ko'rsatadi. Haqiqiy xizmat embed kodi bilan ishlaganda src manzilidan foydalaniladi.</p>
 <iframe
-  src="https://maps.google.com/maps?q=Tashkent+Uzbekistan&output=embed"
-  width="100%"
-  height="300"
-  title="Toshkent shahri xaritasi"
+  title="Ichki namuna hujjati"
+  sandbox
   loading="lazy"
+  width="400"
+  height="220"
+  style="max-width: 100%; border: 1px solid #ccc"
+  srcdoc="<html lang='uz'><head><title>Namuna</title></head><body><h2>Salom, iframe!</h2><p>Bu kontent alohida hujjatda.</p></body></html>"
 ></iframe>`,
           notes: [
-            "Barcha iframelarga <code>title</code> atributini qo'shing — screen-readerlar uchun muhim.",
-            "<code>loading='lazy'</code> sahifa yuklash tezligini oshiradi.",
+            "Har bir iframe uchun mazmunini bildiruvchi title yozing.",
+            "Faqat zarur sandbox va allow ruxsatlarini bering.",
+            "Iframe chegarasini CSS bilan boshqaring.",
           ],
           commonMistakes: [
-            "title atributisiz iframe — accessibility qoidasini buzadi",
+            "Oddiy sahifa manzilini har doim embed qilish mumkin deb hisoblash.",
+            "Ishonchsiz freymga ortiqcha ruxsat berish.",
           ],
           practiceTask:
-            "O'z shahringizni Google Maps da toping va iframe orqali sahifaga embed qiling.",
+            "Title, sandbox va srcdoc bilan izolyatsiyalangan namuna yarating. Keyin ishonchli xizmatning embed manzilini src orqali ulab, faqat zarur allow ruxsatlarini qo'shing.",
           quiz: [
             {
-              question: "iFrame da to'liq ekranga ruxsat beruvchi atribut qaysi?",
-              options: ["fullscreen", "allowfullscreen", "expand", "maximize"],
+              question:
+                "iframe ichidagi kontent imkoniyatlarini qaysi atribut cheklaydi?",
+              options: ["sandbox", "title", "width", "loading"],
+              correct: 0,
+              explanation: "sandbox freym imkoniyatlariga cheklovlar qo'yadi.",
+            },
+            {
+              question:
+                "iframe ning vazifasini yordamchi texnologiyaga tushuntiruvchi atribut qaysi?",
+              options: ["name", "title", "src", "height"],
               correct: 1,
               explanation:
-                "allowfullscreen atributi iframe ichidagi kontentga to'liq ekranga o'tish imkonini beradi.",
+                "title freym mazmunini bildiruvchi tushunarli nom beradi.",
             },
           ],
         },
       ],
     },
     {
-      title: "Ilg'or mavzular",
+      title: "Formalar va foydalanuvchi ma’lumotlari",
       lessons: [
         {
-          id: "html-entities",
-          slug: "entitylar",
-          title: "HTML Entitylar",
-          description: "Maxsus belgilar va HTML entitylar",
-          sections: [{ id: "entity-turlari", title: "Entity turlari" }],
-          content: `
-<h1>HTML Entitylar</h1>
-<p>Ba'zi belgilar HTML kodida maxsus ma'noga ega (masalan, <code>&lt;</code> va <code>&gt;</code> teglar uchun). Ularni matn sifatida ko'rsatish uchun HTML entitylar ishlatiladi.</p>
+          id: "html-forms",
+          slug: "formalar",
+          title: "HTML formalar: maydonlar, tanlovlar va validatsiya",
+          description:
+            "form, input turlari, label, button, select, textarea va fieldset",
+          sections: [
+            {
+              id: "form",
+              title: "Forma va ma’lumot yuborish",
+            },
+            {
+              id: "label",
+              title: "Label va maydonni bog‘lash",
+            },
+            {
+              id: "matn",
+              title: "Matn va son kiritish turlari",
+            },
+            {
+              id: "tanlov",
+              title: "Checkbox va radio",
+            },
+            {
+              id: "maxsus",
+              title: "Sana, rang, diapazon va fayl",
+            },
+            {
+              id: "select",
+              title: "Select, option, optgroup va datalist",
+            },
+            {
+              id: "textarea",
+              title: "Ko‘p qatorli matn: textarea",
+            },
+            {
+              id: "fieldset",
+              title: "Fieldset va legend",
+            },
+            {
+              id: "validation",
+              title: "Validatsiya va maydon holatlari",
+            },
+            {
+              id: "button",
+              title: "Tugmalar va forma yuborish",
+            },
+          ],
+          content: `<h2 id="form">Forma va ma’lumot yuborish</h2>
+<p><code>&lt;form&gt;</code> foydalanuvchi ma'lumotlarini guruhlaydi. <code>action</code> yuborish manzili, <code>method="get"</code> URL query orqali, <code>method="post"</code> esa so'rov tanasi orqali yuborishni belgilaydi. POST o'zi shifrlash bermaydi: maxfiy ma'lumot uchun HTTPS zarur.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;form action="https://example.com/aloqa" method="post"&gt;
+  &lt;input name="ism" type="text"&gt;
+  &lt;button type="submit"&gt;Yuborish&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Yuboriladigan maydonda <code>name</code> bo'lishi kerak; id uning o'rnini bosmaydi. <code>enctype="multipart/form-data"</code> fayl yuklashda kerak bo'ladi. autocomplete brauzer avtoto'ldirishini boshqaradi; novalidate brauzer validatsiyasini o'chiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;form action="/fayl-yuklash" method="post" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="hujjat"&gt;
+  &lt;button type="submit"&gt;Yuklash&lt;/button&gt;
+&lt;/form&gt;</code></pre>
 
-<h2 id="entity-turlari">Muhim entitylar</h2>
-<ul>
-  <li><code>&amp;lt;</code> → &lt; (kichik belgisi)</li>
-  <li><code>&amp;gt;</code> → &gt; (katta belgisi)</li>
-  <li><code>&amp;amp;</code> → &amp; (ampersand)</li>
-  <li><code>&amp;quot;</code> → " (qo'shtirnoq)</li>
-  <li><code>&amp;apos;</code> → ' (apostrof)</li>
-  <li><code>&amp;nbsp;</code> → bo'sh joy (qatorni ajratmaydi)</li>
-  <li><code>&amp;copy;</code> → © (mualliflik huquqi)</li>
-  <li><code>&amp;reg;</code> → ® (ro'yxatdan o'tgan tovar belgisi)</li>
-  <li><code>&amp;trade;</code> → ™ (tovar belgisi)</li>
-  <li><code>&amp;euro;</code> → € (evro)</li>
-  <li><code>&amp;pound;</code> → £ (funt)</li>
-  <li><code>&amp;hearts;</code> → ♥ (yurak)</li>
-</ul>
-          `,
+
+<h2 id="label">Label va maydonni bog‘lash</h2>
+<p><code>&lt;label for="ism"&gt;Ism&lt;/label&gt;</code> ni <code>&lt;input id="ism" name="ism"&gt;</code> bilan bog'lang yoki input ni label ichiga joylashtiring. Yorliqni bosish maydonni faollashtiradi. Placeholder yordamchi misol bo'lishi mumkin, lekin label o'rnini bosmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label for="ism"&gt;Ism&lt;/label&gt;
+&lt;input id="ism" name="ism" placeholder="Masalan, Ali"&gt;</code></pre>
+
+
+<h2 id="matn">Matn va son kiritish turlari</h2>
+<ul><li><code>text</code> — oddiy matn; <code>password</code> — ekranda yashirilgan matn.</li><li><code>email</code> va <code>url</code> — format tekshiruvi; <code>tel</code> — telefon maydoni, telefon formatini o'zi tekshirmaydi.</li><li><code>search</code> — qidiruv; <code>number</code> — son, min, max va step bilan.</li><li><code>hidden</code> — ko'rinmaydigan yuboriluvchi qiymat; uni foydalanuvchi o'zgartira oladi, maxfiy saqlov emas.</li></ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input type="text" name="ism"&gt;
+&lt;input type="password" name="parol"&gt;
+&lt;input type="email" name="email"&gt;
+&lt;input type="url" name="sayt"&gt;
+&lt;input type="tel" name="telefon"&gt;
+&lt;input type="search" name="qidiruv"&gt;
+&lt;input type="number" name="son" min="1" max="10" step="1"&gt;
+&lt;input type="hidden" name="kurs" value="html"&gt;</code></pre>
+
+
+<h2 id="tanlov">Checkbox va radio</h2>
+<p><code>checkbox</code> mustaqil belgilar yoki bir necha tanlov uchun. <code>radio</code> bir xil name guruhida faqat bitta tanlov uchun. <code>value</code> yuboriluvchi qiymatni, <code>checked</code> boshlang'ich tanlovni bildiradi. Belgilanmagan checkbox va radio odatda yuborilmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label&gt;&lt;input type="checkbox" name="yangiliklar" value="ha"&gt; Yangiliklar&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="format" value="online" checked&gt; Onlayn&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="format" value="offline"&gt; Oflayn&lt;/label&gt;</code></pre>
+
+
+<h2 id="maxsus">Sana, rang, diapazon va fayl</h2>
+<p><code>date</code>, <code>time</code>, <code>datetime-local</code>, <code>month</code> va <code>week</code> vaqtga oid qiymatlar uchun. <code>datetime-local</code> vaqt zonasini saqlamaydi. <code>color</code> rang, <code>range</code> diapazon, <code>file</code> fayl tanlaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input type="date" name="sana"&gt;
+&lt;input type="time" name="vaqt"&gt;
+&lt;input type="datetime-local" name="uchrashuv"&gt;
+&lt;input type="month" name="oy"&gt;
+&lt;input type="week" name="hafta"&gt;
+&lt;input type="color" name="rang"&gt;
+&lt;input type="range" name="ovoz" min="0" max="100"&gt;</code></pre>
+<p>Fayl uchun <code>accept</code> tanlash maslahatini, <code>multiple</code> bir necha fayl tanlashni beradi. Bular serverdagi fayl turi va hajmini tekshirish o'rnini bosmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input type="file" name="rasmlar" accept="image/*" multiple&gt;</code></pre>
+
+
+<h2 id="select">Select, option, optgroup va datalist</h2>
+<p><code>select</code> tanlov ro'yxati, <code>option</code> uning varianti. Option ning value qiymati yuboriladi, selected boshlang'ich tanlov, disabled taqiqlangan variantdir. <code>optgroup label="..."</code> variantlarni guruhlaydi. select da multiple ko'p tanlovni, size ko'rinadigan qatorlar sonini belgilaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;select name="kurs" multiple size="3"&gt;
+  &lt;optgroup label="Frontend"&gt;
+    &lt;option value="html" selected&gt;HTML&lt;/option&gt;
+    &lt;option value="css"&gt;CSS&lt;/option&gt;
+    &lt;option value="react" disabled&gt;React — tez orada&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+<p><code>datalist</code> input ga tavsiya variantlarini beradi: input ning list qiymati datalist id siga mos bo'ladi. Select dan farqli ravishda foydalanuvchi boshqa qiymat ham yozishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input name="shahar" list="shaharlar"&gt;
+&lt;datalist id="shaharlar"&gt;
+  &lt;option value="Toshkent"&gt;
+  &lt;option value="Samarqand"&gt;
+&lt;/datalist&gt;</code></pre>
+
+
+<h2 id="textarea">Ko‘p qatorli matn: textarea</h2>
+<p><code>&lt;textarea&gt;</code> alohida element, input type emas. Boshlang'ich matn ochuvchi va yopuvchi teg orasiga yoziladi. rows, cols, maxlength va wrap orqali maydon boshqariladi; o'lchamini foydalanuvchi o'zgartirishi CSS dagi resize bilan sozlanadi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;textarea name="xabar" rows="4" cols="30" maxlength="500" wrap="soft"&gt;
+Boshlang'ich xabar.
+&lt;/textarea&gt;</code></pre>
+
+
+<h2 id="fieldset">Fieldset va legend</h2>
+<p><code>fieldset</code> o'zaro bog'liq maydonlarni, <code>legend</code> guruh nomini bildiradi. Masalan, aloqa ma'lumotlari yoki yetkazib berish usulini bir guruhga birlashtiring.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Aloqa ma'lumotlari&lt;/legend&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email"&gt;
+&lt;/fieldset&gt;</code></pre>
+
+
+<h2 id="validation">Validatsiya va maydon holatlari</h2>
+<p><code>required</code> majburiy qiymat, <code>minlength</code>/<code>maxlength</code> matn uzunligi, <code>min</code>/<code>max</code>/<code>step</code> son va vaqt chegaralari, <code>pattern</code> mos matn formatini belgilaydi. Ular har bir input turida bir xil ishlamaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input name="login" required minlength="3" maxlength="20" pattern="[a-z]+"&gt;
+&lt;input name="yosh" type="number" min="18" max="100" step="1"&gt;</code></pre>
+<p><code>disabled</code> maydon o'chiriladi va yuborilmaydi. Qo'llab-quvvatlanadigan maydonda <code>readonly</code> tahrirni to'xtatadi, lekin qiymat yuboriladi. Brauzer validatsiyasi foydalanuvchiga yordam beradi; server har doim ma'lumotni qayta tekshirishi kerak.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;input name="kod" value="HTML-01" readonly&gt;
+&lt;input name="chegirma" value="0" disabled&gt;
+&lt;!-- kod yuboriladi; disabled bo'lgan chegirma yuborilmaydi. --&gt;</code></pre>
+
+
+<h2 id="button">Tugmalar va forma yuborish</h2>
+<p><code>&lt;button type="submit"&gt;</code> yuboradi, <code>type="reset"</code> boshlang'ich qiymatlarga qaytaradi, <code>type="button"</code> avtomatik yubormaydi. Forma ichidagi button ning type qiymatini aniq yozing. Input ning submit, reset va button turlari ham mavjud, lekin button ichida matn bilan birga boshqa mos HTML kontentni berish mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;button type="submit"&gt;Yuborish&lt;/button&gt;
+&lt;button type="reset"&gt;Boshlang'ich holatga qaytarish&lt;/button&gt;
+&lt;button type="button"&gt;Oddiy amal&lt;/button&gt;</code></pre>
+`,
           codeExample: {
-            title: "Entity ishlatish",
+            title: "Ro'yxatdan o'tish formasi",
             language: "html",
-            code: `<p>HTML da &lt;div&gt; tegi ishlatiladi.</p>
-<p>Narx: 50&nbsp;000 so'm &amp; QQS 12%</p>
-<p>&copy; 2024 Mening Kompaniyam&trade;</p>
-<p>Men HTML &hearts; ni yaxshi ko'raman</p>
-<p>Matematik: 2 &lt; 5 &gt; 1</p>`,
+            code: `<form action="/submit" method="POST">
+  <div>
+    <label for="ism">Ismingiz:</label>
+    <input type="text" id="ism" name="ism" placeholder="Jasur" required />
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"
+           placeholder="jasur@example.com" required />
+  </div>
+
+  <div>
+    <label for="parol">Parol:</label>
+    <input type="password" id="parol" name="parol"
+           minlength="8" required />
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" name="shartlar" required />
+      Shartlar bilan roziman
+    </label>
+  </div>
+
+  <button type="submit">Ro'yxatdan o'tish</button>
+</form>`,
           },
-          liveEditorDefault: `<p>HTML &lt;teglar&gt; shunday yoziladi.</p>
-<p>&copy; 2024 Barcha huquqlar himoyalangan&reg;</p>
-<p>Narx: 100&nbsp;000&nbsp;so'm</p>
-<p>Men &hearts; o'rganishni yaxshi ko'raman</p>`,
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kursga yozilish</title></head>
+<body>
+<h1>Kursga yozilish</h1>
+<form action="/royxatdan-otish" method="post" enctype="multipart/form-data">
+  <fieldset>
+    <legend>Aloqa ma'lumotlari</legend>
+    <p><label for="ism">Ism</label><br><input id="ism" name="ism" required minlength="2" autocomplete="given-name"></p>
+    <p><label for="email">Email</label><br><input id="email" name="email" type="email" required autocomplete="email"></p>
+    <p><label for="tel">Telefon</label><br><input id="tel" name="tel" type="tel" autocomplete="tel"></p>
+  </fieldset>
+  <fieldset>
+    <legend>O'qish usuli</legend>
+    <label><input type="radio" name="format" value="online" checked> Onlayn</label>
+    <label><input type="radio" name="format" value="offline"> Oflayn</label>
+    <p><label for="kurs">Kurs</label><select id="kurs" name="kurs"><optgroup label="Frontend"><option value="html">HTML</option><option value="css">CSS</option></optgroup></select></p>
+    <p><label for="boshlash">Boshlash sanasi</label><input id="boshlash" name="boshlash" type="date"></p>
+    <p><label for="fayl">Portfolio fayli</label><input id="fayl" name="portfolio" type="file" accept=".pdf"></p>
+    <p><label for="xabar">Xabar</label><br><textarea id="xabar" name="xabar" rows="4" maxlength="500"></textarea></p>
+  </fieldset>
+  <p><label><input type="checkbox" name="rozilik" value="ha" required> Shartlarga roziman</label></p>
+  <button type="submit">Yuborish</button>
+  <button type="reset">Tiklash</button>
+</form>
+<p>Bu namuna forma tuzilishi va brauzer validatsiyasini ko'rsatadi. Qabul qiluvchi server alohida yaratiladi.</p>
+</body>
+</html>`,
           notes: [
-            "Entitylar <code>&amp;</code> bilan boshlanib <code>;</code> bilan tugaydi.",
-            "<code>&amp;nbsp;</code> — bo'sh joy, lekin so'zlarni ajratmaydi (non-breaking space).",
+            "Serverga yuboriladigan maydonga name yozing.",
+            "POST shifrlash emas; maxfiy ma'lumotni HTTPS orqali yuboring.",
+            "disabled qiymat yuborilmaydi; qo'llab-quvvatlanadigan readonly qiymat esa yuboriladi.",
+            "Placeholder label o'rnini bosmaydi; textarea esa input turi emas.",
+            "Mijozdagi tekshiruvdan qat'i nazar, serverda ham tekshiring.",
           ],
           commonMistakes: [
-            "HTML kod ichida < va > belgilarini entity bilan yozmaslik — sahifa xato ko'rinishi mumkin",
+            "Maydonda id bo'lsa yetarli deb name yozmaslik.",
+            "Radio guruhidagi maydonlarga turli name berish.",
+            "button type ni yozmay, tasodifan formani yuborish.",
+            "POST va hidden ni maxfiylik kafolati deb hisoblash.",
+            "Fayl tekshiruvini faqat accept bilan cheklash.",
           ],
           practiceTask:
-            "HTML kodini matn sifatida ko'rsating: <p> tegi bilan yozilgan namuna. © va ™ belgilarini qo'shing.",
+            "Kursga yozilish formasini yarating: label bilan bog'langan ism/email, radio orqali o'qish usuli, select orqali kurs, sana, portfolio fayli, textarea, rozilik checkbox va submit tugmasi. Maydonlarni fieldset/legend bilan guruhlang; name va validatsiya atributlarini qo'shing.",
           quiz: [
             {
-              question: "© belgisini HTML da ifodalovchi entity qaysi?",
-              options: ["<code>&amp;copyright;</code>", "<code>&amp;copy;</code>", "<code>&amp;cr;</code>", "<code>&amp;c;</code>"],
+              question:
+                "Forma bilan yuboriladigan input da qaysi atribut kerak?",
+              options: ["class", "name", "title", "placeholder"],
               correct: 1,
               explanation:
-                "<code>&amp;copy;</code> entity © (copyright) belgisini ko'rsatadi.",
+                "name qiymat serverga qaysi kalit bilan yuborilishini bildiradi.",
+            },
+            {
+              question: "POST haqida qaysi fikr to'g'ri?",
+              options: [
+                "U o'zi ma'lumotni shifrlaydi",
+                "Qiymatlar so'rov tanasida yuboriladi; shifrlash uchun HTTPS kerak",
+                "U URL query ishlatadi",
+                "Unda name kerak emas",
+              ],
+              correct: 1,
+              explanation:
+                "POST yuborish usuli, HTTPS esa transport shifrlashini ta'minlaydi.",
+            },
+            {
+              question:
+                "Bitta guruhdan bitta variant tanlash uchun nima ishlatiladi?",
+              options: [
+                "Bir xil name bilan radio",
+                "Turli name bilan radio",
+                "Faqat textarea",
+                "hidden",
+              ],
+              correct: 0,
+              explanation:
+                "Bir xil name bilan radio lar bitta tanlov guruhini tashkil qiladi.",
+            },
+            {
+              question:
+                "Select da ko'p variant tanlashga qaysi atribut ruxsat beradi?",
+              options: ["multi", "multiple", "many", "checked"],
+              correct: 1,
+              explanation:
+                "multiple select da bir nechta variant tanlash imkonini beradi.",
+            },
+            {
+              question:
+                "Textarea ning boshlang'ich matni HTML da qayerga yoziladi?",
+              options: [
+                "value atributiga",
+                "Teglar orasiga",
+                "name atributiga",
+                "rows atributiga",
+              ],
+              correct: 1,
+              explanation:
+                "Textarea boshlang'ich matni ochuvchi va yopuvchi teg orasida yoziladi.",
+            },
+            {
+              question:
+                "disabled maydon bilan readonly maydonning yuborilishdagi farqi nima?",
+              options: [
+                "Ikkalasi ham yuborilmaydi",
+                "disabled yuborilmaydi, qo'llab-quvvatlanadigan readonly qiymat yuboriladi",
+                "Faqat disabled yuboriladi",
+                "Farqi yo'q",
+              ],
+              correct: 1,
+              explanation:
+                "disabled boshqaruv yuborilmaydi; readonly qo'llab-quvvatlangan maydonda qiymat saqlanib yuboriladi.",
+            },
+            {
+              question:
+                "Formani yubormasdan oddiy amal bajaradigan tugma type qaysi?",
+              options: ["submit", "reset", "button", "action"],
+              correct: 2,
+              explanation:
+                "type=button o'zidan-o'zi forma yubormaydi yoki tiklamaydi.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Metama’lumotlar va tashqi resurslar",
+      lessons: [
+        {
+          id: "html-meta-tags",
+          slug: "meta-teglar",
+          title: "Head, meta teglar va HTML uchun SEO",
+          description:
+            "title, charset, viewport, description, robots, canonical va ulashish kartalari",
+          sections: [
+            {
+              id: "title",
+              title: "Sahifa sarlavhasi va tavsifi",
+            },
+            {
+              id: "charset-viewport",
+              title: "Kodlash va mobil viewport",
+            },
+            {
+              id: "robots-canonical",
+              title: "Indekslash va asosiy URL",
+            },
+            {
+              id: "ulashish",
+              title: "Open Graph va Twitter Card",
+            },
+            {
+              id: "boshqa",
+              title: "Boshqa meta sozlamalari",
+            },
+          ],
+          content: `<h2 id="title">Sahifa sarlavhasi va tavsifi</h2>
+<p><code>&lt;title&gt;</code> brauzer tabidagi sahifa nomini beradi va qidiruv tizimlari uchun sarlavha manbalaridan biri hisoblanadi. Har bir sahifaga mazmuniga mos, noyob va tushunarli nom yozing.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;title&gt;HTML kursi — Learner&lt;/title&gt;</code></pre>
+<p><code>&lt;meta name="description" content="..."&gt;</code> sahifaning qisqa tavsifi. Qidiruv tizimi uni natijada ishlatishi mumkin, ammo ko'rsatiladigan matn yoki belgilar soni qat'iy kafolatlanmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;meta name="description" content="HTML asoslarini o'zbek tilida o'rganing."&gt;</code></pre>
+
+
+<h2 id="charset-viewport">Kodlash va mobil viewport</h2>
+<p><code>&lt;meta charset="UTF-8"&gt;</code> kodlashni bildiradi; hujjat boshiga yaqin yozing. <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> mobil qurilmada sahifa kengligini moslashtiradi. Foydalanuvchi zoom ini cheklamang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+
+
+<h2 id="robots-canonical">Indekslash va asosiy URL</h2>
+<p><code>&lt;meta name="robots" content="noindex"&gt;</code> qo'llab-quvvatlovchi qidiruv botlariga indekslamaslikni bildiradi; bu kirish himoyasi emas. <code>&lt;link rel="canonical" href="https://example.com/sahifa"&gt;</code> o'xshash sahifalar orasida afzal URL ni bildiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;meta name="robots" content="noindex"&gt;
+&lt;link rel="canonical" href="https://example.com/html"&gt;</code></pre>
+<p>HTML semantikasi, tushunarli havolalar va sarlavhalar ham sahifani tushunishga yordam beradi. Meta keywords ga tayanib SEO natijasi kutmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;main&gt;
+  &lt;h1&gt;HTML kursi&lt;/h1&gt;
+  &lt;a href="/kurs/html"&gt;Kurs dasturini ko'rish&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+
+
+<h2 id="ulashish">Open Graph va Twitter Card</h2>
+<p>Ijtimoiy tarmoqlardagi ulashish tasviri uchun <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>og:url</code>, <code>og:type</code> metama'lumotlarini bering. Twitter/X kartasi uchun <code>twitter:card</code> qiymati summary yoki summary_large_image bo'lishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;meta property="og:title" content="HTML kursi"&gt;
+&lt;meta property="og:description" content="HTML asoslarini o'rganing."&gt;
+&lt;meta property="og:image" content="https://example.com/html.jpg"&gt;
+&lt;meta property="og:url" content="https://example.com/html"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+
+
+<h2 id="boshqa">Boshqa meta sozlamalari</h2>
+<p><code>meta name="author"</code> muallifni bildiradi. <code>http-equiv</code> ba'zi hujjat ko'rsatmalarini beradi; refresh orqali yo'naltirish o'rniga imkon bo'lsa server yo'naltirishidan foydalaning. Head ichidagi har bir sozlama vazifaga xizmat qilsin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;meta name="author" content="Ali Valiyev"&gt;</code></pre>
+`,
+          codeExample: {
+            title: "Head, meta teglar va HTML uchun SEO",
+            language: "html",
+            code: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Valiyev — frontend portfolio</title>
+  <meta name="description" content="Ali Valiyevning loyihalari, ko'nikmalari va aloqa ma'lumotlari.">
+  <meta name="author" content="Ali Valiyev">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/portfolio">
+  <meta property="og:title" content="Ali Valiyev — portfolio">
+  <meta property="og:description" content="Loyihalarim va ko'nikmalarim bilan tanishing.">
+  <meta property="og:image" content="https://example.com/portfolio-preview.jpg">
+  <meta property="og:url" content="https://example.com/portfolio">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <h1>Ali Valiyev</h1>
+  <p>Head ichidagi sozlamalarni o'z ma'lumotlaringizga moslang.</p>
+</body>
+</html>`,
+          },
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Valiyev — frontend portfolio</title>
+  <meta name="description" content="Ali Valiyevning loyihalari, ko'nikmalari va aloqa ma'lumotlari.">
+  <meta name="author" content="Ali Valiyev">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/portfolio">
+  <meta property="og:title" content="Ali Valiyev — portfolio">
+  <meta property="og:description" content="Loyihalarim va ko'nikmalarim bilan tanishing.">
+  <meta property="og:image" content="https://example.com/portfolio-preview.jpg">
+  <meta property="og:url" content="https://example.com/portfolio">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <h1>Ali Valiyev</h1>
+  <p>Head ichidagi sozlamalarni o'z ma'lumotlaringizga moslang.</p>
+</body>
+</html>`,
+          notes: [
+            "description qidiruv natijasida aynan shu matn chiqishini kafolatlamaydi.",
+            "robots va noindex maxfiy sahifa uchun kirish himoyasi emas.",
+            "Meta teglar head ichida yoziladi.",
+            "UTF-8 va viewport odatda sahifaning asosiy sozlamalaridir.",
+          ],
+          commonMistakes: [
+            "Barcha sahifalarda bir xil title va description ishlatish.",
+            "maximum-scale orqali foydalanuvchi zoom ini cheklash.",
+            "noindex ni autentifikatsiya o'rnida ishlatish.",
+          ],
+          practiceTask:
+            "Portfolio sahifangiz head qismiga noyob title, description, UTF-8, viewport, canonical va Open Graph ma'lumotlarini qo'shing. Zoom ni cheklamang.",
+          quiz: [
+            {
+              question:
+                "Mobil sahifa kengligini moslashtirish uchun qaysi meta sozlamasi kerak?",
+              options: ["viewport", "keywords", "author", "refresh"],
+              correct: 0,
+              explanation:
+                "Viewport dagi width=device-width va initial-scale=1 mobil kenglikka moslashadi.",
+            },
+            {
+              question: "canonical nimani bildiradi?",
+              options: [
+                "Kirish parolini",
+                "O'xshash sahifalar orasidagi afzal URL ni",
+                "Shrift o'lchamini",
+                "Fayl kodlashini",
+              ],
+              correct: 1,
+              explanation: "rel=canonical afzal asosiy URL ni bildiradi.",
+            },
+            {
+              question:
+                "Ijtimoiy ulashish tasviri qaysi Open Graph xususiyati bilan beriladi?",
+              options: ["og:image", "og:title", "og:type", "og:url"],
+              correct: 0,
+              explanation:
+                "og:image sahifa ulashilganda ishlatiladigan tasvir manzilini beradi.",
+            },
+            {
+              question: "noindex maxfiy sahifaga kirishni cheklaydimi?",
+              options: [
+                "Ha, parol o'rnini bosadi",
+                "Yo'q, bu qidiruv botlari uchun ko'rsatma",
+                "Faqat CSS ni cheklaydi",
+                "Barcha tarmoq so'rovlarini bloklaydi",
+              ],
+              correct: 1,
+              explanation:
+                "noindex autentifikatsiya emas; haqiqiy kirish nazorati serverda bo'ladi.",
             },
           ],
         },
         {
+          id: "tag-link",
+          slug: "resurslar",
+          title: "CSS, JavaScript va tashqi resurslarni ulash",
+          description:
+            "link, style, script, favicon, media, defer, async va modullar",
+          sections: [
+            {
+              id: "link",
+              title: "Link: tashqi resurs va favicon",
+            },
+            {
+              id: "style",
+              title: "Style: hujjat ichidagi CSS",
+            },
+            {
+              id: "script",
+              title: "Script: ichki va tashqi JavaScript",
+            },
+            {
+              id: "yuklash",
+              title: "Oddiy, defer, async va module yuklash",
+            },
+          ],
+          content: `<h2 id="link">Link: tashqi resurs va favicon</h2>
+<p><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> CSS faylni, <code>&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;</code> ikonani ulaydi. Link bo'sh element bo'lib, odatda head ichida yoziladi. <code>media="print"</code> kabi shart resursning qo'llanish muhitini belgilaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="stylesheet" href="print.css" media="print"&gt;</code></pre>
+<p><code>rel="preconnect"</code> kerakli tashqi manbaga ulanishni oldindan tayyorlash uchun maslahat beradi. Ortiqcha resurslar va keraksiz ulanishlarni qo'shmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;link rel="preconnect" href="https://fonts.example.com"&gt;</code></pre>
+
+
+<h2 id="style">Style: hujjat ichidagi CSS</h2>
+<p><code>&lt;style&gt;</code> head ichida shu sahifaga oid CSS qoidalarini yozadi. Bir necha sahifada qayta ishlatiladigan uslublarni tashqi CSS fayliga ajratish qulay. Elementdagi style atributi esa faqat shu elementga taalluqli inline uslubdir.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;style&gt;
+  p { color: navy; }
+&lt;/style&gt;
+&lt;p style="color: green"&gt;Faqat shu paragraf yashil.&lt;/p&gt;</code></pre>
+
+
+<h2 id="script">Script: ichki va tashqi JavaScript</h2>
+<p><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> tashqi faylni, src siz script esa ichki kodni bajaradi. Script yopuvchi teg talab qiladi. Faqat ishonchli manbalarni ulang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  console.log('Ichki JavaScript');
+&lt;/script&gt;</code></pre>
+
+
+<h2 id="yuklash">Oddiy, defer, async va module yuklash</h2>
+<ul><li>Oddiy tashqi klassik script HTML parsing ini yuklanish va bajarilish vaqtida to'xtatishi mumkin.</li><li><code>defer</code> tashqi klassik skriptni parallel yuklaydi va HTML parsing idan so'ng hujjat tartibida bajaradi.</li><li><code>async</code> tayyor bo'lishi bilan bajaradi; skriptlar tartibi kafolatlanmaydi.</li><li><code>type="module"</code> modullarni yoqadi va odatda parsing tugashini kutadi; unga defer yozish zarur emas.</li></ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;script src="oddiy.js"&gt;&lt;/script&gt;
+&lt;script src="birinchi.js" defer&gt;&lt;/script&gt;
+&lt;script src="ikkinchi.js" defer&gt;&lt;/script&gt;
+&lt;script src="mustaqil.js" async&gt;&lt;/script&gt;
+&lt;script src="modul.js" type="module"&gt;&lt;/script&gt;</code></pre>
+<p>DOM ga bog'liq klassik skriptga defer, mustaqil tahlil skriptiga zarurat bo'lsa async tanlang. Inline klassik script uchun defer ishlashini kutmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;script src="dom-bilan-ishlash.js" defer&gt;&lt;/script&gt;
+&lt;script src="statistika.js" async&gt;&lt;/script&gt;</code></pre>
+`,
+          codeExample: {
+            title: "<link> tegi misollari",
+            language: "html",
+            code: `<head>
+  <!-- CSS fayl ulash -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Apple qurilmalar uchun icon -->
+  <link rel="apple-touch-icon" href="apple-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+
+  <!-- Faqat chop etish uchun CSS -->
+  <link rel="stylesheet" href="print.css" media="print">
+</head>`,
+          },
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS va JavaScript ulash</title>
+  <!-- Haqiqiy loyihada: <link rel="stylesheet" href="styles.css"> -->
+  <!-- Haqiqiy loyihada: <script src="app.js" defer></script> -->
+  <style>
+    body { font-family: sans-serif; padding: 24px; }
+    button { padding: 10px 16px; }
+    .active { color: #2965f1; }
+  </style>
+</head>
+<body>
+  <h1 id="sarlavha">Tashqi resurslar</h1>
+  <button type="button" id="tugma">Rangni almashtirish</button>
+  <script>
+    document.getElementById('tugma').addEventListener('click', function () {
+      document.getElementById('sarlavha').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>`,
+          notes: [
+            "link bo'sh element, style va script esa yopuvchi teg talab qiladi.",
+            "Tashqi klassik script da defer bajarilish tartibini saqlaydi; async saqlamaydi.",
+            "Jonli muharrirda tashqi mahalliy fayllar yo'qligi sababli namuna ichki style va script bilan berilgan.",
+          ],
+          commonMistakes: [
+            "async bilan ulangan skriptlar doim ketma-ket bajariladi deb o'ylash.",
+            "Bir elementda src bilan birga ichki JavaScript ham bajarilishini kutish.",
+            "Sahifaga ishonchsiz tashqi skript ulash.",
+          ],
+          practiceTask:
+            "Mahalliy loyihada index.html, styles.css va app.js yarating. CSS ni link, JavaScript ni defer bilan ulang. Favicon qo'shing va tugma orqali sarlavha ko'rinishini almashtiring.",
+          quiz: [
+            {
+              question: "Tashqi CSS fayl qaysi element bilan ulanadi?",
+              options: ["link", "script", "meta", "iframe"],
+              correct: 0,
+              explanation:
+                "link rel=stylesheet va href orqali CSS fayl ulanadi.",
+            },
+            {
+              question:
+                "Tashqi klassik script lar uchun defer nimani ta'minlaydi?",
+              options: [
+                "Darhol tartibsiz bajarishni",
+                "Parsing dan so'ng hujjat tartibida bajarishni",
+                "Faqat offline rejimni",
+                "CSS yuklashni",
+              ],
+              correct: 1,
+              explanation:
+                "defer parallel yuklaydi va hujjat parsing i tugagach skriptlarni tartibda bajaradi.",
+            },
+            {
+              question:
+                "Skriptlar bajarilish tartibi kafolatlanmaydigan atribut qaysi?",
+              options: ["defer", "async", "src", "lang"],
+              correct: 1,
+              explanation: "async skript tayyor bo'lishi bilan bajariladi.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Interaktiv elementlar va grafika",
+      lessons: [
+        {
+          id: "html-special-elements",
+          slug: "maxsus-elementlar",
+          title: "Interaktiv elementlar: details, dialog, progress va meter",
+          description:
+            "Ochiluvchi bo'limlar, modal oyna, jarayon, o'lchov va template",
+          sections: [
+            {
+              id: "details",
+              title: "Details va summary",
+            },
+            {
+              id: "dialog",
+              title: "Dialog: modal va oddiy oyna",
+            },
+            {
+              id: "progress",
+              title: "Progress: bajarilish jarayoni",
+            },
+            {
+              id: "meter",
+              title: "Meter: chegaradagi o‘lchov",
+            },
+            {
+              id: "template",
+              title: "Template: keyin ishlatiladigan markup",
+            },
+          ],
+          content: `<h2 id="details">Details va summary</h2>
+<p><code>details</code> ochiluvchi kontent, uning birinchi summary elementi esa bosiladigan sarlavhadir. JavaScript siz ochiladi va yopiladi. <code>open</code> atributi boshlang'ich ochiq holatni beradi. FAQ yoki qo'shimcha izohlar uchun mos.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;details open&gt;
+  &lt;summary&gt;Kurs qancha davom etadi?&lt;/summary&gt;
+  &lt;p&gt;Kursni o'z tezligingizda o'tishingiz mumkin.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+
+
+<h2 id="dialog">Dialog: modal va oddiy oyna</h2>
+<p><code>&lt;dialog&gt;</code> dialog oynasini bildiradi. <code>showModal()</code> uni modal qilib ochadi va tashqi kontent bilan aloqani cheklaydi; <code>show()</code> yoki open atributi esa modal bo'lmagan holatni ko'rsatadi. <code>close()</code> yopadi. Ichidagi <code>&lt;form method="dialog"&gt;</code> tugmasi ham dialogni yopishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;dialog id="oyna"&gt;
+  &lt;form method="dialog"&gt;&lt;button&gt;Yopish&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;
+&lt;button type="button" onclick="document.getElementById('oyna').showModal()"&gt;
+  Modal ochish
+&lt;/button&gt;</code></pre>
+<p>Oynaga tushunarli sarlavha bering, klaviatura orqali yopish va fokus qaytishini tekshiring.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;dialog id="tasdiq" aria-labelledby="oyna-nomi"&gt;
+  &lt;h2 id="oyna-nomi"&gt;Amalni tasdiqlang&lt;/h2&gt;
+  &lt;form method="dialog"&gt;&lt;button autofocus&gt;Bekor qilish&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+
+
+<h2 id="progress">Progress: bajarilish jarayoni</h2>
+<p><code>&lt;progress value="40" max="100"&gt;</code> jarayonning bajarilgan qismini bildiradi. value berilmasa, davomiyligi noma'lum jarayon holati ko'rsatiladi. Tushunarli yorliq bilan birga ishlating.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label for="yuklanish"&gt;Yuklanish&lt;/label&gt;
+&lt;progress id="yuklanish" value="40" max="100"&gt;40%&lt;/progress&gt;
+&lt;progress aria-label="Kutilmoqda"&gt;&lt;/progress&gt;</code></pre>
+
+
+<h2 id="meter">Meter: chegaradagi o‘lchov</h2>
+<p><code>meter</code> disk hajmi yoki o'lchov kabi ma'lum oraliqdagi qiymat uchun. min, max va value chegaralar va qiymatni; low, high va optimum ma'qul oraliqni belgilaydi. Yuklanish jarayoni uchun meter o'rniga progress ishlating.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label for="disk"&gt;Disk bandligi&lt;/label&gt;
+&lt;meter id="disk" min="0" max="100" value="65"
+       low="20" high="80" optimum="10"&gt;65%&lt;/meter&gt;</code></pre>
+
+
+<h2 id="template">Template: keyin ishlatiladigan markup</h2>
+<p><code>&lt;template&gt;</code> ichidagi markup darhol sahifada ko'rsatilmaydi. JavaScript uning <code>content</code> qismini klonlab hujjatga qo'shishi mumkin. Masalan, bir xil kartochkalar yaratishda ishlatiladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;template id="shablon"&gt;&lt;p&gt;Yangi karta&lt;/p&gt;&lt;/template&gt;
+&lt;script&gt;
+  const shablon = document.getElementById('shablon');
+  document.body.appendChild(shablon.content.cloneNode(true));
+&lt;/script&gt;</code></pre>
+`,
+          codeExample: {
+            title: "Interaktiv elementlar: details, dialog, progress va meter",
+            language: "html",
+            code: `<h1>Interaktiv HTML</h1>
+<details><summary>Qo'shimcha ma'lumot</summary><p>Bu bo'lim JavaScript siz ochiladi.</p></details>
+<p><label for="yuklanish">Yuklanish</label> <progress id="yuklanish" value="45" max="100">45%</progress></p>
+<p><label for="disk">Disk bandligi</label> <meter id="disk" value="6" min="0" max="10" low="3" high="8" optimum="2">6 / 10 GB</meter></p>
+<button type="button" id="ochish">Dialog ochish</button>
+<dialog id="oyna" aria-labelledby="oyna-nomi">
+  <h2 id="oyna-nomi">Aloqa oynasi</h2>
+  <p>Bu modal dialog. Escape yoki Yopish orqali yoping.</p>
+  <form method="dialog"><button>Yopish</button></form>
+</dialog>
+<h2>Template dan yaratilgan kartalar</h2>
+<template id="karta-shabloni"><article><h3></h3><p>HTML bilan yaratilgan karta.</p></article></template>
+<div id="kartalar"></div>
+<script>
+  document.getElementById('ochish').addEventListener('click', function () {
+    document.getElementById('oyna').showModal();
+  });
+  const karta = document.getElementById('karta-shabloni').content.cloneNode(true);
+  karta.querySelector('h3').textContent = 'Birinchi karta';
+  document.getElementById('kartalar').appendChild(karta);
+</script>`,
+          },
+          liveEditorDefault: `<h1>Interaktiv HTML</h1>
+<details><summary>Qo'shimcha ma'lumot</summary><p>Bu bo'lim JavaScript siz ochiladi.</p></details>
+<p><label for="yuklanish">Yuklanish</label> <progress id="yuklanish" value="45" max="100">45%</progress></p>
+<p><label for="disk">Disk bandligi</label> <meter id="disk" value="6" min="0" max="10" low="3" high="8" optimum="2">6 / 10 GB</meter></p>
+<button type="button" id="ochish">Dialog ochish</button>
+<dialog id="oyna" aria-labelledby="oyna-nomi">
+  <h2 id="oyna-nomi">Aloqa oynasi</h2>
+  <p>Bu modal dialog. Escape yoki Yopish orqali yoping.</p>
+  <form method="dialog"><button>Yopish</button></form>
+</dialog>
+<h2>Template dan yaratilgan kartalar</h2>
+<template id="karta-shabloni"><article><h3></h3><p>HTML bilan yaratilgan karta.</p></article></template>
+<div id="kartalar"></div>
+<script>
+  document.getElementById('ochish').addEventListener('click', function () {
+    document.getElementById('oyna').showModal();
+  });
+  const karta = document.getElementById('karta-shabloni').content.cloneNode(true);
+  karta.querySelector('h3').textContent = 'Birinchi karta';
+  document.getElementById('kartalar').appendChild(karta);
+</script>`,
+          notes: [
+            "dialog ning open atributi uni modal qilmaydi; modal uchun showModal() ishlatiladi.",
+            "Progress jarayon, meter esa ma'lum oraliqdagi o'lchov uchun.",
+            "Template ichidagi kontent qo'shimcha amal qilinmaguncha ko'rsatilmaydi.",
+          ],
+          commonMistakes: [
+            "Progress va meter ni bir ma'noda ishlatish.",
+            "open bilan ochilgan dialog ni modal deb hisoblash.",
+            "Dialog ga sarlavha va yopish usulini bermaslik.",
+          ],
+          practiceTask:
+            "FAQ uchun details/summary, aloqa uchun dialog, yuklanish uchun progress va disk sig'imi uchun meter yarating. Kartochka markup ini template ichida saqlang.",
+          quiz: [
+            {
+              question:
+                "details sahifa ochilganda ochiq bo'lishi uchun nima yoziladi?",
+              options: ["open", "visible", "show", "checked"],
+              correct: 0,
+              explanation:
+                "open mavjud bo'lsa details boshlang'ich ochiq bo'ladi.",
+            },
+            {
+              question: "Dialog ni modal qilib qaysi metod ochadi?",
+              options: ["show()", "showModal()", "open()", "focus()"],
+              correct: 1,
+              explanation:
+                "showModal modal ochadi; show yoki open atributi modal bo'lmagan holat uchun.",
+            },
+            {
+              question:
+                "Yuklash jarayoni va disk bandligi uchun mos elementlar jufti qaysi?",
+              options: [
+                "meter va progress",
+                "progress va meter",
+                "details va summary",
+                "dialog va template",
+              ],
+              correct: 1,
+              explanation:
+                "Progress jarayon, meter esa ma'lum oraliqdagi o'lchov uchun.",
+            },
+            {
+              question: "Template ichidagi markup qachon ko'rinadi?",
+              options: [
+                "Har doim avtomatik",
+                "Kontenti klonlanib hujjatga qo'shilganda",
+                "Faqat hover da",
+                "DOCTYPE bo'lmaganda",
+              ],
+              correct: 1,
+              explanation:
+                "Template kontenti odatda skript orqali hujjatga qo'shilmaguncha ko'rinmaydi.",
+            },
+          ],
+        },
+        {
+          id: "tag-canvas-svg",
+          slug: "grafika",
+          title: "SVG va Canvas: vebda grafika",
+          description:
+            "Vektor va raster grafika, o'lchamlar va muqobil kontent",
+          sections: [
+            {
+              id: "svg",
+              title: "SVG: vektorli elementlar",
+            },
+            {
+              id: "canvas",
+              title: "Canvas: pikselli chizish maydoni",
+            },
+            {
+              id: "tanlash",
+              title: "Qaysi birini tanlash kerak?",
+            },
+          ],
+          content: `<h2 id="svg">SVG: vektorli elementlar</h2>
+<p><code>&lt;svg&gt;</code> ichida circle, rect, path kabi shakllar yoziladi. Grafika istalgan o'lchamda aniqligini saqlaydi. <code>viewBox</code> ichki koordinatalar maydonini belgilaydi. SVG elementlari DOM tarkibida bo'lib, CSS va JavaScript bilan boshqariladi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;svg viewBox="0 0 100 100" width="100" height="100"&gt;
+  &lt;circle cx="50" cy="50" r="30" fill="blue" /&gt;
+&lt;/svg&gt;</code></pre>
+
+
+<h2 id="canvas">Canvas: pikselli chizish maydoni</h2>
+<p><code>&lt;canvas&gt;</code> JavaScript orqali chiziladigan bitmap yuzani beradi. <code>getContext('2d')</code> orqali chizish kontekstini oling. width va height atributlari chizish yuzasining o'lchamini belgilaydi; faqat CSS orqali kattalashtirish tasvirni cho'zishi mumkin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;canvas id="rasm" width="150" height="100"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('rasm').getContext('2d');
+  ctx.fillRect(20, 20, 80, 50);
+&lt;/script&gt;</code></pre>
+
+
+<h2 id="tanlash">Qaysi birini tanlash kerak?</h2>
+<p>Logo, ikonka va elementlari alohida boshqariladigan diagrammalarga SVG qulay. Pikselli rasm tahriri, o'yin yoki tez-tez qayta chiziladigan sahnaga canvas mos kelishi mumkin. Tezlik sahna murakkabligi va amalga oshirishga bog'liq.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;!-- Vektorli ikonka --&gt;
+&lt;svg viewBox="0 0 20 20" width="20" height="20"&gt;
+  &lt;circle cx="10" cy="10" r="8" /&gt;
+&lt;/svg&gt;
+&lt;!-- JavaScript bilan chiziladigan maydon --&gt;
+&lt;canvas id="sahna" width="300" height="150"&gt;&lt;/canvas&gt;</code></pre>
+<p>Mazmunli grafikaga matn tavsifi yoki muqobil ma'lumot bering. Canvas ichidagi chizilgan obyektlar avtomatik ravishda alohida DOM elementiga aylanmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;svg role="img" aria-labelledby="grafik-nomi" viewBox="0 0 100 100"&gt;
+  &lt;title id="grafik-nomi"&gt;Ko'k doira&lt;/title&gt;
+  &lt;circle cx="50" cy="50" r="30" fill="blue" /&gt;
+&lt;/svg&gt;</code></pre>
+`,
+          codeExample: {
+            title: "SVG va Canvas: vebda grafika",
+            language: "html",
+            code: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas va SVG</title>
+</head>
+<body>
+  <h2>SVG misoli</h2>
+  <svg role="img" aria-labelledby="svg-nomi" viewBox="0 0 300 150" width="300" height="150" style="border:1px solid #eee; border-radius:8px">
+    <title id="svg-nomi">To‘q sariq to‘rtburchak va ko‘k doira</title>
+    <rect x="20" y="20" width="100" height="70" fill="#e34c26" rx="10"/>
+    <circle cx="200" cy="55" r="40" fill="#2965f1" opacity="0.8"/>
+    <text x="150" y="130" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Inline SVG</text>
+  </svg>
+
+  <h2>Canvas misoli</h2>
+  <canvas role="img" aria-label="To‘q sariq to‘rtburchak va ko‘k doira" id="c" width="300" height="150" style="border:1px solid #eee; border-radius:8px">To‘q sariq to‘rtburchak va ko‘k doira.</canvas>
+  <script>
+    const ctx = document.getElementById('c').getContext('2d');
+    ctx.fillStyle = '#e34c26';
+    ctx.fillRect(20, 20, 100, 70);
+    ctx.fillStyle = 'rgba(41,101,241,0.8)';
+    ctx.beginPath();
+    ctx.arc(200, 55, 40, 0, Math.PI * 2);
+    ctx.fill();
+  </script>
+</body>
+</html>`,
+          },
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas va SVG</title>
+</head>
+<body>
+  <h2>SVG misoli</h2>
+  <svg role="img" aria-labelledby="svg-nomi" viewBox="0 0 300 150" width="300" height="150" style="border:1px solid #eee; border-radius:8px">
+    <title id="svg-nomi">To‘q sariq to‘rtburchak va ko‘k doira</title>
+    <rect x="20" y="20" width="100" height="70" fill="#e34c26" rx="10"/>
+    <circle cx="200" cy="55" r="40" fill="#2965f1" opacity="0.8"/>
+    <text x="150" y="130" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Inline SVG</text>
+  </svg>
+
+  <h2>Canvas misoli</h2>
+  <canvas role="img" aria-label="To‘q sariq to‘rtburchak va ko‘k doira" id="c" width="300" height="150" style="border:1px solid #eee; border-radius:8px">To‘q sariq to‘rtburchak va ko‘k doira.</canvas>
+  <script>
+    const ctx = document.getElementById('c').getContext('2d');
+    ctx.fillStyle = '#e34c26';
+    ctx.fillRect(20, 20, 100, 70);
+    ctx.fillStyle = 'rgba(41,101,241,0.8)';
+    ctx.beginPath();
+    ctx.arc(200, 55, 40, 0, Math.PI * 2);
+    ctx.fill();
+  </script>
+</body>
+</html>`,
+          notes: [
+            "SVG vektor, canvas esa bitmap chizish yuzasidir.",
+            "Canvas uchun width va height atributlarini chizish o'lchamiga moslang.",
+            "Grafikadagi muhim ma'lumotning matnli muqobili ham bo'lsin.",
+          ],
+          commonMistakes: [
+            "Canvas ni faqat CSS bilan kattalashtirib, sifatni yo'qotish.",
+            "Grafikadagi ma'lumotga muqobil tavsif bermaslik.",
+          ],
+          practiceTask:
+            "SVG bilan oddiy logo (doira, to'rtburchak, matn) yarating.",
+          quiz: [
+            {
+              question: "SVG va canvas ning asosiy farqi nima?",
+              options: [
+                "SVG vektorli DOM, canvas bitmap yuzadir",
+                "Ikkalasi faqat rastr",
+                "Canvas vektorli DOM",
+                "SVG faqat video uchun",
+              ],
+              correct: 0,
+              explanation:
+                "SVG elementlari DOM da; canvas da JavaScript piksel yuzasiga chizadi.",
+            },
+            {
+              question:
+                "SVG ning ichki koordinatalar maydonini nima belgilaydi?",
+              options: ["viewBox", "src", "alt", "action"],
+              correct: 0,
+              explanation:
+                "viewBox ichki koordinatalar to'rtburchagini belgilaydi.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Sifat va foydalanish qulayligi",
+      lessons: [
+        {
           id: "html-accessibility",
           slug: "accessibility",
-          title: "Accessibility asoslari",
-          description: "Veb-sahifalarni hamma uchun qulay qilish",
+          title: "Accessibility: hamma uchun qulay HTML",
+          description: "Semantika, yorliqlar, klaviatura, fokus va ARIA",
           sections: [
-            { id: "nima", title: "Accessibility nima?" },
-            { id: "aria", title: "ARIA atributlari" },
+            {
+              id: "asoslar",
+              title: "Mazmun va boshqaruvlarni tushunarli qilish",
+            },
+            {
+              id: "klaviatura",
+              title: "Klaviatura va ko‘rinadigan fokus",
+            },
+            {
+              id: "aria",
+              title: "ARIA: faqat zarur qo‘shimcha ma’no",
+            },
+            {
+              id: "tekshirish",
+              title: "Amaliy tekshirish",
+            },
           ],
-          content: `
-<h1>Accessibility (A11y) asoslari</h1>
-<p>Accessibility — veb-saytni ko'zi ojiz, eshitishi zaif yoki harakatlari cheklangan foydalanuvchilar uchun ham qulay qilish. Bu nafaqat etika, balki ko'pgina mamlakatlarda qonuniy talab.</p>
+          content: `<h2 id="asoslar">Mazmun va boshqaruvlarni tushunarli qilish</h2>
+<p>Accessibility turli ko'rish, eshitish va harakat imkoniyatlariga ega foydalanuvchilar uchun sahifani qulay qiladi. Mazmunli rasmlarga muqobil matn, maydonlarga label, bo'limlarga mantiqiy sarlavhalar bering. Audio va video uchun kerakli subtitr yoki transkript bo'lsin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;img src="xarita.png" alt="Kutubxonaga kirish asosiy ko'chadan"&gt;
+&lt;label for="ism"&gt;Ismingiz&lt;/label&gt;
+&lt;input id="ism" name="ism"&gt;</code></pre>
 
-<h2 id="nima">Asosiy qoidalar</h2>
-<ul>
-  <li><strong>Alt matn:</strong> Barcha rasmlarda <code>alt</code> atribut bo'lsin</li>
-  <li><strong>Sarlavhalar ierarxiyasi:</strong> h1 → h2 → h3 tartibda ishlating</li>
-  <li><strong>Label:</strong> Har bir forma maydoniga <code>&lt;label&gt;</code> qo'shing</li>
-  <li><strong>Rang zichligi:</strong> Matn va fon orasida yetarli kontrast bo'lsin</li>
-  <li><strong>Klaviatura navigatsiyasi:</strong> Tabindex bilan navigatsiyani ta'minlang</li>
-  <li><strong>Semantik HTML:</strong> div o'rniga ma'noli teglar ishlating</li>
-</ul>
 
-<h2 id="aria">ARIA atributlari</h2>
-<p>ARIA (Accessible Rich Internet Applications) — HTML elementi rolini aniqlash uchun qo'shimcha atributlar:</p>
-<ul>
-  <li><code>role</code> — element rolini aniqlaydi</li>
-  <li><code>aria-label</code> — element uchun ko'rinmas nom</li>
-  <li><code>aria-hidden="true"</code> — screen-readerdan yashiradi</li>
-  <li><code>aria-expanded</code> — accordion/dropdown holati</li>
-</ul>
-          `,
+<h2 id="klaviatura">Klaviatura va ko‘rinadigan fokus</h2>
+<p>Havola va button kabi mahalliy interaktiv elementlardan foydalaning. Ularni Tab orqali bosib o'tish va klaviatura bilan ishlatishni tekshiring. Fokus chizig'ini muqobilsiz olib tashlamang; vizual va DOM tartibi mantiqiy bo'lsin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="/kurs/html"&gt;HTML kursi&lt;/a&gt;
+&lt;button type="button"&gt;Menyuni ochish&lt;/button&gt;
+&lt;style&gt;
+  :focus-visible { outline: 3px solid blue; outline-offset: 3px; }
+&lt;/style&gt;</code></pre>
+<p><code>tabindex="0"</code> elementni odatiy fokus tartibiga qo'shadi; <code>-1</code> dasturiy fokusga imkon beradi. Musbat tabindex bilan tartibni sun'iy o'zgartirishdan saqlaning. Kliklanadigan div ni button o'rnida ishlatmang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;div tabindex="0"&gt;Klaviatura bilan fokuslanadigan hudud&lt;/div&gt;
+&lt;h2 id="natija" tabindex="-1"&gt;Natija&lt;/h2&gt;</code></pre>
+
+
+<h2 id="aria">ARIA: faqat zarur qo‘shimcha ma’no</h2>
+<p>Mahalliy HTML semantikasi yetarli bo'lsa, qo'shimcha role shart emas. <code>aria-label</code> ko'rinadigan nomi bo'lmagan boshqaruvga nom beradi; <code>aria-labelledby</code> mavjud matnga bog'laydi. <code>aria-expanded</code> ochiluvchi bo'lim holatini bildiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;button type="button" aria-label="Qidirish"&gt;⌕&lt;/button&gt;
+&lt;button type="button" aria-expanded="false" aria-controls="menyu"&gt;
+  Menyu
+&lt;/button&gt;
+&lt;nav id="menyu" hidden&gt;&lt;a href="/"&gt;Bosh sahifa&lt;/a&gt;&lt;/nav&gt;</code></pre>
+<p><code>aria-hidden="true"</code> elementni yordamchi texnologiyalardan yashiradi; fokus oladigan boshqaruvni shu tarzda yashirmang. ARIA yozishning o'zi klaviatura xatti-harakatini yaratmaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;button type="button"&gt;
+  &lt;span aria-hidden="true"&gt;★&lt;/span&gt; Sevimlilarga qo'shish
+&lt;/button&gt;</code></pre>
+
+
+<h2 id="tekshirish">Amaliy tekshirish</h2>
+<p>Sahifani sichqonchasiz ishlating, brauzer zoom ini kattalashtiring, matn va fon kontrastini tekshiring. Xatolarni faqat rang bilan bildirmang; matnli izoh ham bering. Muhim sahifalarni screenreader bilan ham sinang.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" name="email" type="email"
+       aria-invalid="true" aria-describedby="email-xatosi"&gt;
+&lt;p id="email-xatosi"&gt;Email manzilini to'g'ri kiriting.&lt;/p&gt;</code></pre>
+`,
           codeExample: {
             title: "Accessible forma",
             language: "html",
@@ -1385,127 +2885,82 @@ export const htmlCourse: Course = {
   <button type="submit">Yuborish</button>
 </form>`,
           notes: [
-            "Accessibility nafaqat ko'zi ojizlar uchun — chaqaloq bilan qo'li band bo'lgan ota-ona ham bir qo'l bilan foydalanadi.",
-            "WCAG 2.1 standartlariga amal qiling.",
+            "Avval to'g'ri HTML elementini tanlang, keyin zarur ARIA ni qo'shing.",
+            "Placeholder yoki tooltip ko'rinadigan label o'rnini bosmaydi.",
+            "Klaviatura fokusi doim ko'rinib tursin.",
           ],
           commonMistakes: [
-            "Faqat rang bilan ma'lumot berish (daltonizm bilan ogohlantirishlar ko'rinmaydi)",
-            "Focus stilini o'chirish — outline: none qo'shish",
+            "Button o'rniga faqat onClick berilgan div ishlatish.",
+            "outline ni muqobilsiz o'chirish.",
+            "ARIA atributlari interaktiv xatti-harakatni ham yaratadi deb o'ylash.",
           ],
           practiceTask:
             "Oldingi darsda yaratgan loginni to'liq accessible qiling: labellar, aria atributlari, keyboard navigatsiyasi.",
           quiz: [
             {
-              question: "Screen-readerdan elementni yashirish uchun qaysi atribut ishlatiladi?",
-              options: ["hidden", "aria-hidden='true'", "display:none", "visibility:hidden"],
+              question:
+                "Oddiy amal bajaruvchi boshqaruv uchun qaysi yechim yaxshiroq?",
+              options: [
+                "Faqat onClick li div",
+                "Mahalliy button elementi",
+                "Yorliqsiz span",
+                "Faqat rasm",
+              ],
               correct: 1,
               explanation:
-                "aria-hidden='true' elementni screen-readerdan yashiradi, lekin vizual ko'rinishiga ta'sir qilmaydi.",
+                "Button klaviatura va semantik xatti-harakatni mahalliy qo'llab-quvvatlaydi.",
             },
-          ],
-        },
-        {
-          id: "html-seo",
-          slug: "seo",
-          title: "SEO asoslari",
-          description: "Qidiruv tizimi optimallashtirish uchun HTML",
-          sections: [
-            { id: "meta-teglar", title: "Meta teglar" },
-          ],
-          content: `
-<h1>SEO asoslari</h1>
-<p>SEO (Search Engine Optimization) — saytni Google va boshqa qidiruv tizimlarida yuqoriroq o'rinlarda ko'rsatish uchun optimallashtirish. HTML to'g'ri yozilishi SEO ga katta ta'sir qiladi.</p>
-
-<h2 id="meta-teglar">Muhim meta teglar</h2>
-<ul>
-  <li><code>&lt;title&gt;</code> — brauzer tabi va qidiruv natijasida ko'rinadigan sarlavha (60 belgigacha)</li>
-  <li><code>meta description</code> — qidiruv natijasida tavsif (160 belgigacha)</li>
-  <li><code>meta robots</code> — qidiruv botiga ko'rsatma</li>
-  <li><code>canonical</code> — asosiy URL (nusxa sahifalar uchun)</li>
-  <li><code>lang</code> atributi — sahifa tili</li>
-</ul>
-          `,
-          codeExample: {
-            title: "SEO uchun head bo'limi",
-            language: "html",
-            code: `<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>HTML Kursi - Learner.uz | Bepul Online Ta'lim</title>
-  <meta name="description"
-    content="Learner.uz da HTML ni o'zbek tilida bepul o'rganing.
-    Interaktiv darslar, amaliy mashqlar va real loyihalar." />
-  <meta name="keywords" content="HTML, web dasturlash, o'zbek, kurs" />
-  <link rel="canonical" href="https://learner.uz/html" />
-</head>`,
-          },
-          liveEditorDefault: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTML Kursi | Learner.uz</title>
-  <meta name="description" content="O'zbekistondagi eng yaxshi HTML kursi." />
-</head>
-<body>
-  <h1>HTML Kursi</h1>
-  <p>Ushbu kursda HTML ni boshlang'ichdan o'rganasiz.</p>
-</body>
-</html>`,
-          notes: [
-            "Title 50-60 belgi, description 120-160 belgi bo'lishi optimal.",
-            "Har bir sahifada noyob title va description bo'lishi kerak.",
-          ],
-          commonMistakes: [
-            "Barcha sahifada bir xil title va description ishlatish",
-            "meta keywords ga haddan tashqari ko'p kalit so'z qo'shish (spam hisoblangan)",
-          ],
-          practiceTask:
-            "Xayoliy veb-sayt uchun to'liq head bo'limini yozing: title, description, canonical va meta robots.",
-          quiz: [
             {
-              question: "SEO title nechi belgigacha bo'lishi optimal?",
-              options: ["30-40", "50-60", "100-150", "200+"],
+              question:
+                "Faqat yordamchi texnologiyalardan yashirib, vizual ko'rinishni saqlaydigan atribut qaysi?",
+              options: ["hidden", "aria-hidden=true", "disabled", "readonly"],
               correct: 1,
               explanation:
-                "Google qidiruv natijalarida title 50-60 belgigacha to'liq ko'rsatiladi.",
+                "aria-hidden vizual ko'rinishni o'zgartirmaydi; fokus oladigan elementga ehtiyotsiz qo'llamang.",
             },
           ],
         },
         {
           id: "html-best-practices",
           slug: "yaxshi-amaliyotlar",
-          title: "Yaxshi amaliyotlar",
-          description: "HTML yozishda eng yaxshi usullar",
+          title: "HTML sifati, validatsiya va yakuniy tekshiruv",
+          description: "Kod uslubi, validator, yo'llar va sahifani tekshirish",
           sections: [
-            { id: "kod-sifati", title: "Kod sifati" },
-            { id: "validatsiya", title: "HTML validatsiyasi" },
+            {
+              id: "uslub",
+              title: "Tushunarli va tartibli kod",
+            },
+            {
+              id: "validator",
+              title: "HTML validatsiyasi",
+            },
+            {
+              id: "yakuniy",
+              title: "Ishlashini tekshirish",
+            },
           ],
-          content: `
-<h1>HTML Yaxshi Amaliyotlar</h1>
-<p>Professional darajadagi HTML kodi yozish uchun quyidagi qoidalarga amal qiling.</p>
+          content: `<h2 id="uslub">Tushunarli va tartibli kod</h2>
+<p>Teg va atributlarni kichik harfda yozing, qiymatlarni qo'shtirnoqqa oling, bir xil indentation ishlating. Fayl nomlari qisqa va izchil bo'lsin, masalan <code>about-us.html</code>. Izohlar kodning nima uchun shunday yozilganini tushuntirsin.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;!-- about-us.html: aloqa ma'lumotlari --&gt;
+&lt;section class="aloqa"&gt;
+  &lt;h2&gt;Aloqa&lt;/h2&gt;
+  &lt;p&gt;info@example.com&lt;/p&gt;
+&lt;/section&gt;</code></pre>
 
-<h2 id="kod-sifati">Kod sifati</h2>
-<ul>
-  <li><strong>Indentation:</strong> 2 yoki 4 bo'sh joy bilan tekislang</li>
-  <li><strong>Kichik harflar:</strong> Teglar va atributlarni kichik harfda yozing</li>
-  <li><strong>Qo'shtirnoq:</strong> Atribut qiymatlarini doim qo'shtirnoqda bering</li>
-  <li><strong>Semantika:</strong> Vazifaga mos teglarni tanlang</li>
-  <li><strong>Komentarlar:</strong> Murakkab bo'limlarga izoh qo'shing</li>
-  <li><strong>Fayl nomlash:</strong> kichik harf, tire bilan (masalan: about-us.html)</li>
-</ul>
 
-<h2 id="validatsiya">HTML Validatsiyasi</h2>
-<p><strong>validator.w3.org</strong> — W3C ning rasmiy HTML validator sayti. Kodingizni tekshirib, xatolarni topishga yordam beradi.</p>
-<p>Keng tarqalgan xatolar:</p>
-<ul>
-  <li>Yopilmagan teglar</li>
-  <li>Noto'g'ri joylashtirilgan teglar</li>
-  <li>Noyob bo'lishi kerak bo'lgan id larning takrorlanishi</li>
-  <li>Required atributlarning yo'qligi (img da alt, input da type)</li>
-</ul>
-          `,
+<h2 id="validator">HTML validatsiyasi</h2>
+<p>W3C HTML validator yordamida hujjatni tekshiring. Noto'g'ri joylashtirilgan elementlar, takroriy id, yetishmayotgan kerakli atributlar va sintaksis muammolarini tuzating. Validator natijasi foydalanish qulayligi yoki kontent sifatini to'liq kafolatlamaydi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" name="email" type="email"&gt;
+&lt;!-- id noyob, for esa unga mos. --&gt;</code></pre>
+
+
+<h2 id="yakuniy">Ishlashini tekshirish</h2>
+<p>Havolalar va fayl yo'llarini, rasmlar yuklanishini, maydon yorliqlarini va forma yuborilishini tekshiring. Mobil kenglikda, kattalashtirilgan matnda va klaviatura bilan foydalanib ko'ring. Brauzer konsoli va tarmoqdagi yuklanish xatolariga e'tibor bering.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;a href="about-us.html"&gt;Biz haqimizda&lt;/a&gt;
+&lt;img src="images/profil.jpg" alt="Ali Valiyev" width="100" height="100"&gt;
+&lt;!-- Havola va rasm manzili ishlashini tekshiring. --&gt;</code></pre>
+`,
           codeExample: {
             title: "Yaxshi va yomon HTML",
             language: "html",
@@ -1567,1105 +3022,73 @@ export const htmlCourse: Course = {
 </body>
 </html>`,
           notes: [
-            "HTML Validator (validator.w3.org) ni muntazam ishlating.",
-            "Kod formatteri (Prettier) ni tavsiya etamiz — avtomatik formatlaydi.",
+            "Brauzer xatoni yashirib tuzatishi mumkin; sahifa ochilishi markup to'g'ri degani emas.",
+            "Validator, klaviatura tekshiruvi va vizual tekshiruv bir-birini to'ldiradi.",
           ],
           commonMistakes: [
-            "id atributini bir sahifada bir nechta elementda ishlatish",
-            "Inline style ni ko'p ishlatish — CSS faylini afzal ko'ring",
+            "Sahifa ko'rinsa bo'ldi deb validator va havolalarni tekshirmaslik.",
+            "input type atributi berilmasa har doim HTML xato bo'ladi deb hisoblash; standart turi text.",
           ],
           practiceTask:
             "Oldingi darslarda yozgan kodlaringizni qayta ko'rib chiqing va professional standartlarga moslashtiring.",
           quiz: [
             {
               question:
-                "HTML kodini validatsiya qilish uchun qaysi sayt ishlatiladi?",
+                "HTML sintaksisi va tuzilishini qaysi vosita tekshiradi?",
               options: [
-                "google.com/validate",
-                "validator.w3.org",
-                "htmlchecker.com",
-                "w3schools.com/validate",
+                "W3C HTML validator",
+                "Fayl arxivatori",
+                "Faqat rasm muharriri",
+                "Tarjima lug'ati",
+              ],
+              correct: 0,
+              explanation:
+                "HTML validator markup muammolarini aniqlashga yordam beradi.",
+            },
+            {
+              question: "Sahifa brauzerda ko'rinishi nimani anglatadi?",
+              options: [
+                "Barcha tekshiruvlar o'tgan",
+                "Markup va qulaylikni baribir tekshirish kerak",
+                "Hech qanday xato yo'q",
+                "Mobil ko'rinish doim yaxshi",
               ],
               correct: 1,
               explanation:
-                "validator.w3.org — W3C ning rasmiy HTML validatsiya xizmati.",
-            },
-          ],
-        },
-        {
-          id: "html-mini-project",
-          slug: "mini-loyiha",
-          title: "Mini Loyiha: Shaxsiy sahifa",
-          description: "O'rganganlarni amalda qo'llash",
-          sections: [
-            { id: "loyiha-talablari", title: "Loyiha talablari" },
-            { id: "bosqichlar", title: "Bosqichlar" },
-          ],
-          content: `
-<h1>Mini Loyiha: Shaxsiy Portfolio Sahifasi</h1>
-<p>Ushbu mini loyihada siz HTML da o'rganganlarningizni amalda qo'llaysiz va to'liq shaxsiy portfolio sahifasi yaratasiz.</p>
-
-<h2 id="loyiha-talablari">Loyiha talablari</h2>
-<p>Sahifangiz quyidagi bo'limlarni o'z ichiga olishi kerak:</p>
-<ul>
-  <li><strong>Header:</strong> Nav menyu (bosh sahifa, ko'nikmalar, loyihalar, aloqa) va ism</li>
-  <li><strong>Hero bo'lim:</strong> Rasmingiz, qisqacha tavsifingiz</li>
-  <li><strong>Ko'nikmalar:</strong> HTML, CSS, JS va boshqa ko'nikmalar ro'yxati</li>
-  <li><strong>Loyihalar:</strong> 2-3 ta loyiha kartochkasi (rasm, tavsif, havola)</li>
-  <li><strong>Bog'lanish formasi:</strong> Ism, email, xabar va yuborish tugmasi</li>
-  <li><strong>Footer:</strong> Copyright va ijtimoiy tarmoqlar</li>
-</ul>
-
-<h2 id="bosqichlar">Yaratish bosqichlari</h2>
-<ol>
-  <li>HTML tuzilishini yarating (DOCTYPE, html, head, body)</li>
-  <li>Meta teglar va title ni to'ldiring</li>
-  <li>Header va nav menyuni yarating</li>
-  <li>Hero bo'limni qo'shing</li>
-  <li>Ko'nikmalar ro'yxatini yozing</li>
-  <li>Loyihalar bo'limini yarating</li>
-  <li>Bog'lanish formasini qo'shing</li>
-  <li>Footer ni to'ldiring</li>
-</ol>
-          `,
-          codeExample: {
-            title: "Portfolio sahifa template",
-            language: "html",
-            code: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasur Toshmatov | Frontend Dasturchi</title>
-  <meta name="description"
-    content="Jasur Toshmatov - O'zbekiston frontend dasturchisi" />
-</head>
-<body>
-  <!-- Navigatsiya -->
-  <header>
-    <nav>
-      <a href="#home">Bosh sahifa</a>
-      <a href="#skills">Ko'nikmalar</a>
-      <a href="#projects">Loyihalar</a>
-      <a href="#contact">Aloqa</a>
-    </nav>
-  </header>
-
-  <!-- Asosiy bo'lim -->
-  <main>
-    <!-- Hero -->
-    <section id="home">
-      <img src="https://picsum.photos/150/150" alt="Jasur Toshmatov" />
-      <h1>Jasur Toshmatov</h1>
-      <p>Frontend Dasturchi | HTML &amp; CSS &amp; JavaScript</p>
-    </section>
-
-    <!-- Ko'nikmalar -->
-    <section id="skills">
-      <h2>Ko'nikmalarim</h2>
-      <ul>
-        <li>HTML5</li>
-        <li>CSS3</li>
-        <li>JavaScript</li>
-        <li>React</li>
-      </ul>
-    </section>
-
-    <!-- Loyihalar -->
-    <section id="projects">
-      <h2>Loyihalarim</h2>
-      <article>
-        <h3>Portfolio Sayt</h3>
-        <p>Shaxsiy portfolio HTML va CSS bilan yaratilgan.</p>
-        <a href="#">Ko'rish</a>
-      </article>
-    </section>
-
-    <!-- Aloqa -->
-    <section id="contact">
-      <h2>Bog'lanish</h2>
-      <form action="#" method="POST">
-        <label for="name">Ism:</label>
-        <input type="text" id="name" name="name" required />
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required />
-
-        <label for="message">Xabar:</label>
-        <textarea id="message" name="message" rows="4" required></textarea>
-
-        <button type="submit">Yuborish</button>
-      </form>
-    </section>
-  </main>
-
-  <!-- Alt qism -->
-  <footer>
-    <p>&copy; 2024 Jasur Toshmatov. Barcha huquqlar himoyalangan.</p>
-    <address>
-      <a href="mailto:jasur@example.com">jasur@example.com</a>
-    </address>
-  </footer>
-</body>
-</html>`,
-          },
-          liveEditorDefault: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <title>Mening Portfoliom</title>
-</head>
-<body>
-
-  <header>
-    <img src="https://picsum.photos/100/100" alt="Profil rasmi" />
-    <h1>Ismingiz</h1>
-    <p>Frontend Dasturchi</p>
-    <nav>
-      <a href="#skills">Ko'nikmalar</a>
-      <a href="#contact">Aloqa</a>
-    </nav>
-  </header>
-
-  <main>
-    <section id="skills">
-      <h2>Ko'nikmalarim</h2>
-      <ul>
-        <li>HTML5 — <strong>Yaxshi</strong></li>
-        <li>CSS3 — <strong>O'rta</strong></li>
-        <li>JavaScript — <strong>Boshlang'ich</strong></li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Bog'lanish</h2>
-      <form>
-        <label for="n">Ism:</label><br/>
-        <input type="text" id="n" /><br/><br/>
-        <label for="e">Email:</label><br/>
-        <input type="email" id="e" /><br/><br/>
-        <button type="submit">Yuborish</button>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2024 Ismingiz</p>
-  </footer>
-
-</body>
-</html>`,
-          notes: [
-            "Hozircha sahifa brauzer standart stillari bilan ko'rinadi — CSS kursida uni chiroyli qilishni o'rganasiz.",
-            "Haqiqiy portfolio uchun rasm va ma'lumotlarni o'z bilgilaringiz bilan to'ldiring.",
-          ],
-          commonMistakes: [
-            "Loyihani boshlashdan oldin tuzilishni rejalashtirmaslik",
-          ],
-          practiceTask:
-            "Ushbu templateni o'z ma'lumotlaringiz bilan to'ldiring va haqiqiy portfolio sahifa yarating.",
-          quiz: [
-            {
-              question: "Portfolio sahifada bog'lanish formasi uchun qaysi method tavsiya etiladi?",
-              options: ["GET", "POST", "PUT", "DELETE"],
-              correct: 1,
-              explanation:
-                "Shaxsiy ma'lumotlarni (email, xabar) yuborish uchun POST method xavfsizroq.",
+                "Brauzer xatoli HTML ni tiklashi mumkin; validator va amaliy tekshiruvlar ham zarur.",
             },
           ],
         },
       ],
     },
     {
-      title: "Blok va Inline elementlar",
+      title: "Ish jarayoni va yakuniy loyiha",
       lessons: [
-        {
-          id: "html-block-inline",
-          slug: "blok-inline",
-          title: "Blok va Inline elementlar",
-          description: "div, span va elementlar turi haqida",
-          sections: [
-            { id: "blok", title: "Blok elementlar" },
-            { id: "inline", title: "Inline elementlar" },
-            { id: "div-span", title: "div va span" },
-          ],
-          content: `
-<h1>Blok va Inline elementlar</h1>
-<p>HTML elementlari ikkita asosiy ko'rinish turiga bo'linadi: <strong>blok</strong> va <strong>inline</strong>. Bu farqni bilish sahifa maketini tushunish uchun juda muhim.</p>
-
-<h2 id="blok">Blok elementlar</h2>
-<p>Blok elementlar:</p>
-<ul>
-  <li>Yangi qatordan boshlanadi</li>
-  <li>Mavjud kenglikning to'liq enini egallaydi</li>
-  <li>Ichiga blok ham, inline ham joylashtiriladi</li>
-</ul>
-<p>Asosiy blok elementlar: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;hr&gt;</code></p>
-
-<h2 id="inline">Inline elementlar</h2>
-<p>Inline elementlar:</p>
-<ul>
-  <li>Yangi qatordan boshlanmaydi — matn oqimida davom etadi</li>
-  <li>Faqat kontent kengligini egallaydi</li>
-  <li>Ichiga faqat inline elementlar joylashtirilishi kerak</li>
-</ul>
-<p>Asosiy inline elementlar: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;abbr&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code></p>
-
-<h2 id="div-span">div va span — universal konteynerlar</h2>
-<p><code>&lt;div&gt;</code> — semantik ma'nosi yo'q <strong>blok</strong> konteyner. CSS bilan ishlash va guruhlashtirish uchun.</p>
-<p><code>&lt;span&gt;</code> — semantik ma'nosi yo'q <strong>inline</strong> konteyner. Matn ichida qismni ajratish uchun.</p>
-          `,
-          codeExample: {
-            title: "Blok va inline farqi",
-            language: "html",
-            code: `<!-- Blok elementlar — har biri yangi qatorda -->
-<div>Bu birinchi div (blok)</div>
-<div>Bu ikkinchi div (blok)</div>
-<p>Bu paragraf (blok)</p>
-
-<!-- Inline elementlar — bir qatorda -->
-<span>Birinchi</span>
-<span>Ikkinchi</span>
-<a href="#">Havola</a>
-<strong>Qalin</strong>
-
-<!-- div — guruhlashtirish -->
-<div>
-  <h2>Maqola sarlavhasi</h2>
-  <p>Maqola matni. Bu <span>so'z</span> ajratildi.</p>
-  <p>Muallif: <strong>Jasur</strong></p>
-</div>
-
-<!-- span — matn ichida -->
-<p>Narx: <span>150 000</span> so'm</p>
-<p>Status: <span>Faol</span></p>`,
-          },
-          liveEditorDefault: `<!-- Blok elementlar -->
-<div>Blok 1</div>
-<div>Blok 2</div>
-<div>Blok 3</div>
-
-<hr>
-
-<!-- Inline elementlar bir qatorda turadi -->
-<span>Inline 1</span>
-<span>Inline 2</span>
-<span>Inline 3</span>
-
-<hr>
-
-<!-- Amaliy misol -->
-<p>
-  Men <strong>HTML</strong> o'rganmoqdaman.
-  Bu <span>juda qiziqarli</span> va foydali.
-</p>`,
-          notes: [
-            "Inline element ichiga blok element joylashtirish HTML xatosi: <code>&lt;span&gt;&lt;div&gt;...&lt;/div&gt;&lt;/span&gt;</code>.",
-            "CSS <code>display</code> xususiyati bilan blok elementni inline ga o'zgartirish mumkin va aksincha.",
-          ],
-          commonMistakes: [
-            "<code>&lt;a&gt;</code> yoki <code>&lt;span&gt;</code> ichiga <code>&lt;div&gt;</code> yoki <code>&lt;p&gt;</code> joylashtirish",
-            "<code>&lt;p&gt;</code> ichiga <code>&lt;p&gt;</code> joylashtirish — bu noto'g'ri",
-          ],
-          practiceTask: "Mahsulot kartochkasini div va span yordamida yarating: rasm, sarlavha, narx (span bilan), tugma.",
-          quiz: [
-            {
-              question: "Qaysi element inline hisoblanadi?",
-              options: ["<code>&lt;div&gt;</code>", "<code>&lt;p&gt;</code>", "<code>&lt;span&gt;</code>", "<code>&lt;section&gt;</code>"],
-              correct: 2,
-              explanation: "<code>&lt;span&gt;</code> — inline element, matn oqimida joylashadi.",
-            },
-            {
-              question: "Blok element qanday kenglikni egallaydi?",
-              options: ["Kontent kengligini", "Faqat 100px", "Mavjud kenglikning to'liq enini", "Belgilangan o'lchamni"],
-              correct: 2,
-              explanation: "Blok element standart holda parent elementning to'liq kengligini egallaydi.",
-            },
-          ],
-        },
-        {
-          id: "html-div-layout",
-          slug: "div-maket",
-          title: "div bilan maket yaratish",
-          description: "div teglari yordamida sahifa tuzilishini loyihalash",
-          sections: [
-            { id: "header-footer", title: "Header va Footer" },
-            { id: "sidebar-main", title: "Sidebar va Main" },
-            { id: "grid-karta", title: "Karta tuzilishi" },
-          ],
-          content: `
-<h1>div bilan maket yaratish</h1>
-<p>CSS o'rganishdan oldin ham div larning qanday joylashishini tushunish muhim. Bu darsda faqat HTML tuzilishi bilan cheklanamiz.</p>
-
-<h2 id="header-footer">Klassik sahifa tuzilishi</h2>
-<p>Har qanday saytning asosiy tuzilishi:</p>
-<ul>
-  <li><strong>Header</strong> — logo, navigatsiya</li>
-  <li><strong>Main content</strong> — asosiy kontent</li>
-  <li><strong>Sidebar</strong> — qo'shimcha menyu</li>
-  <li><strong>Footer</strong> — mualliflik, aloqa</li>
-</ul>
-
-<h2 id="sidebar-main">Ikki ustunli tuzilish</h2>
-<p>Ko'p saytlarda sidebar + main content kombinatsiyasi ishlatiladi. HTML tuzilishi semantik elementlar bilan ham, div lardan foydalanib ham yaratiladi.</p>
-
-<h2 id="grid-karta">Karta (Card) tuzilishi</h2>
-<p>Zamonaviy saytlarda kartochkalar juda keng qo'llaniladi: mahsulot kartasi, blog maqola kartasi, foydalanuvchi profil kartasi.</p>
-          `,
-          codeExample: {
-            title: "To'liq sahifa maket tuzilishi",
-            language: "html",
-            code: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <title>Sahifa Maketi</title>
-</head>
-<body>
-
-  <!-- Bosh qism -->
-  <div id="header">
-    <div id="logo">MyShop</div>
-    <div id="nav">
-      <a href="#">Bosh sahifa</a>
-      <a href="#">Mahsulotlar</a>
-      <a href="#">Aloqa</a>
-    </div>
-  </div>
-
-  <!-- Asosiy qism -->
-  <div id="wrapper">
-
-    <!-- Sidebar -->
-    <div id="sidebar">
-      <h3>Kategoriyalar</h3>
-      <ul>
-        <li><a href="#">Elektronika</a></li>
-        <li><a href="#">Kiyim</a></li>
-        <li><a href="#">Oziq-ovqat</a></li>
-      </ul>
-    </div>
-
-    <!-- Asosiy kontent -->
-    <div id="main">
-      <h2>Mahsulotlar</h2>
-
-      <!-- Mahsulot kartochkalari -->
-      <div class="card">
-        <img src="phone.jpg" alt="Telefon" />
-        <h3>Smartphone X</h3>
-        <p>Eng yangi model</p>
-        <span class="price">2 500 000 so'm</span>
-        <button>Savatga qo'shish</button>
-      </div>
-
-      <div class="card">
-        <img src="laptop.jpg" alt="Noutbuk" />
-        <h3>Laptop Pro</h3>
-        <p>Ishchi noutbuk</p>
-        <span class="price">8 000 000 so'm</span>
-        <button>Savatga qo'shish</button>
-      </div>
-    </div>
-
-  </div><!-- /#wrapper -->
-
-  <!-- Alt qism -->
-  <div id="footer">
-    <p>&copy; 2024 MyShop. Barcha huquqlar himoyalangan.</p>
-  </div>
-
-</body>
-</html>`,
-          },
-          liveEditorDefault: `<div id="header">
-  <strong>Logo</strong>
-  <nav>
-    <a href="#">Bosh sahifa</a> |
-    <a href="#">Haqimda</a> |
-    <a href="#">Aloqa</a>
-  </nav>
-</div>
-
-<hr>
-
-<div id="main">
-  <h2>Xush kelibsiz!</h2>
-  <p>Bu asosiy kontent joyi.</p>
-
-  <!-- Kartochkalar -->
-  <div class="card">
-    <h3>Mahsulot 1</h3>
-    <p>Tavsif...</p>
-    <button>Ko'rish</button>
-  </div>
-</div>
-
-<hr>
-
-<div id="footer">
-  <p>&copy; 2024 Sayt nomi</p>
-</div>`,
-          notes: [
-            "Semantik elementlar mavjud bo'lsa, div o'rniga ularni ishlating: <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>.",
-            "div ga yaxshi <code>id</code> yoki <code>class</code> nom bering — kelajakda CSS yozishda yordam beradi.",
-          ],
-          commonMistakes: [
-            "Juda ko'p div ichida div — 'div soup' deyiladi, kodni murakkablashtiradi",
-            "id va class ni tartibsiz nomlash",
-          ],
-          practiceTask: "Internet-do'kon sahifasi HTML tuzilishini yarating: header (logo + nav), 3 ta mahsulot kartochkasi, footer.",
-          quiz: [
-            {
-              question: "HTML tuzilishida 'card' (kartochka) odatda qaysi element bilan yaratiladi?",
-              options: ["<code>&lt;card&gt;</code>", "<code>&lt;div&gt;</code>", "<code>&lt;span&gt;</code>", "<code>&lt;section&gt;</code>"],
-              correct: 1,
-              explanation: "HTML da maxsus card tegi yo'q, shuning uchun div ishlatiladi va CSS bilan karta ko'rinishi beriladi.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Kengaytirilgan formalar",
-      lessons: [
-        {
-          id: "html-input-types",
-          slug: "input-turlari",
-          title: "Input turlari (batafsil)",
-          description: "HTML5 ning barcha input turlari va ularning atributlari",
-          sections: [
-            { id: "matn-inputlar", title: "Matn inputlar" },
-            { id: "tanlov-inputlar", title: "Tanlov inputlar" },
-            { id: "media-inputlar", title: "Sana va media inputlar" },
-            { id: "validatsiya", title: "HTML5 validatsiyasi" },
-          ],
-          content: `
-<h1>HTML5 Input Turlari</h1>
-<p>HTML5 da input ning 20 dan ortiq turi mavjud. To'g'ri <code>type</code> ni tanlash foydalanuvchi tajribasini yaxshilaydi va mobil klaviaturani o'zgartiradi.</p>
-
-<h2 id="matn-inputlar">Matn turlari</h2>
-<ul>
-  <li><code>type="text"</code> — oddiy bir qatorli matn</li>
-  <li><code>type="email"</code> — email format tekshiruvi bilan</li>
-  <li><code>type="password"</code> — yashirin matn</li>
-  <li><code>type="tel"</code> — telefon raqami (mobilda raqam klaviaturasi)</li>
-  <li><code>type="url"</code> — URL manzil (https:// tekshiruvi)</li>
-  <li><code>type="search"</code> — qidiruv (tozalash tugmasi bilan)</li>
-  <li><code>type="number"</code> — raqam (<code>min</code>, <code>max</code>, <code>step</code>)</li>
-  <li><code>type="textarea"</code> — ko'p qatorli (bu alohida teg: <code>&lt;textarea&gt;</code>)</li>
-</ul>
-
-<h2 id="tanlov-inputlar">Tanlov turlari</h2>
-<ul>
-  <li><code>type="checkbox"</code> — bir nechta tanlov</li>
-  <li><code>type="radio"</code> — bitta tanlov (bir name guruhida)</li>
-  <li><code>&lt;select&gt;</code> — dropdown ro'yxat</li>
-  <li><code>&lt;datalist&gt;</code> — avtoto'ldirish ro'yxati</li>
-</ul>
-
-<h2 id="media-inputlar">Maxsus turlari</h2>
-<ul>
-  <li><code>type="date"</code> — sana tanlash</li>
-  <li><code>type="time"</code> — vaqt tanlash</li>
-  <li><code>type="datetime-local"</code> — sana + vaqt</li>
-  <li><code>type="month"</code> — oy tanlash</li>
-  <li><code>type="week"</code> — hafta tanlash</li>
-  <li><code>type="color"</code> — rang tanlash</li>
-  <li><code>type="range"</code> — slayder</li>
-  <li><code>type="file"</code> — fayl yuklash</li>
-  <li><code>type="hidden"</code> — yashirin maydon</li>
-</ul>
-
-<h2 id="validatsiya">HTML5 validatsiya atributlari</h2>
-<ul>
-  <li><code>required</code> — majburiy maydon</li>
-  <li><code>minlength</code> / <code>maxlength</code> — belgi soni</li>
-  <li><code>min</code> / <code>max</code> — raqam oralig'i</li>
-  <li><code>pattern</code> — regex namuna</li>
-  <li><code>step</code> — qadam (range va number uchun)</li>
-  <li><code>disabled</code> — o'chirilgan</li>
-  <li><code>readonly</code> — faqat o'qish</li>
-  <li><code>placeholder</code> — maslahat matn</li>
-  <li><code>autocomplete</code> — brauzer avtoto'ldirishi</li>
-  <li><code>autofocus</code> — sahifa ochilganda fokus</li>
-  <li><code>multiple</code> — bir nechta qiymat (file, email)</li>
-</ul>
-          `,
-          codeExample: {
-            title: "Barcha input turlari",
-            language: "html",
-            code: `<form>
-  <!-- Matn -->
-  <label for="ism">Ism:</label>
-  <input type="text" id="ism" name="ism"
-         minlength="2" maxlength="50"
-         placeholder="Jasur" required />
-
-  <!-- Email -->
-  <label for="email">Email:</label>
-  <input type="email" id="email" name="email"
-         placeholder="jasur@example.com" required />
-
-  <!-- Telefon -->
-  <label for="tel">Telefon:</label>
-  <input type="tel" id="tel" name="tel"
-         pattern="[+][0-9]{12}"
-         placeholder="+998901234567" />
-
-  <!-- Raqam -->
-  <label for="yosh">Yosh:</label>
-  <input type="number" id="yosh" name="yosh"
-         min="1" max="120" step="1" value="25" />
-
-  <!-- Slayder -->
-  <label for="ball">Ball (1-10):</label>
-  <input type="range" id="ball" name="ball"
-         min="1" max="10" step="1" value="5" />
-
-  <!-- Rang -->
-  <label for="rang">Sevimli rang:</label>
-  <input type="color" id="rang" name="rang" value="#2563eb" />
-
-  <!-- Sana -->
-  <label for="tug">Tug'ilgan sana:</label>
-  <input type="date" id="tug" name="tug"
-         min="1900-01-01" max="2010-12-31" />
-
-  <!-- Fayl -->
-  <label for="rasm">Rasm yuklash:</label>
-  <input type="file" id="rasm" name="rasm"
-         accept="image/*" multiple />
-
-  <!-- Checkbox -->
-  <label>
-    <input type="checkbox" name="shartlar" required />
-    Foydalanish shartlariga roziman
-  </label>
-
-  <!-- Radio -->
-  <fieldset>
-    <legend>Jinsi:</legend>
-    <label><input type="radio" name="jins" value="erkak" /> Erkak</label>
-    <label><input type="radio" name="jins" value="ayol" /> Ayol</label>
-  </fieldset>
-
-  <!-- Select -->
-  <label for="shahar">Shahar:</label>
-  <select id="shahar" name="shahar">
-    <option value="">Tanlang...</option>
-    <optgroup label="Viloyatlar">
-      <option value="toshkent">Toshkent</option>
-      <option value="samarqand">Samarqand</option>
-      <option value="buxoro">Buxoro</option>
-    </optgroup>
-  </select>
-
-  <!-- Datalist (avtoto'ldirish) -->
-  <label for="til">Dasturlash tili:</label>
-  <input type="text" id="til" name="til"
-         list="tillar" placeholder="Tanlang yoki yozing" />
-  <datalist id="tillar">
-    <option value="JavaScript" />
-    <option value="Python" />
-    <option value="TypeScript" />
-    <option value="Rust" />
-  </datalist>
-
-  <!-- Textarea -->
-  <label for="xabar">Xabar:</label>
-  <textarea id="xabar" name="xabar"
-            rows="4" cols="50"
-            placeholder="Xabaringizni yozing..."
-            maxlength="500"></textarea>
-
-  <button type="submit">Yuborish</button>
-  <button type="reset">Tozalash</button>
-</form>`,
-          },
-          liveEditorDefault: `<form>
-  <p>
-    <label for="ism">Ism:</label><br>
-    <input type="text" id="ism" placeholder="Ismingiz" required>
-  </p>
-  <p>
-    <label for="yosh">Yosh:</label><br>
-    <input type="number" id="yosh" min="1" max="100" value="20">
-  </p>
-  <p>
-    <label for="rang">Rang:</label>
-    <input type="color" id="rang" value="#2563eb">
-  </p>
-  <p>
-    <label for="ball">Ball:</label>
-    <input type="range" id="ball" min="1" max="10">
-  </p>
-  <p>
-    <label for="sana">Sana:</label><br>
-    <input type="date" id="sana">
-  </p>
-  <p>
-    <label><input type="checkbox"> Roziman</label>
-  </p>
-  <p>
-    <label><input type="radio" name="j" value="e"> Erkak</label>
-    <label><input type="radio" name="j" value="a"> Ayol</label>
-  </p>
-  <button type="submit">Yuborish</button>
-</form>`,
-          notes: [
-            "Mobil qurilmalarda <code>type='email'</code> @ belgisi bo'lgan klaviatura, <code>type='tel'</code> esa raqamli klaviatura ochadi.",
-            "<code>pattern</code> atributi regulyar ifoda qabul qiladi va server tekshiruvini almashtirmaydi.",
-          ],
-          commonMistakes: [
-            "Barcha input uchun <code>type='text'</code> ishlatish — to'g'ri typeni ishlatish UX va validatsiyani yaxshilaydi",
-            "<code>name</code> atributsiz input — formada yuborilmaydi",
-          ],
-          practiceTask: "Ro'yxatdan o'tish formasini yarating: ism, familiya, email, parol, tug'ilgan sana, shahar (select), shartlar (checkbox). Barcha kerakli validatsiya atributlarini qo'shing.",
-          quiz: [
-            {
-              question: "Mobil qurilmada raqamli klaviatura ochish uchun qaysi type ishlatiladi?",
-              options: ['type="text"', 'type="number"', 'type="tel"', 'type="keyboard"'],
-              correct: 2,
-              explanation: 'type="tel" mobil qurilmada raqamli telefon klaviaturasini ochadi.',
-            },
-            {
-              question: "Formada yuborilishi uchun input da qaysi atribut bo'lishi shart?",
-              options: ["id", "class", "name", "placeholder"],
-              correct: 2,
-              explanation: "name atributsiz input forma yuborilganda server ga kelmaydi.",
-            },
-          ],
-        },
-        {
-          id: "html-select-textarea",
-          slug: "select-textarea",
-          title: "Select, Textarea va Fieldset",
-          description: "Murakkab forma elementlari va guruhlash",
-          sections: [
-            { id: "select", title: "Select va Option" },
-            { id: "textarea", title: "Textarea" },
-            { id: "fieldset", title: "Fieldset va Legend" },
-          ],
-          content: `
-<h1>Select, Textarea va Fieldset</h1>
-<p>Formaning murakkab elementlarini chuqurroq o'rganamiz.</p>
-
-<h2 id="select">Select va Option</h2>
-<p><code>&lt;select&gt;</code> — ro'yxatdan tanlov elementi. Muhim atributlar:</p>
-<ul>
-  <li><code>multiple</code> — bir nechta tanlash (Ctrl bosib)</li>
-  <li><code>size</code> — bir vaqtda ko'rinadigan elementlar soni</li>
-  <li><code>disabled</code> — o'chirilgan</li>
-</ul>
-<p><code>&lt;option&gt;</code> atributlari:</p>
-<ul>
-  <li><code>value</code> — serverga yuboriladigan qiymat</li>
-  <li><code>selected</code> — standart tanlangan</li>
-  <li><code>disabled</code> — tanlash mumkin emas</li>
-</ul>
-<p><code>&lt;optgroup&gt;</code> — optionlarni guruhlash (label bilan)</p>
-
-<h2 id="textarea">Textarea</h2>
-<p>Ko'p qatorli matn kiritish uchun. Muhim atributlar:</p>
-<ul>
-  <li><code>rows</code> — balandlik (qatorlar soni)</li>
-  <li><code>cols</code> — kengligi (belgilar)</li>
-  <li><code>maxlength</code> — maksimal belgi soni</li>
-  <li><code>resize</code> — CSS da foydalanuvchi o'lchamini o'zgartirishi</li>
-  <li><code>wrap</code> — qator uzish (<code>hard</code> yoki <code>soft</code>)</li>
-</ul>
-
-<h2 id="fieldset">Fieldset va Legend</h2>
-<p><code>&lt;fieldset&gt;</code> — forma elementlarini mantiqiy guruhlashtiradi, chegara chizadi.</p>
-<p><code>&lt;legend&gt;</code> — fieldset ning sarlavhasi, chegarada ko'rinadi.</p>
-          `,
-          codeExample: {
-            title: "Select, Textarea, Fieldset",
-            language: "html",
-            code: `<form>
-  <!-- Oddiy select -->
-  <label for="davlat">Davlat:</label>
-  <select id="davlat" name="davlat" required>
-    <option value="" disabled selected>Tanlang...</option>
-    <optgroup label="Markaziy Osiyo">
-      <option value="uz">O'zbekiston</option>
-      <option value="kz">Qozog'iston</option>
-      <option value="kg">Qirg'iziston</option>
-    </optgroup>
-    <optgroup label="Yaqin mamlakатlar">
-      <option value="ru">Rossiya</option>
-      <option value="tr">Turkiya</option>
-    </optgroup>
-  </select>
-
-  <!-- Ko'p tanlov -->
-  <label for="tillar">Tillar (Ctrl + bosib tanlang):</label>
-  <select id="tillar" name="tillar" multiple size="4">
-    <option value="html">HTML</option>
-    <option value="css">CSS</option>
-    <option value="js" selected>JavaScript</option>
-    <option value="python">Python</option>
-  </select>
-
-  <!-- Textarea -->
-  <label for="bio">O'zingiz haqingizda:</label>
-  <textarea
-    id="bio"
-    name="bio"
-    rows="5"
-    maxlength="300"
-    placeholder="Qisqacha ma'lumot..."
-  ></textarea>
-
-  <!-- Fieldset bilan guruhlash -->
-  <fieldset>
-    <legend>Aloqa ma'lumotlari</legend>
-    <label for="tel">Telefon:</label>
-    <input type="tel" id="tel" name="tel" />
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" />
-  </fieldset>
-
-  <fieldset>
-    <legend>Bilim darajasi</legend>
-    <label><input type="radio" name="daraja" value="boshlang'ich"> Boshlang'ich</label>
-    <label><input type="radio" name="daraja" value="orta"> O'rta</label>
-    <label><input type="radio" name="daraja" value="yuqori"> Yuqori</label>
-  </fieldset>
-
-  <button type="submit">Saqlash</button>
-</form>`,
-          },
-          liveEditorDefault: `<form>
-  <fieldset>
-    <legend>Shaxsiy ma'lumotlar</legend>
-    <label for="ism">Ism:</label><br>
-    <input type="text" id="ism" placeholder="Ismingiz"><br><br>
-
-    <label for="shahar">Shahar:</label><br>
-    <select id="shahar">
-      <option value="">Tanlang...</option>
-      <optgroup label="Viloyatlar">
-        <option>Toshkent</option>
-        <option>Samarqand</option>
-        <option>Buxoro</option>
-        <option>Namangan</option>
-      </optgroup>
-    </select>
-  </fieldset>
-
-  <br>
-
-  <fieldset>
-    <legend>Xabar</legend>
-    <textarea rows="4" placeholder="Xabaringiz..." style="width:100%"></textarea>
-  </fieldset>
-
-  <br>
-  <button type="submit">Yuborish</button>
-</form>`,
-          notes: [
-            "<code>&lt;textarea&gt;</code> ning ichidagi bo'sh joy va yangi qatorlar ham qiymat sifatida yuboriladi.",
-            "<code>fieldset disabled</code> qo'yilsa, ichidagi barcha elementlar ham o'chiriladi.",
-          ],
-          commonMistakes: [
-            "<code>&lt;textarea&gt;</code> ning value si <code>value</code> atributida emas, teg ichidagi matnda bo'ladi",
-            "<code>&lt;select&gt;</code> uchun default qiymat <code>selected</code> atributi bilan beriladi",
-          ],
-          practiceTask: "Sayohat anketa formasini yarating: ism, yo'nalish (select, optgroup bilan), sana, nechi kishi (number), qo'shimcha xohishlar (textarea), fieldset bilan guruhlang.",
-          quiz: [
-            {
-              question: "Select da bir nechta variantni tanlash imkonini beruvchi atribut?",
-              options: ["multi", "multiple", "multiselect", "many"],
-              correct: 1,
-              explanation: "multiple atributi select elementida bir nechta variantni Ctrl bosib tanlash imkonini beradi.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Kengaytirilgan mavzular",
-      lessons: [
-        {
-          id: "html-meta-tags",
-          slug: "meta-teglar",
-          title: "Meta teglar (to'liq)",
-          description: "Head bo'limidagi barcha muhim meta teglar",
-          sections: [
-            { id: "asosiy-meta", title: "Asosiy meta teglar" },
-            { id: "viewport", title: "Viewport" },
-            { id: "og-twitter", title: "Open Graph va Twitter Card" },
-          ],
-          content: `
-<h1>Meta teglar — to'liq qo'llanma</h1>
-<p><code>&lt;head&gt;</code> bo'limi sahifa haqidagi meta-ma'lumotlarni saqlaydi. Bu ma'lumotlar ekranda ko'rinmasa-da, brauzer, qidiruv tizimlari va ijtimoiy tarmoqlar uchun juda muhim.</p>
-
-<h2 id="asosiy-meta">Asosiy meta teglar</h2>
-<ul>
-  <li><code>&lt;meta charset="UTF-8"&gt;</code> — belgilar kodlashi (majburiy)</li>
-  <li><code>&lt;title&gt;</code> — sahifa sarlavhasi (majburiy, 50-60 belgi)</li>
-  <li><code>&lt;meta name="description"&gt;</code> — tavsif (120-160 belgi)</li>
-  <li><code>&lt;meta name="keywords"&gt;</code> — kalit so'zlar (hozir kam ahamiyatli)</li>
-  <li><code>&lt;meta name="author"&gt;</code> — muallif</li>
-  <li><code>&lt;meta name="robots"&gt;</code> — qidiruv boti ko'rsatmasi</li>
-  <li><code>&lt;link rel="canonical"&gt;</code> — asosiy URL (duplikat uchun)</li>
-  <li><code>&lt;link rel="icon"&gt;</code> — favicon</li>
-  <li><code>&lt;link rel="stylesheet"&gt;</code> — CSS fayl</li>
-</ul>
-
-<h2 id="viewport">Viewport — mobil uchun muhim</h2>
-<p>Bu teg bo'lmasa, mobil qurilmalar sahifani kichraytirib ko'rsatadi:</p>
-<ul>
-  <li><code>width=device-width</code> — qurilma kengligiga moslashtiradi</li>
-  <li><code>initial-scale=1.0</code> — boshlang'ich zoom 100%</li>
-  <li><code>maximum-scale=1.0</code> — foydalanuvchi zoom qila olmaydi (tavsiya etilmaydi)</li>
-</ul>
-
-<h2 id="og-twitter">Open Graph va Twitter Card</h2>
-<p>Telegram, Facebook, Twitter, WhatsApp da sahifa ulashilganda preview ko'rsatadi:</p>
-<ul>
-  <li><code>og:title</code> — sarlavha</li>
-  <li><code>og:description</code> — tavsif</li>
-  <li><code>og:image</code> — rasm (1200×630 px tavsiya etiladi)</li>
-  <li><code>og:url</code> — sahifa URL si</li>
-  <li><code>og:type</code> — tur (website, article, video)</li>
-  <li><code>twitter:card</code> — summary yoki summary_large_image</li>
-</ul>
-          `,
-          codeExample: {
-            title: "To'liq head bo'limi",
-            language: "html",
-            code: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <!-- Kodlash — birinchi bo'lishi kerak -->
-  <meta charset="UTF-8" />
-
-  <!-- Mobil uchun -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Asosiy SEO -->
-  <title>HTML Kursi | Learner.uz — O'zbek tilida dasturlash</title>
-  <meta name="description"
-    content="HTML ni o'zbek tilida bepul o'rganing. Interaktiv darslar,
-    jonli muharrir va quizlar bilan. Learner.uz da hoziroq boshlang!" />
-  <meta name="author" content="Learner.uz jamoasi" />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://learner.uz/kurs/html" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-  <!-- Open Graph (Telegram, Facebook) -->
-  <meta property="og:title" content="HTML Kursi | Learner.uz" />
-  <meta property="og:description"
-    content="HTML ni o'zbek tilida bepul o'rganing" />
-  <meta property="og:image" content="https://learner.uz/og/html-kurs.png" />
-  <meta property="og:url" content="https://learner.uz/kurs/html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="uz_UZ" />
-  <meta property="og:site_name" content="Learner.uz" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="HTML Kursi | Learner.uz" />
-  <meta name="twitter:description"
-    content="HTML ni o'zbek tilida bepul o'rganing" />
-  <meta name="twitter:image"
-    content="https://learner.uz/og/html-kurs.png" />
-  <meta name="twitter:site" content="@learneruz" />
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Preload muhim resurslar -->
-  <link rel="preload" href="/fonts/inter.woff2" as="font"
-        type="font/woff2" crossorigin />
-</head>
-<body>
-  <!-- Kontent -->
-</body>
-</html>`,
-          },
-          liveEditorDefault: `<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mening Saytim | Learner.uz</title>
-  <meta name="description" content="Bu mening birinchi HTML sahifam.">
-  <meta name="author" content="Jasur Toshmatov">
-  <meta property="og:title" content="Mening Saytim">
-  <meta property="og:description" content="Bu mening birinchi HTML sahifam.">
-</head>
-<body>
-  <h1>Salom!</h1>
-  <p>Head bo'limidagi meta teglarni tekshiring.</p>
-</body>
-</html>`,
-          notes: [
-            "og:image uchun tavsiya etilgan o'lcham: <strong>1200×630 px</strong> — Telegram va Facebook da yaxshi ko'rinadi.",
-            "<code>robots: noindex</code> qo'yilsa, sahifa Google da ko'rinmaydi — ehtiyot bo'ling.",
-          ],
-          commonMistakes: [
-            "charset ni head ning birinchi elementiga qo'ymaslik — xarflar buzilishi mumkin",
-            "Viewport meta tegini unutish — mobil da sahifa kichik ko'rinadi",
-          ],
-          practiceTask: "Xayoliy mahsulot sahifasi uchun to'liq head yozing: SEO meta teglar, Open Graph, Twitter Card, favicon va viewport.",
-          quiz: [
-            {
-              question: "Open Graph og:image uchun tavsiya etilgan o'lcham?",
-              options: ["800×600", "1200×630", "500×500", "1920×1080"],
-              correct: 1,
-              explanation: "1200×630 px — ijtimoiy tarmoqlar uchun standart og:image o'lchami.",
-            },
-            {
-              question: "Qaysi meta teg mobil qurilmalarda to'g'ri ko'rsatish uchun kerak?",
-              options: ["meta charset", "meta mobile", "meta viewport", "meta responsive"],
-              correct: 2,
-              explanation: "meta viewport tegi mobil qurilmalarda sahifaning to'g'ri masshtabda ko'rsatilishini ta'minlaydi.",
-            },
-          ],
-        },
-        {
-          id: "html-special-elements",
-          slug: "maxsus-elementlar",
-          title: "Maxsus elementlar",
-          description: "details, summary, dialog, progress, meter, template",
-          sections: [
-            { id: "details-summary", title: "Details va Summary" },
-            { id: "progress-meter", title: "Progress va Meter" },
-            { id: "dialog", title: "Dialog" },
-          ],
-          content: `
-<h1>HTML5 Maxsus Elementlar</h1>
-<p>HTML5 da JavaScript siz ham interaktivlik yaratishga imkon beruvchi bir nechta maxsus elementlar mavjud.</p>
-
-<h2 id="details-summary">Details va Summary</h2>
-<p><code>&lt;details&gt;</code> — bosish bilan ochiladi/yopiladi (accordion). JavaScript siz ishlaydi.</p>
-<p><code>&lt;summary&gt;</code> — details ning sarlavhasi, har doim ko'rinadi.</p>
-<p><code>open</code> atributi qo'shilsa, standart ochiq holda ko'rsatiladi.</p>
-
-<h2 id="progress-meter">Progress va Meter</h2>
-<p><code>&lt;progress&gt;</code> — ish bajarilish jarayoni (0 dan max gacha).</p>
-<ul>
-  <li><code>value</code> — joriy qiymat</li>
-  <li><code>max</code> — maksimal qiymat</li>
-  <li>value yo'q bo'lsa — animatsiyali "noma'lum" holat</li>
-</ul>
-<p><code>&lt;meter&gt;</code> — o'lchanadigan qiymat (foiz, sig'im, reyting). Semantik jihatdan progress dan farq qiladi:</p>
-<ul>
-  <li><code>min</code>, <code>max</code> — chegara</li>
-  <li><code>low</code>, <code>high</code>, <code>optimum</code> — rang o'zgarishi uchun</li>
-</ul>
-
-<h2 id="dialog">Dialog</h2>
-<p><code>&lt;dialog&gt;</code> — brauzer tomonidan qo'llab-quvvatlanadigan modal oyna. <code>open</code> atributi yoki JavaScript ning <code>showModal()</code> metodi bilan ochiladi.</p>
-          `,
-          codeExample: {
-            title: "Maxsus elementlar",
-            language: "html",
-            code: `<!-- Details / Summary (accordion) -->
-<details>
-  <summary>HTML nima? (bosing)</summary>
-  <p>HTML — HyperText Markup Language. Veb-sahifalar yaratish uchun
-  ishlatiladigan belgilash tili.</p>
-</details>
-
-<details open>
-  <summary>Bu standart ochiq</summary>
-  <p>open atributi bilan standart ochiq bo'ladi.</p>
-</details>
-
-<!-- Progress -->
-<label for="yuklanish">Yuklanish:</label>
-<progress id="yuklanish" value="65" max="100">65%</progress>
-
-<label for="noma">Kutilmoqda:</label>
-<progress id="noma">Yuklanmoqda...</progress>
-
-<!-- Meter -->
-<label for="disk">Disk hajmi:</label>
-<meter id="disk" value="7" min="0" max="10"
-       low="3" high="8" optimum="5">
-  7/10 GB
-</meter>
-
-<label for="ball">Reyting:</label>
-<meter id="ball" value="0.8" min="0" max="1">80%</meter>
-
-<!-- Dialog -->
-<dialog id="modal">
-  <h2>Tasdiqlash</h2>
-  <p>O'chirishni tasdiqlaysizmi?</p>
-  <button onclick="document.getElementById('modal').close()">
-    Bekor qilish
-  </button>
-  <button>Tasdiqlash</button>
-</dialog>
-
-<button onclick="document.getElementById('modal').showModal()">
-  Modal ochish
-</button>`,
-          },
-          liveEditorDefault: `<h2>Details / Summary</h2>
-<details>
-  <summary>HTML haqida bilasizmi?</summary>
-  <p>HTML — veb sahifalar yaratish uchun ishlatiladigan belgilash tili.</p>
-  <p>1991 yilda Tim Berners-Lee tomonidan ixtiro qilingan.</p>
-</details>
-
-<details>
-  <summary>CSS nima?</summary>
-  <p>CSS — Cascading Style Sheets. HTML ga ko'rinish beradi.</p>
-</details>
-
-<hr>
-
-<h2>Progress</h2>
-<label>Kurs bajarilishi:</label><br>
-<progress value="45" max="100"></progress> 45%
-
-<hr>
-
-<h2>Meter</h2>
-<label>Disk:</label>
-<meter value="6" min="0" max="10" low="3" high="8">6GB</meter>`,
-          notes: [
-            "<code>&lt;details&gt;</code> CSS accordion ga muqobil — JavaScript talab qilmaydi.",
-            "<code>&lt;meter&gt;</code> va <code>&lt;progress&gt;</code> brauzer tomonidan stil beriladi, CSS bilan to'liq boshqarish qiyin.",
-          ],
-          commonMistakes: [
-            "<code>&lt;progress&gt;</code> va <code>&lt;meter&gt;</code> ni aralash ishlatish — progress jarayon uchun, meter esa o'lchanadigan qiymat uchun",
-          ],
-          practiceTask: "FAQ (Ko'p so'raladigan savollar) sahifasini details/summary yordamida yarating — 5 ta savol-javob. Kurs taraqqiyotini progress bilan ko'rsating.",
-          quiz: [
-            {
-              question: "details elementi standart holda qanday ko'rinadi?",
-              options: ["Ochiq", "Yopiq", "Yarim ochiq", "Ko'rinmaydi"],
-              correct: 1,
-              explanation: "details elementi standart holda yopiq — foydalanuvchi bosishi bilan ochiladi. open atributi bilan ochiq qilish mumkin.",
-            },
-          ],
-        },
         {
           id: "html-emmet",
           slug: "emmet",
-          title: "Emmet — tez kod yozish",
-          description: "VS Code da Emmet abbrevationlari bilan HTML ni tez yozish",
+          title: "Emmet bilan HTML yozishni tezlashtirish",
+          description: "Qisqartmalar, ichma-ich elementlar va takrorlash",
           sections: [
-            { id: "nima-emmet", title: "Emmet nima?" },
-            { id: "asosiy-sintaksis", title: "Asosiy sintaksis" },
-            { id: "qisqartmalar", title: "Foydali qisqartmalar" },
+            {
+              id: "nima-emmet",
+              title: "Emmet nima?",
+            },
+            {
+              id: "asosiy-sintaksis",
+              title: "Asosiy sintaksis",
+            },
+            {
+              id: "qisqartmalar",
+              title: "Foydali qisqartmalar",
+            },
           ],
           content: `
-<h1>Emmet — tez kod yozish vositasi</h1>
 <p>Emmet — HTML va CSS ni juda tez yozishga yordam beruvchi vosita. VS Code, WebStorm va boshqa redaktorlarda o'rnatilgan bo'ladi. Tab bosib kengaytiradi.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>div.karta
+&lt;!-- Tab bosilganda: --&gt;
+&lt;div class="karta"&gt;&lt;/div&gt;</code></pre>
+
 
 <h2 id="nima-emmet">Emmet nima?</h2>
 <p>Qisqa ifoda yozasiz → Tab bosasiz → To'liq HTML kengayadi. Masalan:</p>
@@ -2674,6 +3097,10 @@ export const htmlCourse: Course = {
   <li><code>h1</code> → <code>&lt;h1&gt;&lt;/h1&gt;</code></li>
   <li><code>!</code> → To'liq HTML5 tuzilishi</li>
 </ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>h1{Salom}
+&lt;!-- Kengaytirilgan HTML: --&gt;
+&lt;h1&gt;Salom&lt;/h1&gt;</code></pre>
+
 
 <h2 id="asosiy-sintaksis">Asosiy sintaksis</h2>
 <ul>
@@ -2689,6 +3116,13 @@ export const htmlCourse: Course = {
   <li><code>div*3&gt;h2{Sarlavha $}+p{Matn $}</code> — $ raqam</li>
   <li><code>(div&gt;h2+p)*3</code> — qavslar bilan guruh</li>
 </ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>ul&gt;li*2
+&lt;!-- Kengaytirilgan HTML: --&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
 
 <h2 id="qisqartmalar">Muhim qisqartmalar</h2>
 <ul>
@@ -2701,6 +3135,10 @@ export const htmlCourse: Course = {
   <li><code>script:src</code> → JS fayl ulash</li>
   <li><code>meta:vp</code> → viewport meta</li>
 </ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>form:post
+&lt;!-- Kengaytirilgan HTML: --&gt;
+&lt;form action="" method="post"&gt;&lt;/form&gt;</code></pre>
+
           `,
           codeExample: {
             title: "Emmet misollari — kengaytirilgan natija",
@@ -2802,161 +3240,216 @@ export const htmlCourse: Course = {
           commonMistakes: [
             "Emmet da bo'sh joy qo'yish — bo'sh joy ifodani tugatadi, Tab bosguncha bo'sh joy bo'lmasin",
           ],
-          practiceTask: "Emmet bilan quyidagilarni yozing: 1) To'liq HTML shablon (!). 2) 5 ta li li bo'lgan nav. 3) 4 ta karta (div.card>img+h3+p+a). 4) 3 ustun 4 qatorli jadval.",
+          practiceTask:
+            "Emmet bilan quyidagilarni yozing: 1) To'liq HTML shablon (!). 2) 5 ta li li bo'lgan nav. 3) 4 ta karta (div.card>img+h3+p+a). 4) 3 ustun 4 qatorli jadval.",
           quiz: [
             {
-              question: "Emmet da 3 ta div yaratish uchun qaysi qisqartma ishlatiladi?",
-              options: ["div x3", "div.3", "div*3", "3>div"],
-              correct: 2,
-              explanation: "div*3 — ko'paytirish operatori * bilan 3 ta div yaratiladi.",
+              question: "Uchta div uchun qaysi Emmet ifodasi ishlatiladi?",
+              options: ["div*3", "div.3", "3div", "div x3"],
+              correct: 0,
+              explanation:
+                "* operatori elementni berilgan miqdorda takrorlaydi.",
             },
             {
-              question: "Emmet da child element yaratish uchun qaysi belgi ishlatiladi?",
-              options: ["+", ">", "^", "*"],
+              question: "div ichida p yaratish ifodasi qaysi?",
+              options: ["div+p", "div&gt;p", "div*p", "div#p"],
               correct: 1,
-              explanation: "> — child (ichiga joylash) operatori: div>p — div ichida p yaratadi.",
+              explanation:
+                "&gt; ichki element, + yonma-yon element operatoridir.",
             },
           ],
         },
         {
-          id: "html-character-encoding",
-          slug: "kodlash",
-          title: "Belgilar kodlashi va Unicode",
-          description: "UTF-8, Unicode, maxsus belgilar va emoji HTML da",
+          id: "html-mini-project",
+          slug: "mini-loyiha",
+          title: "Yakuniy loyiha: shaxsiy portfolio",
+          description: "Barcha mavzularni bitta tekshirilgan sahifada qo'llash",
           sections: [
-            { id: "utf8", title: "UTF-8 nima?" },
-            { id: "unicode-entities", title: "Unicode va Entitylar" },
-            { id: "emoji", title: "Emoji HTML da" },
+            {
+              id: "loyiha-talablari",
+              title: "Loyiha talablari",
+            },
+            {
+              id: "bosqichlar",
+              title: "Bosqichlar",
+            },
           ],
           content: `
-<h1>Belgilar kodlashi va Unicode</h1>
-<p>Veb-sahifalarda barcha dunyo tillarining belgilari, maxsus simbollar va emoji to'g'ri ko'rsatilishi uchun kodlashni tushunish kerak.</p>
+<p>Ushbu mini loyihada siz HTML da o'rganganlarningizni amalda qo'llaysiz va to'liq shaxsiy portfolio sahifasi yaratasiz.</p>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;main&gt;
+  &lt;h1&gt;Ali Valiyev&lt;/h1&gt;
+  &lt;p&gt;Frontend o'rganuvchisi.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
 
-<h2 id="utf8">UTF-8 nima?</h2>
-<p>UTF-8 — Unicode Transformation Format, 8-bit. Dunyo bo'yicha barcha belgilarni qamrab oluvchi standart kodlash. Bitta belgi 1-4 bayt joy egallaydi:</p>
-<ul>
-  <li>Lotin harflari — 1 bayt (ASCII bilan mos)</li>
-  <li>Ko'p Yevropa tillari — 2 bayt</li>
-  <li>O'zbek, Arab, Xitoy harflari — 3 bayt</li>
-  <li>Emoji — 4 bayt</li>
-</ul>
-<p>HTML5 da standart kodlash UTF-8. Shuning uchun <code>&lt;meta charset="UTF-8"&gt;</code> doim yozing!</p>
 
-<h2 id="unicode-entities">Unicode va Named Entitylar</h2>
-<p>Maxsus belgilarni 3 usulda yozish mumkin:</p>
+<h2 id="loyiha-talablari">Loyiha talablari</h2>
+<p>Sahifangiz quyidagi bo'limlarni o'z ichiga olishi kerak:</p>
 <ul>
-  <li><strong>Named entity:</strong> <code>&amp;copy;</code> → ©</li>
-  <li><strong>Decimal entity:</strong> <code>&amp;#169;</code> → ©</li>
-  <li><strong>Hex entity:</strong> <code>&amp;#xa9;</code> → ©</li>
+  <li><strong>Header:</strong> Nav menyu (bosh sahifa, ko'nikmalar, loyihalar, aloqa) va ism</li>
+  <li><strong>Hero bo'lim:</strong> Rasmingiz, qisqacha tavsifingiz</li>
+  <li><strong>Ko'nikmalar:</strong> HTML, CSS, JS va boshqa ko'nikmalar ro'yxati</li>
+  <li><strong>Loyihalar:</strong> 2-3 ta loyiha kartochkasi (rasm, tavsif, havola)</li>
+  <li><strong>Bog'lanish formasi:</strong> Ism, email, xabar va yuborish tugmasi</li>
+  <li><strong>Footer:</strong> Copyright va ijtimoiy tarmoqlar</li>
 </ul>
-<p>Muhim entitylar ro'yxati:</p>
-<ul>
-  <li><code>&amp;nbsp;</code> — uzilmaydigan bo'sh joy (non-breaking space)</li>
-  <li><code>&amp;shy;</code> — yumshoq defis (uziq kerak bo'lsa)</li>
-  <li><code>&amp;mdash;</code> → — (uzun tire)</li>
-  <li><code>&amp;ndash;</code> → – (o'rta tire)</li>
-  <li><code>&amp;laquo;</code> → « (qo'shtirnoq chap)</li>
-  <li><code>&amp;raquo;</code> → » (qo'shtirnoq o'ng)</li>
-  <li><code>&amp;hellip;</code> → … (uch nuqta)</li>
-  <li><code>&amp;times;</code> → × (ko'paytirish)</li>
-  <li><code>&amp;divide;</code> → ÷ (bo'lish)</li>
-  <li><code>&amp;plusmn;</code> → ± (plus-minus)</li>
-  <li><code>&amp;infin;</code> → ∞ (cheksizlik)</li>
-  <li><code>&amp;deg;</code> → ° (daraja)</li>
-  <li><code>&amp;micro;</code> → µ (mikro)</li>
-</ul>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;header&gt;&lt;nav&gt;&lt;a href="#aloqa"&gt;Aloqa&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;&lt;h1&gt;Ali Valiyev&lt;/h1&gt;&lt;p&gt;Men haqimda.&lt;/p&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Ko'nikmalar&lt;/h2&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Loyihalar&lt;/h2&gt;&lt;/section&gt;
+  &lt;section id="aloqa"&gt;&lt;h2&gt;Aloqa&lt;/h2&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;&amp;copy; Ali Valiyev&lt;/p&gt;&lt;/footer&gt;</code></pre>
 
-<h2 id="emoji">Emoji HTML da</h2>
-<p>UTF-8 bilan barcha emoji to'g'ridan-to'g'ri HTML ga yozish mumkin. Yoki Unicode kod bilan:</p>
-<ul>
-  <li><code>&amp;#x1F600;</code> → 😀</li>
-  <li><code>&amp;#x2764;</code> → ❤</li>
-  <li><code>&amp;#x1F680;</code> → 🚀</li>
-</ul>
+
+<h2 id="bosqichlar">Yaratish bosqichlari</h2>
+<ol>
+  <li>HTML tuzilishini yarating (DOCTYPE, html, head, body)</li>
+  <li>Meta teglar va title ni to'ldiring</li>
+  <li>Header va nav menyuni yarating</li>
+  <li>Hero bo'limni qo'shing</li>
+  <li>Ko'nikmalar ro'yxatini yozing</li>
+  <li>Loyihalar bo'limini yarating</li>
+  <li>Bog'lanish formasini qo'shing</li>
+  <li>Footer ni to'ldiring</li>
+</ol>
+<pre class="my-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-slate-200"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Mening portfoliom&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Rejadagi bo'limlarni shu yerga bosqichma-bosqich qo'shing. --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
           `,
           codeExample: {
-            title: "Entitylar va maxsus belgilar",
+            title: "Yakuniy loyiha: shaxsiy portfolio",
             language: "html",
             code: `<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <title>Belgilar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mening loyihalarim va ko‘nikmalarim.">
+  <title>Mening Portfoliom</title>
 </head>
 <body>
 
-  <!-- Matematik belgilar -->
-  <p>2 &times; 3 = 6</p>
-  <p>10 &divide; 2 = 5</p>
-  <p>Temperatura: 36.6&deg;C</p>
-  <p>Xatolik: &plusmn;0.5</p>
-  <p>Cheksiz: &infin;</p>
+  <header>
+    <img src="https://picsum.photos/100/100" alt="Profil rasmi" />
+    <h1>Ismingiz</h1>
+    <p>Frontend Dasturchi</p>
+    <nav>
+      <a href="#skills">Ko'nikmalar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
 
-  <!-- Pul birliklari -->
-  <p>Narx: 150&nbsp;000 so'm</p>
-  <p>&euro;50 | &pound;40 | &#x20B8;450</p>
+  <main>
+    <section id="skills">
+      <h2>Ko'nikmalarim</h2>
+      <ul>
+        <li>HTML5 — <strong>Yaxshi</strong></li>
+        <li>CSS3 — <strong>O'rta</strong></li>
+        <li>JavaScript — <strong>Boshlang'ich</strong></li>
+      </ul>
+    </section>
 
-  <!-- Tire turlari -->
-  <p>2020&ndash;2024-yillar</p>
-  <p>HTML &mdash; veb tillarning asosi</p>
+    <section id="contact">
+      <h2>Bog'lanish</h2>
+      <form action="/aloqa" method="post">
+        <p><label for="n">Ism:</label><br/>
+        <input type="text" id="n" name="ism" required autocomplete="given-name" /></p>
+        <p><label for="e">Email:</label><br/>
+        <input type="email" id="e" name="email" required autocomplete="email" /></p>
+        <p><label for="xabar">Xabar</label><br><textarea id="xabar" name="xabar" required rows="4"></textarea></p>
+        <button type="submit">Yuborish</button>
+      </form>
+    </section>
+  </main>
 
-  <!-- Qo'shtirnoq -->
-  <p>&laquo;Bilim &mdash; kuch&raquo;</p>
-
-  <!-- O'zbek harflari (UTF-8 bilan to'g'ridan-to'g'ri) -->
-  <p>O'zbek tili: G'alati, o'rganish, qo'shiq</p>
-
-  <!-- Emoji -->
-  <p>Tabriklayman! &#x1F389; &#x1F3C6;</p>
-  <p>O'rganish &#x1F4DA; qiziqarli &#x1F680;</p>
-
-  <!-- HTML tegini ko'rsatish -->
-  <p>&lt;div&gt; tegi blok element.</p>
-  <p>&lt;!-- Bu izoh --&gt;</p>
+  <footer>
+    <p>&copy; 2026 Ismingiz</p>
+  </footer>
 
 </body>
 </html>`,
           },
-          liveEditorDefault: `<h2>Maxsus belgilar</h2>
+          liveEditorDefault: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mening loyihalarim va ko‘nikmalarim.">
+  <title>Mening Portfoliom</title>
+</head>
+<body>
 
-<p>Matematik: 5 &times; 4 = 20 | 20 &divide; 4 = 5</p>
-<p>Temperatura: 37&deg;C &plusmn; 0.5</p>
-<p>Narx: 500&nbsp;000 so'm</p>
+  <header>
+    <img src="https://picsum.photos/100/100" alt="Profil rasmi" />
+    <h1>Ismingiz</h1>
+    <p>Frontend Dasturchi</p>
+    <nav>
+      <a href="#skills">Ko'nikmalar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
 
-<h3>Tireler</h3>
-<p>Dars: 9:00&ndash;10:30</p>
-<p>HTML &mdash; asosiy veb tili</p>
+  <main>
+    <section id="skills">
+      <h2>Ko'nikmalarim</h2>
+      <ul>
+        <li>HTML5 — <strong>Yaxshi</strong></li>
+        <li>CSS3 — <strong>O'rta</strong></li>
+        <li>JavaScript — <strong>Boshlang'ich</strong></li>
+      </ul>
+    </section>
 
-<h3>Iqtibos</h3>
-<p>&laquo;Bilim &mdash; kuch&raquo; &mdash; F. Bekon</p>
+    <section id="contact">
+      <h2>Bog'lanish</h2>
+      <form action="/aloqa" method="post">
+        <p><label for="n">Ism:</label><br/>
+        <input type="text" id="n" name="ism" required autocomplete="given-name" /></p>
+        <p><label for="e">Email:</label><br/>
+        <input type="email" id="e" name="email" required autocomplete="email" /></p>
+        <p><label for="xabar">Xabar</label><br><textarea id="xabar" name="xabar" required rows="4"></textarea></p>
+        <button type="submit">Yuborish</button>
+      </form>
+    </section>
+  </main>
 
-<h3>Emoji</h3>
-<p>&#x1F600; &#x1F4DA; &#x1F680; &#x2764; &#x1F3C6;</p>`,
+  <footer>
+    <p>&copy; 2026 Ismingiz</p>
+  </footer>
+
+</body>
+</html>`,
           notes: [
-            "&amp;nbsp; faqat bo'sh joy uchun emas — so'zlarni birga saqlaydi (masalan: 500&amp;nbsp;000 so'm).",
-            "O'zbek harflarini (o'g'ʼ) to'g'ridan-to'g'ri yozish mumkin — UTF-8 bilan.",
+            "Hozircha sahifa brauzer standart stillari bilan ko'rinadi — CSS kursida uni chiroyli qilishni o'rganasiz.",
+            "Haqiqiy portfolio uchun rasm va ma'lumotlarni o'z bilgilaringiz bilan to'ldiring.",
+            "Forma ma'lumotlarini qabul qilish uchun alohida server kerak; bu dars HTML tuzilishini yaratadi.",
           ],
           commonMistakes: [
-            "Entity ni ; (nuqta-vergul) bilan yopishni unutish — &amp;copy yozilsa, brauzer tushunmaydi",
-            "Tire uchun keyboard defisi (-) o'rniga to'g'ri tireni (– yoki —) ishlatmaslik",
+            "Loyihani boshlashdan oldin tuzilishni rejalashtirmaslik",
           ],
-          practiceTask: "Matematika darsligi sahifasi yarating: formulalar (&times;, &divide;, &plusmn;, &deg;, &infin;), iqtibos (&laquo;&raquo;), narxlar (non-breaking space bilan).",
+          practiceTask:
+            "Ushbu templateni o'z ma'lumotlaringiz bilan to'ldiring va haqiqiy portfolio sahifa yarating.",
           quiz: [
             {
-              question: "&amp;nbsp; entitysi nima uchun ishlatiladi?",
+              question: "Portfolio tayyor bo'lgach qaysi tekshiruvlar kerak?",
               options: [
-                "Yangi qator uchun",
-                "Uzilmaydigan bo'sh joy — so'zlarni birga saqlaydi",
-                "Bo'sh div uchun",
-                "Paragraf oralig'i uchun",
+                "Faqat ranglarni ko'rish",
+                "HTML validatsiyasi, havolalar, klaviatura va mobil ko'rinish",
+                "Faqat fayl nomi",
+                "Faqat rasmlar soni",
               ],
               correct: 1,
-              explanation: "&amp;nbsp; — non-breaking space. So'zlar orasida qo'yilsa, ular bir qatordan boshqa qatorga ajrab ketmaydi. 500&amp;nbsp;000 so'm deb yoziladi.",
+              explanation:
+                "Yakuniy loyiha tuzilish, ishlash va foydalanish qulayligi bo'yicha tekshiriladi.",
             },
           ],
         },
       ],
     },
-    htmlTagsGroup,
   ],
 };

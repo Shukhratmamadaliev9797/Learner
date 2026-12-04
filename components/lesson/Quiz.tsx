@@ -5,14 +5,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, HelpCircle, RotateCcw } from "lucide-react";
 import type { QuizQuestion } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { TagHtml } from "@/components/TagText";
 
 interface Props {
   questions: QuizQuestion[];
+  tagReferences?: boolean;
 }
 
-export default function Quiz({ questions }: Props) {
+export default function Quiz({ questions, tagReferences = false }: Props) {
   const [answers, setAnswers] = useState<(number | null)[]>(
-    Array(questions.length).fill(null)
+    Array(questions.length).fill(null),
   );
   const [submitted, setSubmitted] = useState(false);
 
@@ -46,7 +48,10 @@ export default function Quiz({ questions }: Props) {
     >
       <div className="flex items-center gap-2 mb-5">
         <HelpCircle size={18} style={{ color: "var(--primary)" }} />
-        <h3 className="font-bold text-base" style={{ color: "var(--foreground)" }}>
+        <h3
+          className="font-bold text-base"
+          style={{ color: "var(--foreground)" }}
+        >
           Bilimni tekshiring
         </h3>
       </div>
@@ -55,15 +60,20 @@ export default function Quiz({ questions }: Props) {
         {questions.map((q, qIdx) => {
           const selected = answers[qIdx];
           const isCorrect = submitted && selected === q.correct;
-          const isWrong = submitted && selected !== null && selected !== q.correct;
+          const isWrong =
+            submitted && selected !== null && selected !== q.correct;
 
           return (
             <div key={qIdx}>
               <p
                 className="font-medium mb-3 text-sm"
                 style={{ color: "var(--foreground)" }}
-                dangerouslySetInnerHTML={{ __html: `${qIdx + 1}. ${q.question}` }}
-              />
+              >
+                <TagHtml
+                  html={`${qIdx + 1}. ${q.question}`}
+                  bare={tagReferences}
+                />
+              </p>
               <div className="space-y-2">
                 {q.options.map((opt, optIdx) => {
                   const isSelected = selected === optIdx;
@@ -78,34 +88,46 @@ export default function Quiz({ questions }: Props) {
                       className={cn(
                         "w-full text-left px-4 py-2.5 rounded-lg border text-sm transition-all",
                         !submitted && isSelected && "border-[var(--primary)]",
-                        !submitted && !isSelected && "hover:border-[var(--primary)] hover:bg-[var(--accent)]",
-                        isCorrectOpt && "border-[var(--success)] bg-[var(--success-light)]",
-                        isWrongSel && "border-[var(--danger)] bg-[var(--danger-light)]"
+                        !submitted &&
+                          !isSelected &&
+                          "hover:border-[var(--primary)] hover:bg-[var(--accent)]",
+                        isCorrectOpt &&
+                          "border-[var(--success)] bg-[var(--success-light)]",
+                        isWrongSel &&
+                          "border-[var(--danger)] bg-[var(--danger-light)]",
                       )}
                       style={{
-                        borderColor:
-                          isCorrectOpt
-                            ? "var(--success)"
-                            : isWrongSel
+                        borderColor: isCorrectOpt
+                          ? "var(--success)"
+                          : isWrongSel
                             ? "var(--danger)"
                             : isSelected && !submitted
-                            ? "var(--primary)"
-                            : "var(--border)",
+                              ? "var(--primary)"
+                              : "var(--border)",
                         color: "var(--foreground)",
-                        background:
-                          isCorrectOpt
-                            ? "var(--success-light)"
-                            : isWrongSel
+                        background: isCorrectOpt
+                          ? "var(--success-light)"
+                          : isWrongSel
                             ? "var(--danger-light)"
                             : isSelected && !submitted
-                            ? "var(--accent)"
-                            : "var(--card)",
+                              ? "var(--accent)"
+                              : "var(--card)",
                       }}
                     >
                       <span className="flex items-center gap-2">
-                        {isCorrectOpt && <CheckCircle2 size={15} style={{ color: "var(--success)", flexShrink: 0 }} />}
-                        {isWrongSel && <XCircle size={15} style={{ color: "var(--danger)", flexShrink: 0 }} />}
-                        <span dangerouslySetInnerHTML={{ __html: opt }} />
+                        {isCorrectOpt && (
+                          <CheckCircle2
+                            size={15}
+                            style={{ color: "var(--success)", flexShrink: 0 }}
+                          />
+                        )}
+                        {isWrongSel && (
+                          <XCircle
+                            size={15}
+                            style={{ color: "var(--danger)", flexShrink: 0 }}
+                          />
+                        )}
+                        <TagHtml html={opt} bare={tagReferences} />
                       </span>
                     </motion.button>
                   );
@@ -124,7 +146,7 @@ export default function Quiz({ questions }: Props) {
                       border: "1px solid var(--warning)",
                     }}
                   >
-                    💡 <span dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                    💡 <TagHtml html={q.explanation} bare={tagReferences} />
                   </motion.div>
                 )}
                 {isCorrect && (
@@ -138,7 +160,8 @@ export default function Quiz({ questions }: Props) {
                       border: "1px solid var(--success)",
                     }}
                   >
-                    ✅ To'g'ri! <span dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                    ✅ To&apos;g&apos;ri!{" "}
+                    <TagHtml html={q.explanation} bare={tagReferences} />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -167,11 +190,17 @@ export default function Quiz({ questions }: Props) {
             <div
               className="px-4 py-2 rounded-lg text-sm font-semibold"
               style={{
-                background: score === questions.length ? "var(--success-light)" : "var(--warning-light)",
-                color: score === questions.length ? "var(--success)" : "var(--warning)",
+                background:
+                  score === questions.length
+                    ? "var(--success-light)"
+                    : "var(--warning-light)",
+                color:
+                  score === questions.length
+                    ? "var(--success)"
+                    : "var(--warning)",
               }}
             >
-              {score}/{questions.length} to'g'ri
+              {score}/{questions.length} to&apos;g&apos;ri
             </div>
             <button
               onClick={handleReset}

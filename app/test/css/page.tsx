@@ -3,7 +3,7 @@ import { cssTestQuestions } from "@/data/css-test";
 
 export const metadata = {
   title: "CSS Test — Learner.uz",
-  description: "CSS bilimlaringizni 100 savol bilan sinab ko'ring.",
+  description: `CSS bilimlaringizni ${cssTestQuestions.length} savol bilan sinab ko'ring.`,
 };
 
 export default function CssTestPage() {

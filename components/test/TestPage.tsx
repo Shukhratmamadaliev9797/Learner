@@ -2,10 +2,17 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, ChevronRight, ChevronLeft, Flag } from "lucide-react";
+import {
+  CheckCircle2,
+  XCircle,
+  ChevronRight,
+  ChevronLeft,
+  Flag,
+} from "lucide-react";
 import type { TestQuestion } from "@/data/html-test";
 import TestResult from "./TestResult";
 import CodingQuestion from "./CodingQuestion";
+import { TagHtml } from "@/components/TagText";
 
 interface TestPageProps {
   questions: TestQuestion[];
@@ -13,17 +20,23 @@ interface TestPageProps {
   courseColor: string;
 }
 
-export default function TestPage({ questions, title, courseColor }: TestPageProps) {
+export default function TestPage({
+  questions,
+  title,
+  courseColor,
+}: TestPageProps) {
   const [current, setCurrent] = useState(0);
   // For MCQ: number (chosen index) | null. For coding: -1 (pass) | -2 (fail/shown solution) | null
-  const [answers, setAnswers] = useState<(number | null)[]>(Array(questions.length).fill(null));
+  const [answers, setAnswers] = useState<(number | null)[]>(
+    Array(questions.length).fill(null),
+  );
   const [selected, setSelected] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
   const [flagged, setFlagged] = useState<Set<number>>(new Set());
   // Persist coding question state across navigation
   const [codes, setCodes] = useState<string[]>(
-    questions.map((q) => q.starterCode ?? "")
+    questions.map((q) => q.starterCode ?? ""),
   );
   const [submittedResults, setSubmittedResults] = useState<
     ({ pass: boolean; message: string } | null)[]
@@ -60,7 +73,8 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
     const handleDocumentClick = (event: MouseEvent) => {
       if (event.defaultPrevented) return;
       if (event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
 
       const target = event.target as Element | null;
       const link = target?.closest("a[href]") as HTMLAnchorElement | null;
@@ -113,7 +127,10 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
     });
   };
 
-  const handleCodingAnswer = (pass: boolean, result: { pass: boolean; message: string }) => {
+  const handleCodingAnswer = (
+    pass: boolean,
+    result: { pass: boolean; message: string },
+  ) => {
     setAnswers((prev) => {
       const next = [...prev];
       if (next[current] === null || next[current] === -2) {
@@ -123,7 +140,10 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
     });
     setSubmittedResults((prev) => {
       const next = [...prev];
-      if (next[current] === null || (next[current] !== null && !next[current]!.pass)) {
+      if (
+        next[current] === null ||
+        (next[current] !== null && !next[current]!.pass)
+      ) {
         next[current] = result;
       }
       return next;
@@ -167,7 +187,14 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
   };
 
   if (finished) {
-    return <TestResult questions={questions} answers={answers} courseColor={courseColor} title={title} />;
+    return (
+      <TestResult
+        questions={questions}
+        answers={answers}
+        courseColor={courseColor}
+        title={title}
+      />
+    );
   }
 
   const isCoding = q.type === "kodlash";
@@ -178,7 +205,10 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
       {/* Header bar */}
       <div className="test-header">
         <div className="test-header-left">
-          <span className="test-course-badge" style={{ background: courseColor + "22", color: courseColor }}>
+          <span
+            className="test-course-badge"
+            style={{ background: courseColor + "22", color: courseColor }}
+          >
             {title}
           </span>
           <span className="test-progress-text">
@@ -221,7 +251,11 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
             {/* Question meta */}
             <div className="test-q-meta">
               <span className={`test-type-badge test-type-badge--${q.type}`}>
-                {q.type === "nazariy" ? "Nazariy" : q.type === "kodlash" ? "Kodlash" : "Amaliy"}
+                {q.type === "nazariy"
+                  ? "Nazariy"
+                  : q.type === "kodlash"
+                    ? "Kodlash"
+                    : "Amaliy"}
               </span>
               <span className="test-category">{q.category}</span>
               <button
@@ -234,15 +268,21 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
             </div>
 
             {/* Question text */}
-            <h2 className="test-q-text" dangerouslySetInnerHTML={{ __html: q.question }} />
+            <h2 className="test-q-text">
+              <TagHtml html={q.question} bare={title === "HTML"} />
+            </h2>
 
             {/* Code block (MCQ only) */}
             {!isCoding && q.code && (
               <div className="test-code-block">
                 <div className="test-code-dots" aria-hidden>
-                  <span /><span /><span />
+                  <span />
+                  <span />
+                  <span />
                 </div>
-                <pre className="test-code-pre"><code>{q.code}</code></pre>
+                <pre className="test-code-pre">
+                  <code>{q.code}</code>
+                </pre>
               </div>
             )}
 
@@ -251,7 +291,9 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
               <CodingQuestion
                 question={q}
                 onAnswer={handleCodingAnswer}
-                answered={codingAnswered === null ? null : codingAnswered === -1}
+                answered={
+                  codingAnswered === null ? null : codingAnswered === -1
+                }
                 courseColor={courseColor}
                 code={codes[current]}
                 onCodeChange={(val) => handleCodeChange(current, val)}
@@ -265,7 +307,8 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
                 {q.options.map((opt, i) => {
                   const isCorrect = i === q.correct;
                   const isSelected = i === selected;
-                  let state: "default" | "correct" | "wrong" | "missed" = "default";
+                  let state: "default" | "correct" | "wrong" | "missed" =
+                    "default";
                   if (revealed) {
                     if (isCorrect) state = "correct";
                     else if (isSelected && !isCorrect) state = "wrong";
@@ -283,12 +326,20 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
                       <span className="test-option-letter">
                         {["A", "B", "C", "D"][i]}
                       </span>
-                      <span className="test-option-text" dangerouslySetInnerHTML={{ __html: opt }} />
+                      <span className="test-option-text">
+                        <TagHtml html={opt} bare={title === "HTML"} />
+                      </span>
                       {revealed && state === "correct" && (
-                        <CheckCircle2 size={18} className="test-option-icon test-option-icon--correct" />
+                        <CheckCircle2
+                          size={18}
+                          className="test-option-icon test-option-icon--correct"
+                        />
                       )}
                       {revealed && state === "wrong" && (
-                        <XCircle size={18} className="test-option-icon test-option-icon--wrong" />
+                        <XCircle
+                          size={18}
+                          className="test-option-icon test-option-icon--wrong"
+                        />
                       )}
                     </motion.button>
                   );
@@ -307,8 +358,10 @@ export default function TestPage({ questions, title, courseColor }: TestPageProp
                     transition={{ duration: 0.22, ease: "easeOut" }}
                     className={`test-explanation test-explanation--${selected === q.correct ? "correct" : "wrong"}`}
                   >
-                    <strong>{selected === q.correct ? "To'g'ri!" : "Noto'g'ri."}</strong>{" "}
-                    <span dangerouslySetInnerHTML={{ __html: q.explanation }} />
+                    <strong>
+                      {selected === q.correct ? "To'g'ri!" : "Noto'g'ri."}
+                    </strong>{" "}
+                    <TagHtml html={q.explanation} bare={title === "HTML"} />
                   </motion.div>
                 )}
               </AnimatePresence>
